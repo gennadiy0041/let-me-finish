@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src data:; img-src data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Let Me Finish: who interrupted whom?</title>
 <meta name="description" content="A free test for phone bots. It finds the moments when a bot jumps into a caller's pause.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f2f5f9' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23161e63' d='M3 5h9v10H3zM21 5h8v10h-8zM3 15h26v2H3z'/%3E%3Cpath fill='%23c3260d' d='M15 5h2.5v22H29v-9H15z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/overpass.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,7 +32,7 @@
 <section id="hear" aria-labelledby="hear-h" tabindex="-1">
   <div class="first">
     <h1 id="hear-h">Who interrupted whom?</h1>
-    <p class="lead">Listen to a <span id="hear-length">15</span>-second call. Then answer one question.</p>
+    <p class="lead"><strong>A free test that shows when a phone bot jumps into a caller’s pause.</strong> Listen to a <span id="hear-length">15</span>-second call. Then answer one question.</p>
     <div class="controls">
       <button type="button" class="main" id="hear-play">Play the call</button>
       <label class="volume">Volume <input type="range" class="vol" min="0" max="100" step="5" value="80"></label>
@@ -53,7 +52,9 @@
         </div>
       </fieldset>
       <p class="answer" id="hear-answer" hidden></p>
+      <p class="also" id="hear-rule" hidden></p>
       <p class="answer" id="hear-price" hidden></p>
+      <p class="also" id="hear-why" hidden></p>
       <p class="next" id="hear-next" hidden>
         <button type="button" id="hear-patient">Play it with a bot that waits</button>
         <a href="#try" id="hear-onward" hidden>Now try your own pause</a>
@@ -93,7 +94,7 @@
     </div>
     <p class="say" id="try-result">Press Start talking. Press Pause when you stop to think, and Go on when you know what to say.</p>
   </div>
-  <p class="fine">This measures button presses, not your speech. The settings are documented product values, not what your operator uses. <a href="#settings">See where they come from</a>.</p>
+  <p class="fine">This measures button presses, not your speech. The settings are documented product values, not what your operator uses. <a href="#settings">See where they come from</a>. <span id="try-model"></span></p>
 </section>
 
 <!-- ======== 3. TEST A BOT ======== -->
@@ -109,22 +110,31 @@
       <div class="own">
         <h4 id="file-name">Open your own recording</h4>
         <p><label class="file"><input type="file" id="file" class="unseen" accept="audio/*,video/mp4,video/webm,.wav,.mp3,.m4a,.ogg,.opus,.flac" aria-labelledby="file-name file-word" aria-describedby="file-help file-check"><span class="button" id="file-word">Choose a file</span></label></p>
-        <p id="file-help">Two channels: the caller on one, the bot on the other. Up to <span data-live="minutes">10</span> minutes and <span data-live="megabytes">100</span> MB, in any format this browser can decode. The file stays in this browser. The page has no way to send it.</p>
+        <p id="file-help">Two channels: the caller on one, the bot on the other. We take the first (left) channel as the caller. You can swap them after opening. Up to <span data-live="minutes">10</span> minutes and <span data-live="megabytes">120</span> MB, in any format this browser can decode. The file stays in this browser. The page has no code that sends it.</p>
         <p id="file-check" class="fine"></p>
       </div>
       <p class="error" id="file-error" hidden></p>
+      <p class="keep" id="kept" hidden></p>
     </div>
   </div>
 
   <div class="result" id="result" hidden>
     <p class="fine" id="result-name"></p>
+    <div class="ask" id="same-bot" hidden>
+      <p><b>Same bot as before?</b> <span id="same-bot-what"></span></p>
+      <div class="controls"><button type="button" id="same-keep">Keep my notes</button> <button type="button" id="same-clear">Clear my notes</button></div>
+    </div>
+    <div class="ask" id="channels" hidden>
+      <p><b id="channel-now"></b> Is that right? <span id="channel-hint"></span></p>
+      <div class="controls"><button type="button" id="hear-caller">Hear the caller only</button> <button type="button" id="hear-bot">Hear the bot only</button> <button type="button" id="swap">Swap caller and bot</button></div>
+    </div>
     <h3 class="headline" id="result-headline"></h3>
+    <p class="caution" id="result-caution" hidden></p>
     <p id="result-note"></p>
     <div id="result-call">
       <div class="controls">
         <button type="button" class="main" id="test-play">Play this call</button>
         <label class="volume">Volume <input type="range" class="vol" min="0" max="100" step="5" value="80"></label>
-        <button type="button" id="swap">Swap caller and bot</button>
       </div>
       <div class="lanes" id="test-lanes" role="img" aria-label="Time line of the recording"></div>
       <p class="more"><button type="button" id="test-more" hidden></button></p>
@@ -141,23 +151,31 @@
   <div class="step" id="step-rows">
     <h3>2. Check each bot start</h3>
     <div>
-      <p>One row for each time the bot starts to speak. The rule fills in the last column. You have the last word: listen, and change it if the rule is wrong. The sound starts <span data-live="lead">2</span> seconds before the bot.</p>
-      <div id="rows"></div>
+      <p id="rows-not" hidden></p>
+      <div id="rows-body">
+        <p>One row for each time the bot starts to speak. The rule fills in the last column. You have the last word: listen, and change it if the rule is wrong. The sound starts <span data-live="lead">2</span> seconds before the bot.</p>
+        <p class="few" id="rows-few" hidden><span id="rows-count"></span> <button type="button" id="rows-all"></button> <a href="#step-help">Go to “What would help”</a></p>
+        <div id="rows"></div>
+      </div>
     </div>
   </div>
 
-  <div class="step" id="step-help">
+  <div class="step" id="step-help" tabindex="-1">
     <h3>3. What would help</h3>
     <div>
+      <p id="help-not" hidden></p>
+      <div id="help-body">
+      <p class="advice" id="advice"></p>
       <p id="wait-now"></p>
       <div class="wait">
         <label for="wait-number">Bot waits</label>
-        <span class="unit"><input type="number" id="wait-number" min="0.2" max="6" step="0.1" inputmode="decimal"> seconds</span>
+        <span class="unit"><input type="text" id="wait-number" class="short" inputmode="decimal" maxlength="5" autocomplete="off"> seconds</span>
       </div>
       <div class="ruler" id="ruler">
         <svg id="ruler-svg" aria-hidden="true" focusable="false"></svg>
         <input type="range" id="wait-range" min="0.2" max="6" step="0.1" aria-label="Bot waits, in seconds">
         <div class="numbers" id="ruler-numbers" aria-hidden="true"></div>
+        <div class="numbers now" id="ruler-now" aria-hidden="true"><span>now</span></div>
       </div>
       <p class="fine" id="ruler-note"></p>
       <p class="check"><label><input type="checkbox" id="wait-patient"> Start at the current wait, and wait longer only after the first cut-in</label></p>
@@ -168,6 +186,7 @@
       <p id="wait-note"></p>
       <p class="fine">This is arithmetic on this recording, not a prediction.</p>
       <p class="proposal"><b>Another way.</b> Give the caller a key: press star and the bot waits until you press star again. <span class="fine">Design proposal, not tested with callers.</span></p>
+      </div>
     </div>
   </div>
 
@@ -188,6 +207,7 @@
         <button type="button" id="report-print">Print</button>
         <button type="button" id="report-html">Download report</button>
         <button type="button" id="report-json">Download data (JSON)</button>
+        <button type="button" id="new-test">Start a new test</button>
       </div>
       <p class="error" id="report-error" hidden></p>
     </div>
@@ -198,7 +218,7 @@
     <h3>Script for your own test call</h3>
     <div>
       <p>For your own staff, on your own line. Record the call with the caller on one channel and the bot on the other, then open it above.</p>
-      <div class="scroll"><table class="plain">
+      <div class="scroll"><table class="plain script">
         <caption>Say the first part, stay silent, then go on</caption>
         <thead><tr><th scope="col">No.</th><th scope="col">Say</th><th scope="col">Silence</th><th scope="col">Go on</th></tr></thead>
         <tbody>
@@ -213,7 +233,7 @@
       <ul>
         <li>Test only your own bot.</li>
         <li>Tell everyone who is recorded.</li>
-        <li>Pause silently. Do not imitate a stammer or slurred speech.</li>
+        <li>Pause silently. Do not imitate how a person with a speech disability speaks.</li>
         <li>If the bot has a model that listens to intonation, use human voices, not synthetic ones.</li>
       </ul>
       <p class="noprint"><button type="button" id="card-print">Print the script</button></p>
@@ -235,7 +255,7 @@
     <h3>The public rule we quote</h3>
     <div>
       <div id="rule-text"></div>
-      <p>So when a bot has started inside a pause, the caller who finishes the sentence can be the one who “interrupted”.</p>
+      <p>So when a bot has started inside a pause, the caller who finishes the sentence can be recorded as the one who interrupted.</p>
       <p id="rule-status"></p>
     </div>
   </div>
@@ -265,14 +285,17 @@
     <div>
       <ol id="limits">
         <li>It measures the bot’s timing. It does not measure whether the bot understands the speech.</li>
-        <li>Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.</li>
+        <li id="limit-mark"></li>
+        <li>Our test speech is from people who read sentences aloud. The data set does not say if any of them has a speech disability. It does not represent stuttering, dysarthria or speech after a stroke.</li>
+        <li>A short “okay” or a breath while the bot gives a correct reply is counted as a cut-in. Our test had no such calls, so the real number of wrong alarms can be higher. Rows with a caller sound under <span data-live="short">1</span> second are marked “Short sound: listen”.</li>
+        <li>A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.</li>
         <li>A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.</li>
         <li>If the bot finishes its sentence before the caller goes on, or the caller goes on more than <span data-live="resume">3</span> seconds after the bot start, the rule calls it a normal reply.</li>
-        <li>A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.</li>
+        <li>The two voices must be on separate channels. If they leak into each other, the page refuses to judge or warns. A quiet echo that comes later can still give a wrong alarm without a warning.</li>
         <li>The settings in the table are product values, not operators’ settings. We called no operator.</li>
         <li>No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.</li>
         <li id="limit-standard"></li>
-        <li>Other tools find interruptions too, for example <a href="#rule">DeepEval</a>. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.</li>
+        <li>Other tools find interruptions too, for example <a href="#rule">DeepEval</a>. We did not compare all of them. What this page offers: a rule for pauses, no code, no upload, and a check of the other ways in.</li>
       </ol>
     </div>
   </div>
@@ -286,16 +309,25 @@
         <li>The caller was speaking at that moment: “Spoke over the caller”.</li>
         <li>The caller was silent and went on within <span data-live="resume">3</span> seconds, while the bot was still talking: “Cut in on a pause”.</li>
         <li>The caller did not go on: “Normal reply”.</li>
-        <li>If speech is less than <span data-live="refuse">12</span> dB louder than the background, the page refuses to judge.</li>
+        <li>If speech is less than <span data-live="refuse">12</span> dB louder than the background, or if both channels carry the same voices, the page refuses to judge.</li>
+        <li>A channel quieter than -<span data-live="quiet">35</span> dB is made louder before it is measured, and the page says so.</li>
       </ol>
-      <p>It is fixed arithmetic with no AI in it. The same file gives the same answer every time. Version of the rules: <span id="rules-version"></span>.</p>
+      <p>It is fixed arithmetic with no AI in it. The same file gives the same answer every time. Version of the rules: <span id="rules-version"></span>, the one we measured. Version of the checks around them: <span id="checks-version"></span>.</p>
     </div>
   </div>
 
   <div class="step">
     <h3>Privacy</h3>
     <div>
-      <p>The page stores nothing: no cookies, no account, no statistics. A rule at the top of the page (Content Security Policy, <code>connect-src 'none'</code>) tells the browser to block connections from the page, so it cannot upload a recording. After loading, it works without a network. You can also save the folder and open <code>index.html</code> with a double-click.</p>
+      <p>The page stores nothing: no cookies, no account, no statistics. It has no code that sends a recording. A security rule at the top of the page (Content Security Policy, <code>connect-src 'none'</code>) also blocks the usual ways to upload. After loading, it works without a network. You can also save the folder and open <code>index.html</code> with a double-click.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <h3>Who it is for, and what it costs</h3>
+    <div>
+      <p>It is for the teams that release phone bots, and for the organisations that want proof before they talk to an operator.</p>
+      <p>This page, the rules and single recordings are free. For disability organisations they stay free. Planned for operators, for money: many recordings at once, a repeat run before each release, more languages, and test calls by paid testers with speech disabilities. None of the paid parts exists yet, and we have no customer.</p>
     </div>
   </div>
 
@@ -312,7 +344,7 @@
         <li>Real speech for the measurements: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google, CC BY 4.0. The clips are not in this page.</li>
         <li>Speech detector used to choose the clips: <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, MIT.</li>
         <li>Tools in the measurements: <a href="https://github.com/confident-ai/deepeval">DeepEval</a> 4.3.7, Apache 2.0, and Smart Turn v3.2 from <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a>, BSD 2-Clause. They are not in this page.</li>
-        <li>Typeface: <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>, SIL Open Font License 1.1.</li>
+        <li>The page uses a typeface that is already on your computer. No typeface, picture or program by others is in this folder.</li>
       </ul>
       <p>All licences of other people’s work are in the file LICENCES.txt in this folder.</p>
     </div>
@@ -329,6 +361,7 @@
 <script src="data-results.js"></script>
 <script src="data-calls.js"></script>
 <script src="analyser.js"></script>
+<script src="checks.js"></script>
 <script src="commonrule.js"></script>
 <script src="lanes.js"></script>
 <script src="app.js"></script>

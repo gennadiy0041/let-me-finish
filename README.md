@@ -6,6 +6,8 @@ Phone bots decide that you have finished when you go silent for a moment. Then t
 
 Made for the contest Innovate for Inclusion 2, theme "Every voice heard".
 
+It is for the teams that release phone bots, and for the organisations that want proof before they talk to an operator.
+
 ## Open it
 
 Open `index.html` with a double-click. There is nothing to install and no server. After loading, the page works without a network. It needs a current browser.
@@ -14,10 +16,10 @@ The page has four sections:
 
 1. **Hear it.** A scripted call with one question.
 2. **Try it.** Press a button when you pause, and see which of five documented settings would have cut in.
-3. **Test a bot.** Three sample calls, or your own recording with two channels: the caller on one, the bot on the other. Up to 10 minutes and 100 MB. Then a table of every bot start, a "what would help" calculation, four other ways in to fill by hand, and a report to print or download.
+3. **Test a bot.** Three sample calls, or your own recording with two channels: the caller on one, the bot on the other. The first (left) channel is taken as the caller, and you can swap them. Up to 10 minutes and 120 MB. Then a table of every bot start, a "what would help" calculation, four other ways in to fill by hand, and a report to print or download.
 4. **Evidence.** Our measurements with their weak points, the public rule we quote, the settings with links, published research, limits, licences.
 
-A recording stays in the browser. The page has a security rule (`connect-src 'none'`) that tells the browser to block connections from the page. Nothing is stored.
+A recording stays in the browser. The page has no code that sends a recording. A security rule (`connect-src 'none'`) also blocks the usual ways to upload. Nothing is stored: your decisions and notes are kept only until you close the page.
 
 ## Files
 
@@ -25,11 +27,11 @@ A recording stays in the browser. The page has a security rule (`connect-src 'no
 |---|---|
 | `index.html`, `style.css`, `app.js` | the page |
 | `analyser.js` | the rules that find a cut-in; the same file runs in the page and in Node |
+| `checks.js` | the checks around the rule: quiet channels, voices on both channels, short sounds |
 | `commonrule.js` | our reading of the interruption rules in DeepEval's documentation (docs v4.3.7); not DeepEval's code |
 | `lanes.js` | draws a call as two lanes |
 | `data-calls.js` | five scripted calls with synthetic voices, MP3 as base64 |
 | `data-results.js` | every measured or quoted number on the page that is not computed live; the measured part is written by `measure/write-results.js` |
-| `fonts/` | Overpass, the typeface, with its licence |
 | `tests/` | tests for Node and for the page; `tests/page-check.json` is the last result of the page test |
 | `tools/` | makes the sample calls and checks them |
 | `measure/` | the measurement on real speech: the plan (`protocol.json`), the scripts, the raw lines, and all results in `RESULTS.md` |
@@ -60,6 +62,17 @@ The tester can change every result. Changed rows are marked in the table and in 
 
 If you change a rule, change `RULES` in `analyser.js` too.
 
+### Checks around the rule
+
+`checks.js`, version 1.0, was written after the measurement. It never changes what the rule says about a bot start. So the measured numbers belong to `analyser.js` 1.0 as it is.
+
+1. Quiet channel: if the loud level (98th percentile) of a channel is under -35 dB, the channel is made louder to -22 dB before the rule looks at it, and the page says so. Under -60 dB the page says that it found no sound.
+2. Voices on both channels: the page compares the two channels. If one follows the other at the same distance in dB (up to 0.4 s later) for too much of the speech time, the page refuses to judge. For a smaller part it judges and warns about an echo.
+3. Short sound: a cut-in that rests on a caller sound under 1 s gets the mark "Short sound: listen". It can be an "okay" or a breath.
+4. Caller first: if the channel taken as the caller speaks first, the page asks if the channels are swapped.
+
+Our look at these checks is in `measure/RESULTS.md`. We chose the limits on the same recordings, so it is not an independent test.
+
 ## Tests
 
 ```
@@ -69,20 +82,21 @@ python -X utf8 tests/page.py --work DIR --axe PATH/axe.min.js --shots DIR
 
 The first needs only Node 22. The second needs Python with Playwright and NumPy, Microsoft Edge, and ffmpeg. `--axe` and `--shots` can be left out. axe-core is not part of this folder. `DIR` should be outside this folder.
 
-The page test opens the page from a file and over http on the same computer. It clicks through all sections, checks the texts, uses the keyboard only, tries files that must be refused, checks sizes, contrast, large text, reduced motion, high contrast mode and printing, and makes sure that nothing is requested after loading.
+The page test opens the page from a file and over http on the same computer. It clicks through all sections, checks the texts, uses the keyboard only, tries files that must be refused, quiet, leaking and swapped channels, checks sizes, that the answer is inside a low window, contrast, large text, reduced motion, high contrast mode and printing, and makes sure that nothing is requested after loading.
 
 ## Measured on real speech
 
 Everything is in `measure/RESULTS.md`. The plan was committed before the run. In short:
 
 - 280 calls made from 140 recorded sentences in five languages: 140 where the bot jumps into a pause, 140 where it waits for the end.
-- In all 140 cut-ins the bot jumped in. DeepEval 4.3.7, the real package with its default settings, gave the interruption to the caller in 34, to the bot in 9, and to nobody in 97. It gave no wrong alarm in the 140 other calls.
-- **Our rule did not reach the mark we had set** (precision and recall of at least 0.95). It found 120 of 140 cut-ins. The other 20 are outside its reach, see limit 4. It gave 7 wrong alarms on clean sound, 6 of them in English recordings. So the upload is marked "experimental".
+- In 140 calls the bot jumped into the pause. DeepEval 4.3.7, the real package with its default settings, recorded nobody as interrupting in 97, the caller in 34, and the bot in 9. It gave no wrong alarm in the 140 other calls. It does not say whose fault an interruption is.
+- **Our rule did not reach the mark we had set** (precision and recall of at least 0.95). It found 120 of 140 cut-ins. The other 20 are outside its reach, see limit 7. 7 of its 127 alarms on clean sound were wrong, 6 of them in English recordings. So the upload and every report are marked "experimental".
+- A short "okay" or a breath while the bot gives a correct reply is also counted as a cut-in. Our test had no such calls, so the real number of wrong alarms can be higher.
 - Smart Turn v3.2 took 121 of 140 pauses inside a sentence for the end, on phone sound. This part is small: 28 recordings per language, not the planned 200.
 
 These numbers describe the grid we chose, not how often it happens in real calls.
 
-The sentence on the first screen, "A public rule for testing voice bots says: the caller interrupted", is true for that call: the real package gives the interruption to the caller and not to the bot (`measure/raw/deepeval-scripted.jsonl`).
+The first screen says that a public rule records it the other way round: the caller interrupted. This is true for that call: the real package records the caller and not the bot (`measure/raw/deepeval-scripted.jsonl`). DeepEval also says that a caller who interrupts is not always the bot's fault, and another score in the same package, Turn-Taking Naturalness, counts it against the bot's reply.
 
 ### Count the results again
 
@@ -102,7 +116,8 @@ This needs Python 3.10 with NumPy and ONNX Runtime, Node 22 and ffmpeg. Keep all
 3. Make the calls: `python -I -X utf8 measure/build-calls.py --fleurs FLEURS --sound SOUND --out measure/raw/calls.jsonl`. The random seed is in the plan, so the same calls come out.
 4. Our rule: `node measure/run-ours.js --calls measure/raw/calls.jsonl --sound SOUND --out measure/raw/ours.jsonl`.
 5. DeepEval 4.3.7, in its own virtual environment, and Smart Turn v3.2: the commands are at the end of `measure/RESULTS.md`.
-6. Write the results: `node measure/write-results.js`. The script checks some of its sentences against the numbers and stops if they no longer fit. Read the others yourself.
+6. Look at the checks around the rule: `node measure/look-checks.js --calls measure/raw/calls.jsonl --sound SOUND --out measure/raw/checks-look.json`. It takes about 4 minutes.
+7. Write the results: `node measure/write-results.js`. The script checks some of its sentences against the numbers and stops if they no longer fit. Read the others yourself.
 
 Checksums of the models and of every script that was fixed before the run are in `measure/protocol.json`. A test fails if one of these files changes.
 
@@ -111,19 +126,24 @@ Checksums of the models and of every script that was fixed before the run are in
 - No person with a speech disability has tested this yet. We did not imitate anyone's speech.
 - No screen reader was used. NVDA was not on the computer. The page test checks names, roles, headings and live messages by script only.
 - Only Microsoft Edge was used. Firefox, Safari and real phones were not tried. Phone sizes were tested as window sizes.
+- Nobody listened to the 140 recordings of the measurement. The true times come from how we built the calls.
+- The checks for leaking channels were tried on leaks that we made ourselves, not on real phone lines.
 - An automatic check is not proof of conformity.
 
 ## Limits
 
 1. It measures the bot's timing. It does not measure whether the bot understands the speech.
-2. Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.
-3. A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.
-4. If the bot finishes its sentence before the caller goes on, or the caller goes on more than 3 seconds after the bot start, the rule calls it a normal reply.
+2. The rule is experimental. It did not reach the mark that we had set before the test.
+3. Our test speech is from people who read sentences aloud. The data set does not say if any of them has a speech disability. It does not represent stuttering, dysarthria or speech after a stroke.
+4. A short "okay" or a breath while the bot gives a correct reply is counted as a cut-in. Our test had no such calls. Rows with a caller sound under 1 second are marked "Short sound: listen".
 5. A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.
-6. The settings in the table are product values, not operators' settings. We called no operator.
-7. No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.
-8. EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026. On 26 December the [page of the European Commission](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation) still named V3.2.1 as the latest cited version.
-9. Other tools find interruptions too, for example DeepEval. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.
+6. A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.
+7. If the bot finishes its sentence before the caller goes on, or the caller goes on more than 3 seconds after the bot start, the rule calls it a normal reply.
+8. The two voices must be on separate channels. If they leak into each other, the page refuses to judge or warns. A quiet echo that comes later can still give a wrong alarm without a warning.
+9. The settings in the table are product values, not operators' settings. We called no operator.
+10. No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.
+11. EN 301 549 V4.1.1 was published in September 2026. On 26 December 2026 the [page of the European Commission](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation) still named V3.2.1 as the latest version cited in the Official Journal. This may change soon.
+12. Other tools find interruptions too, for example DeepEval. We did not compare all of them. What this page offers: a rule for pauses, no code, no upload, and a check of the other ways in.
 
 ## How it was made
 
@@ -131,4 +151,6 @@ Claude, an AI tool by Anthropic, wrote most of the code, the texts and the tests
 
 ## Licence
 
-Our own code and texts: MIT, see `LICENSE`. Copyright 2026 Gennadiy Kozlov. The licences of the typeface, the voices, the speech data and the tools are in `LICENCES.txt`. The speech clips and the models are not in this folder.
+Our own code and texts: MIT, see `LICENSE`. Copyright 2026 Gennadiy Kozlov. The licences of the voices, the speech data and the tools are in `LICENCES.txt`. The speech clips and the models are not in this folder.
+
+To pass the project on, use `git archive --format zip --output OUT.zip HEAD`. It takes only the files of the project. A copy of the whole folder can contain private notes.

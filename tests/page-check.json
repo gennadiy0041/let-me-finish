@@ -1,6 +1,6 @@
 {
- "checks": 174,
- "passed": 174,
+ "checks": 250,
+ "passed": 250,
  "failed": [],
  "facts": {
   "browser": "Microsoft Edge 159.0.4402.78",
@@ -9,18 +9,20 @@
   "requestsWhileLoading_http": 9,
   "requestsAfterLoading_http": 0,
   "messages": {
-   "mono.wav": "This file has only one channel, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other.",
-   "text.wav": "This browser cannot read the file as sound. Try WAV, MP3, M4A or OGG.",
-   "empty.mp3": "This browser cannot read the file as sound. Try WAV, MP3, M4A or OGG.",
-   "no-samples.wav": "This browser cannot read the file as sound. Try WAV, MP3, M4A or OGG.",
-   "twice.wav": "Both channels of this file have the same sound, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other.",
-   "silent.wav": "We found no sound on the caller channel. Record the caller on one channel and the bot on the other.",
-   "three.wav": "This file has 3 channels. We need two: the caller and the bot.",
-   "long.wav": "This recording is 11.0 minutes long. The limit is 10 minutes.",
-   "twelve-minutes.mp3": "This recording is 12.0 minutes long. The limit is 10 minutes.",
+   "mono.wav": "This file has only one channel, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other. “Hurried bot (0.6 s)” is still open below.",
+   "text.wav": "This browser cannot read this kind of sound file. Save it as WAV (16-bit PCM) or as MP3, with two channels. “Hurried bot (0.6 s)” is still open below.",
+   "empty.mp3": "This browser cannot read this kind of sound file. Save it as WAV (16-bit PCM) or as MP3, with two channels. “Hurried bot (0.6 s)” is still open below.",
+   "adpcm.wav": "This browser cannot read this kind of sound file. Save it as WAV (16-bit PCM) or as MP3, with two channels. “Hurried bot (0.6 s)” is still open below.",
+   "too-big.wav": "This file has 121 MB. The limit is 120 MB. Save it as MP3, or as WAV at 8 kHz. “Hurried bot (0.6 s)” is still open below.",
+   "no-samples.wav": "This browser cannot read this kind of sound file. Save it as WAV (16-bit PCM) or as MP3, with two channels. “Hurried bot (0.6 s)” is still open below.",
+   "twice.wav": "Both channels of this file have the same sound, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other. “Hurried bot (0.6 s)” is still open below.",
+   "silent.wav": "We found no sound on the caller channel, or it is much too quiet. Record the caller on one channel and the bot on the other. “Hurried bot (0.6 s)” is still open below.",
+   "three.wav": "This file has 3 channels. We need two: the caller and the bot. “Hurried bot (0.6 s)” is still open below.",
+   "long.wav": "This recording is 11.0 minutes long. The limit is 10 minutes. “Hurried bot (0.6 s)” is still open below.",
+   "twelve-minutes.mp3": "This recording is 12.0 minutes long. The limit is 10 minutes. “Hurried bot (0.6 s)” is still open below.",
    "noisy.wav": "Not judged: too noisy. On the caller channel, speech is only 2 dB louder than the background. We need at least 12 dB. This can also happen when there is very little speech."
   },
-  "nineMinuteFileSeconds": 0.4,
+  "nineMinuteFileSeconds": 0.6,
   "tabStops": 69,
   "axe": "axe-core 4.14.0",
   "axeRuns": [
@@ -36,7 +38,7 @@
       [
        "#hear-lanes > .line[data-line=\"0\"][viewBox=\"0 0 358 117.3\"] > text[y=\"12.5\"][x=\"0\"][font-weight=\"700\"]",
        "#hear-lanes > .line[data-line=\"0\"][viewBox=\"0 0 358 117.3\"] > text[y=\"113.5\"][x=\"0\"][font-weight=\"700\"]",
-       "#hear-lanes > .line[data-line=\"0\"][viewBox=\"0 0 358 117.3\"] > text[x=\"4.1\"][y=\"63\"][text-anchor=\"middle\"]",
+       "#hear-lanes > .line[data-line=\"0\"][viewBox=\"0 0 358 117.3\"] > text[x=\"3.4\"][y=\"63\"][text-anchor=\"middle\"]",
        "text[x=\"40.9\"]"
       ]
      ]
@@ -50,12 +52,12 @@
      [
       "color-contrast",
       "serious",
-      106,
+      105,
       "Element's background color could not be determined because element contains an image node",
       [
        "text[y=\"82.8\"][x=\"0\"][font-weight=\"700\"]",
        "text[y=\"178.8\"][x=\"0\"][font-weight=\"700\"]",
-       "text[x=\"88.9\"][y=\"130.8\"][text-anchor=\"middle\"]",
+       "text[x=\"88.1\"][y=\"130.8\"][text-anchor=\"middle\"]",
        "text[x=\"174\"]"
       ]
      ]
@@ -64,32 +66,32 @@
    }
   ],
   "lanesEndAtPx": {
-   "320x568": 546,
-   "390x700": 565,
-   "768x1024": 458,
-   "1024x768": 566,
-   "1440x900": 590
+   "320x568": 558,
+   "390x700": 613,
+   "768x1024": 485,
+   "1024x768": 441,
+   "1440x900": 624
   },
   "lowestTextContrast": {
    "320": [
     5.33,
-    636
+    674
    ],
    "390": [
     5.33,
-    636
+    674
    ],
    "768": [
     5.33,
-    636
+    674
    ],
    "1024": [
     5.33,
-    620
+    658
    ],
    "1440": [
     5.33,
-    620
+    658
    ]
   },
   "colourContrast": {
@@ -100,12 +102,328 @@
    "cut on sheet": 5.83,
    "ink on cut": 2.57
   },
+  "lowWindows": {
+   "1366x650": {
+    "Stop button and captions while the call plays": [
+     [
+      "#hear-play",
+      249,
+      305,
+      true
+     ],
+     [
+      ".captions",
+      463,
+      551,
+      true
+     ]
+    ],
+    "question and both buttons after the call": [
+     [
+      "#hear-question",
+      463,
+      576,
+      true
+     ],
+     [
+      "[data-answer=bot]",
+      520,
+      576,
+      true
+     ],
+     [
+      "[data-answer=caller]",
+      520,
+      576,
+      true
+     ]
+    ],
+    "the whole answer and the next button": [
+     [
+      "#hear-answer",
+      458,
+      519,
+      true
+     ],
+     [
+      "#hear-rule",
+      527,
+      578,
+      true
+     ],
+     [
+      "#hear-patient",
+      598,
+      642,
+      true
+     ]
+    ],
+    "the price": [
+     [
+      "#hear-price",
+      333,
+      363,
+      true
+     ]
+    ]
+   },
+   "1536x730": {
+    "Stop button and captions while the call plays": [
+     [
+      "#hear-play",
+      263,
+      319,
+      true
+     ],
+     [
+      ".captions",
+      477,
+      566,
+      true
+     ]
+    ],
+    "question and both buttons after the call": [
+     [
+      "#hear-question",
+      477,
+      590,
+      true
+     ],
+     [
+      "[data-answer=bot]",
+      534,
+      590,
+      true
+     ],
+     [
+      "[data-answer=caller]",
+      534,
+      590,
+      true
+     ]
+    ],
+    "the whole answer and the next button": [
+     [
+      "#hear-answer",
+      534,
+      599,
+      true
+     ],
+     [
+      "#hear-rule",
+      607,
+      658,
+      true
+     ],
+     [
+      "#hear-patient",
+      678,
+      722,
+      true
+     ]
+    ],
+    "the price": [
+     [
+      "#hear-price",
+      409,
+      441,
+      true
+     ]
+    ]
+   },
+   "1440x765": {
+    "Stop button and captions while the call plays": [
+     [
+      "#hear-play",
+      269,
+      325,
+      true
+     ],
+     [
+      ".captions",
+      483,
+      571,
+      true
+     ]
+    ],
+    "question and both buttons after the call": [
+     [
+      "#hear-question",
+      483,
+      596,
+      true
+     ],
+     [
+      "[data-answer=bot]",
+      540,
+      596,
+      true
+     ],
+     [
+      "[data-answer=caller]",
+      540,
+      596,
+      true
+     ]
+    ],
+    "the whole answer and the next button": [
+     [
+      "#hear-answer",
+      570,
+      634,
+      true
+     ],
+     [
+      "#hear-rule",
+      642,
+      693,
+      true
+     ],
+     [
+      "#hear-patient",
+      713,
+      757,
+      true
+     ]
+    ],
+    "the price": [
+     [
+      "#hear-price",
+      445,
+      477,
+      true
+     ]
+    ]
+   },
+   "390x664": {
+    "Stop button and captions while the call plays": [
+     [
+      "#hear-play",
+      214,
+      266,
+      true
+     ],
+     [
+      ".captions",
+      537,
+      656,
+      true
+     ]
+    ],
+    "question and both buttons after the call": [
+     [
+      "#hear-question",
+      537,
+      638,
+      true
+     ],
+     [
+      "[data-answer=bot]",
+      582,
+      638,
+      true
+     ],
+     [
+      "[data-answer=caller]",
+      582,
+      638,
+      true
+     ]
+    ],
+    "the whole answer and the next button": [
+     [
+      "#hear-answer",
+      402,
+      482,
+      true
+     ],
+     [
+      "#hear-rule",
+      490,
+      592,
+      true
+     ],
+     [
+      "#hear-patient",
+      612,
+      656,
+      true
+     ]
+    ],
+    "the price": [
+     [
+      "#hear-price",
+      289,
+      342,
+      true
+     ]
+    ]
+   },
+   "360x560": {
+    "captions while the call plays": [
+     [
+      ".captions",
+      433,
+      552,
+      true
+     ]
+    ],
+    "question and both buttons after the call": [
+     [
+      "#hear-question",
+      433,
+      534,
+      true
+     ],
+     [
+      "[data-answer=bot]",
+      478,
+      534,
+      true
+     ],
+     [
+      "[data-answer=caller]",
+      478,
+      534,
+      true
+     ]
+    ],
+    "the whole answer and the next button": [
+     [
+      "#hear-answer",
+      246,
+      352,
+      true
+     ],
+     [
+      "#hear-rule",
+      360,
+      488,
+      true
+     ],
+     [
+      "#hear-patient",
+      508,
+      552,
+      true
+     ]
+    ],
+    "the price": [
+     [
+      "#hear-price",
+      166,
+      246,
+      true
+     ]
+    ]
+   }
+  },
   "secondCallInView": {
    "390x700": [
-    8,
-    254,
-    405,
-    450
+    62,
+    309,
+    460,
+    504
    ],
    "320x568": [
     -11,
@@ -131,8 +449,10 @@
   "file: focus stays on Play",
   "file: answer with the measured silence",
   "file: the public rule, from the run of the real package",
+  "file: the first screen says what this is",
   "file: one cut-in mark",
   "file: price of the patient bot",
+  "file: why it matters and who it is for, with the source",
   "file: no cut-in mark for the patient bot",
   "file: nothing is announced during the pause",
   "file: result of the pause",
@@ -142,6 +462,7 @@
   "file: sample-patient",
   "file: sample-hurried",
   "file: own recording is judged",
+  "file: own recording: the warning and the question about the channels",
   "file: no request after loading",
   "file: no errors in the console",
   "http: loads only its own files",
@@ -153,8 +474,10 @@
   "http: focus stays on Play",
   "http: answer with the measured silence",
   "http: the public rule, from the run of the real package",
+  "http: the first screen says what this is",
   "http: one cut-in mark",
   "http: price of the patient bot",
+  "http: why it matters and who it is for, with the source",
   "http: no cut-in mark for the patient bot",
   "http: nothing is announced during the pause",
   "http: result of the pause",
@@ -164,6 +487,7 @@
   "http: sample-patient",
   "http: sample-hurried",
   "http: own recording is judged",
+  "http: own recording: the warning and the question about the channels",
   "http: no request after loading",
   "http: no errors in the console",
   "finish before start",
@@ -172,7 +496,9 @@
   "after a pause over 10 seconds",
   "row of the cut-in",
   "row of the opening line",
-  "what-if at the current wait",
+  "step 3 starts with what would help",
+  "the wait of now is marked on the scale",
+  "what-if at the current wait, typed with a comma",
   "what-if with 3 seconds",
   "what-if is announced once",
   "a pause as long as the wait is a cut-in",
@@ -183,7 +509,9 @@
   "cannot tell",
   "play from here",
   "only one sound at a time",
+  "a piece of the lanes in the row that is playing",
   "stop",
+  "the row that was really played is marked",
   "report has: No cut-ins found in this recording",
   "report has: Line <b>7</b>",
   "report has: Hurried bot (0.6 s), 21.5 s",
@@ -192,38 +520,69 @@
   "report has: After \"agent\" & a wait",
   "report has: Not tested",
   "report has: Version of the rules",
-  "report has: With a wait of 3.0 seconds",
+  "report has: The tester also looked at a wait of 3.0 seconds",
+  "report has: Experimental. In our test on real recorded speech this rule found 120 of 140 cut-ins, and 7 of its 127 alarms were wrong. That is below the mark that we had set before the test.",
+  "report has: Bot starts played by tester",
+  "report has: 1 of 4",
+  "report has: first (left) channel",
   "report has: No law we found sets a number of seconds",
   "report has no forbidden words and no percentage below 20 bot starts",
   "JSON report",
+  "JSON report: the warning, the rows played and the channel of the caller",
   "downloaded report opens by itself",
+  "downloaded report has the warning",
+  "downloaded report fits 320 px",
   "print-report: only this part is printed",
   "print-script: only this part is printed",
   "print is called and the page comes back",
-  "refused: mono.wav",
-  "refused: text.wav",
-  "refused: empty.mp3",
-  "refused: no-samples.wav",
-  "refused: twice.wav",
-  "refused: silent.wav",
-  "refused: three.wav",
-  "refused: long.wav",
-  "refused: twelve-minutes.mp3",
+  "refused, and the open recording stays with its decisions: mono.wav",
+  "refused, and the open recording stays with its decisions: text.wav",
+  "refused, and the open recording stays with its decisions: empty.mp3",
+  "refused, and the open recording stays with its decisions: adpcm.wav",
+  "refused, and the open recording stays with its decisions: too-big.wav",
+  "refused, and the open recording stays with its decisions: no-samples.wav",
+  "refused, and the open recording stays with its decisions: twice.wav",
+  "refused, and the open recording stays with its decisions: silent.wav",
+  "refused, and the open recording stays with its decisions: three.wav",
+  "refused, and the open recording stays with its decisions: long.wav",
+  "refused, and the open recording stays with its decisions: twelve-minutes.mp3",
+  "another recording: the page asks if it is the same bot, and keeps the changes",
+  "until then the report says so",
+  "the notes are cleared",
+  "leaving without unsaved work: no question",
+  "leaving with unsaved work on an own recording: the browser asks",
+  "swap keeps the changes",
+  "and swapping back brings them again",
+  "the changes to the first recording are back too",
+  "a time without a result is not in the report",
+  "Start a new test clears everything",
   "no report without a recording",
   "too noisy to judge",
   "report of a noisy file",
+  "voices on both channels: not judged",
+  "a quiet recording gives the same answer, with a remark",
+  "swapped channels: the page asks",
+  "hear one channel alone: caller",
+  "hear one channel alone: bot",
+  "after the swap the question is gone, and the report names the channel",
+  "a short sound during a reply is marked",
   "some noise: judged with a warning",
   "own MP3",
   "swap",
   "swap back",
   "nine-minute recording",
   "a percentage from 20 bot starts on",
+  "long recording: the rows that need an ear come first",
+  "and all rows after a click",
+  "the lanes move along next to a late row",
+  "long report: cut-ins first, the full table at the end",
+  "the button says how many cut-ins are hidden",
   "long recording: some lines first, then all",
   "details: no errors in the console",
   "chart: the numbers of the results file",
   "chart: all bars have the same scale",
   "evidence: the three parts in order",
-  "evidence: Who gets the blame?",
+  "evidence: Who is recorded as interrupting?",
   "evidence: Is our ruler straight?",
   "evidence: Does a smart detector solve it?",
   "evidence: the grid sentence, the missed mark and the plan",
@@ -259,27 +618,37 @@
   "320 x 568: heading, line, button and lanes fit on the first screen",
   "320 px: no sideways scrolling",
   "320 px: no text is cut off",
+  "320 px: every table ends inside its sheet or step",
+  "320 px: the time in a red flag fits",
   "320 px: buttons and fields are at least 44 by 44 px",
   "320 px: text contrast at least 4.5",
   "390 x 700: heading, line, button and lanes fit on the first screen",
   "390 px: no sideways scrolling",
   "390 px: no text is cut off",
+  "390 px: every table ends inside its sheet or step",
+  "390 px: the time in a red flag fits",
   "390 px: buttons and fields are at least 44 by 44 px",
   "390 px: text contrast at least 4.5",
   "390 px: axe finds no violations",
   "768 x 1024: heading, line, button and lanes fit on the first screen",
   "768 px: no sideways scrolling",
   "768 px: no text is cut off",
+  "768 px: every table ends inside its sheet or step",
+  "768 px: the time in a red flag fits",
   "768 px: buttons and fields are at least 44 by 44 px",
   "768 px: text contrast at least 4.5",
   "1024 x 768: heading, line, button and lanes fit on the first screen",
   "1024 px: no sideways scrolling",
   "1024 px: no text is cut off",
+  "1024 px: every table ends inside its sheet or step",
+  "1024 px: the time in a red flag fits",
   "1024 px: buttons and fields are at least 44 by 44 px",
   "1024 px: text contrast at least 4.5",
   "1440 x 900: heading, line, button and lanes fit on the first screen",
   "1440 px: no sideways scrolling",
   "1440 px: no text is cut off",
+  "1440 px: every table ends inside its sheet or step",
+  "1440 px: the time in a red flag fits",
   "1440 px: buttons and fields are at least 44 by 44 px",
   "1440 px: text contrast at least 4.5",
   "colours of text and shapes",
@@ -290,6 +659,31 @@
   "text at 200 percent, 640 px: nothing lost, no sideways scrolling",
   "text size is 200 percent",
   "text at 200 percent, 320 px: nothing lost, no sideways scrolling",
+  "1366 x 650: Stop button and captions while the call plays",
+  "1366 x 650: question and both buttons after the call",
+  "1366 x 650: the focus did not move",
+  "1366 x 650: the whole answer and the next button",
+  "1366 x 650: the price",
+  "1536 x 730: Stop button and captions while the call plays",
+  "1536 x 730: question and both buttons after the call",
+  "1536 x 730: the focus did not move",
+  "1536 x 730: the whole answer and the next button",
+  "1536 x 730: the price",
+  "1440 x 765: Stop button and captions while the call plays",
+  "1440 x 765: question and both buttons after the call",
+  "1440 x 765: the focus did not move",
+  "1440 x 765: the whole answer and the next button",
+  "1440 x 765: the price",
+  "390 x 664: Stop button and captions while the call plays",
+  "390 x 664: question and both buttons after the call",
+  "390 x 664: the focus did not move",
+  "390 x 664: the whole answer and the next button",
+  "390 x 664: the price",
+  "360 x 560: captions while the call plays",
+  "360 x 560: question and both buttons after the call",
+  "360 x 560: the focus did not move",
+  "360 x 560: the whole answer and the next button",
+  "360 x 560: the price",
   "390 x 700: the lanes and the Stop button are in view while the second call plays",
   "320 x 568: the lanes and the Stop button are in view while the second call plays",
   "reduced motion: the line moves once a second",

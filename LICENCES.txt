@@ -7,9 +7,7 @@ MIT Licence. Copyright (c) 2026 Gennadiy Kozlov. Full text: the file LICENSE in 
 
 2. IN THIS FOLDER, MADE BY OTHERS
 
-Overpass typeface (fonts/overpass.woff2, and the same file as text inside fonts/overpass.css)
-  Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
-  SIL Open Font License 1.1. Full text: fonts/OFL.txt
+Nothing. The page has no typeface, picture, sound or program made by others. It uses a typeface that is already on your computer. The voices in data-calls.js come from the model named in section 3.
 
 
 3. USED TO MAKE THE SAMPLE CALLS, NOT IN THIS FOLDER
@@ -18,7 +16,13 @@ Kokoro-82M voice model, voices af_heart and am_michael
   https://huggingface.co/hexgrad/Kokoro-82M
   Apache License 2.0 (weights)
   The sound in data-calls.js was made with this model from our own script. The voices are synthetic.
-The programs that ran the model (kokoro-onnx, ONNX Runtime, phonemizer, ffmpeg) have their own licences. They are not in this folder.
+Programs that ran the model on our computer. None of them is in this folder:
+  kokoro-onnx 0.6.1, MIT Licence, https://github.com/thewh1teagle/kokoro-onnx
+  ONNX Runtime 1.23.2, MIT Licence, https://github.com/microsoft/onnxruntime
+  phonemizer 3.6.0, GNU General Public License v3 or later, https://github.com/bootphon/phonemizer
+  espeakng-loader 0.2.4, https://github.com/thewh1teagle/espeakng-loader. The package names no licence. It loads eSpeak NG, GNU General Public License v3 or later, https://github.com/espeak-ng/espeak-ng
+  NumPy 2.2.6, BSD 3-Clause Licence, https://numpy.org
+  ffmpeg 7.1.1, GNU General Public License v3 or later in the build we used, https://ffmpeg.org
 
 
 4. USED FOR THE MEASUREMENTS, NOT IN THIS FOLDER

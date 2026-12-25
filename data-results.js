@@ -10,8 +10,9 @@
    summary     sentences in plain English. Every number with its denominator.
    tables      [{caption, columns: ['...'], rows: [['...', '...']], note}]. The first cell of a row is its header.
    notes       weaknesses and failed or skipped pieces.
-   ruleCheck   the real DeepEval package on the "Hear it" call. blamed: 'caller', 'bot' or 'nobody'. It decides a sentence on screen 1.
-               caller of n: how often it blamed the caller in part A.
+   ruleCheck   the real DeepEval package on the "Hear it" call. recorded: 'caller', 'bot' or 'nobody' as the one who interrupted. It decides a sentence on screen 1.
+               caller, nobody of n: how often it recorded the caller, or nobody, in part A.
+   facts       the numbers that the page puts into its own sentences, on screen and in every report.
    partB.pass  true or false: was the pass mark reached? false marks the upload as experimental.
    method      how the calls were made.
    protocol    {file, sha256, date, all: the file with all results}. deviations: what was done differently from the protocol. */
@@ -26,6 +27,7 @@
   deviations: [
     "Part C has 28 recordings per language. Section 8 of our plan asked for 200. We knew this before the run: we had set a limit for the download.",
     "After the run we took two extra looks to understand the results: at the six wrong alarms of our rule, and at Smart Turn in the middle of speech. They changed no result and nothing was tuned.",
+    "After the run we added checks around the rule (checks.js) for quiet channels, leaking channels and short sounds. They do not change what the rule says, and the calls of the test pass them without a refusal. Their limits were chosen on these same calls, so they are not an independent test.",
     "The rules of the analyser were not changed. There were no spare recordings for a second run."
   ],
   method: [
@@ -35,32 +37,33 @@
   ruleCheck: {
     status: "done",
     tool: "DeepEval 4.3.7",
-    blamed: "caller",
+    recorded: "caller",
     caller: 34,
+    nobody: 97,
     n: 140
   },
   parts: {
     partA: {
       status: "done",
       date: "2026-12-26",
-      title: "Who gets the blame?",
-      question: "When a bot jumps into a pause, does a test tool give the cut-in to the bot, to the caller, or to nobody?",
-      finding: "In all 140 calls the bot cut in. DeepEval blamed the caller in 34 and the bot in 9. In 97 it reported no interruption.",
+      title: "Who is recorded as interrupting?",
+      question: "When a bot jumps into a pause, does a test tool record the bot, the caller, or nobody as the one who interrupted?",
+      finding: "The bot jumped into the pause in all 140 calls. DeepEval recorded nobody in 97, the caller in 34 and the bot in 9.",
       summary: [
         "We made 140 calls from real recorded sentences in five languages. In each call a bot starts to talk in the middle of the caller’s sentence. Then our rule and the real DeepEval package (version 4.3.7, default settings) judged the same calls.",
-        "Our rule missed 20 of 140. We knew before the run that it must miss these 20. It has no result that blames the caller, so it can never do that.",
+        "Our rule missed 20 of 140. We knew before the run that it must miss these 20. It has no result that names the caller, so it can never do that.",
         "DeepEval was better in the other 140 calls, where the bot waited until the sentence was finished: no false alarm. Our rule gave 6.",
         "These numbers describe the grid we chose, not how often it happens in real calls."
       ],
       chart: {
-        caption: "Who gets the cut-in? 140 calls, clean sound",
+        caption: "Who is recorded as interrupting? 140 calls, clean sound",
         of: 140,
         tools: ["Our rule", "DeepEval 4.3.7"],
         rows: [
           {
             who: "bot",
             label: "The bot",
-            hint: "the true answer in all 140 calls",
+            hint: "the right answer by our definition",
             n: [120, 9]
           },
           {
@@ -137,8 +140,9 @@
       },
       tables: [],
       notes: [
-        "DeepEval follows its own published rules. It does not promise to find a bot that jumps into a pause.",
-        "DeepEval blamed the caller mostly when both talked at the same time for 1 second or more: 28 of 30 calls in the 6 kinds of calls where the bot keeps talking and the caller goes on 0.9 to 1.5 seconds after the bot start. We chose this group after the run.",
+        "We defined a cut-in before the test: the bot starts inside the caller’s sentence. Our rule was made for this definition, and DeepEval was not. Some of these pauses are natural ends of a clause, where a person might also have started to speak.",
+        "DeepEval follows its own published rules. It does not promise to find a bot that jumps into a pause, and it does not say whose fault an interruption is.",
+        "DeepEval recorded the caller mostly when both talked at the same time for 1 second or more: 28 of 30 calls in the 6 kinds of calls where the bot keeps talking and the caller goes on 0.9 to 1.5 seconds after the bot start. We chose this group after the run.",
         "Our 20 misses are all calls with a pause of 4 seconds and a wait of 0.5 or 0.6 seconds. The bot had finished before the caller went on, or the caller went on more than 3 seconds after the bot start. Our rule calls that a normal reply."
       ]
     },
@@ -147,12 +151,20 @@
       date: "2026-12-26",
       title: "Is our ruler straight?",
       pass: false,
+      facts: {
+        rules: "1.0",
+        found: 120,
+        cutins: 140,
+        wrong: 7,
+        alarms: 127,
+        silenceP95Ms: 340
+      },
       question: "How often is our rule right, and how exact is the measured silence?",
       finding: "Not straight enough. Our rule did not reach the mark that we had set before the run.",
       summary: [
         "The mark was: precision and recall of at least 0.95 on clean sound and on phone sound. Because we did not reach it, the upload is marked “experimental”.",
         "Precision, the share of alarms that are real: 120 of 127 (0.945) on clean sound and 120 of 125 (0.960) on phone sound.",
-        "Recall, the share of cut-ins found: 120 of 140 (0.857) on both. The rule found all 120 cut-ins that it can find. The other 20 are outside its reach, so 0.95 was not possible. We knew that before the run and did not change the mark.",
+        "Recall, the share of cut-ins found: 120 of 140 (0.857) on both. It raised an alarm in all 120 cut-ins within its reach. The other 20 are outside its reach, so 0.95 was not possible. We knew that before the run and did not change the mark.",
         "The measured silence was wrong by 85 ms in the middle case on clean sound and 90 ms on phone sound. In 95 percent of the calls the error was at most 340 and 400 ms."
       ],
       tables: [
@@ -172,7 +184,10 @@
       ],
       notes: [
         "All 6 false alarms on clean sound are in English recordings (6 of 28 English calls). The rule took other sound in the pause for speech. It measures loudness and cannot tell speech from a breath or a noise.",
+        "In these 6 recordings the rule raised an alarm in both calls, with and without a cut-in. So 6 of the 120 hits do not show that it measured the pause.",
         "1 more alarm was one bot sentence that was counted as two bot starts.",
+        "A short “okay” or a breath while the bot gives a correct reply is counted as a cut-in. Our test had no such calls, so the real number of wrong alarms can be higher.",
+        "After the run we added a mark to the page: “Short sound: listen”. It stands next to a cut-in that rests on a caller sound under 1 second. On these calls it marks 3 of 6 wrong alarms in the calls without a cut-in, and 0 of 120 right ones.",
         "In 5 of 120 found cut-ins on clean sound the rule said “Spoke over the caller” and not “Cut in on a pause”. The silence is then shown as 0.",
         "Part of the false alarms may come from our calls: we made the pauses longer with sound from the same pause, and in some recordings this sound was uneven.",
         "The noise in this test is steady. Real background sound changes and will be harder."
@@ -183,7 +198,11 @@
       date: "2026-12-26",
       title: "Does a smart detector solve it?",
       question: "How often does a model that listens for the end of a turn take a pause for the end?",
-      finding: "Not in this small test. Smart Turn v3.2 took 121 of 140 pauses inside a sentence for the end.",
+      facts: {
+        taken: 121,
+        pauses: 140
+      },
+      finding: "It does not solve it. In this small test Smart Turn v3.2 took 121 of 140 pauses inside a sentence for the end.",
       summary: [
         "121 of 140 is 86 percent, with a 95 percent interval from 80 to 91. The model heard each sentence, in phone sound, up to 0.2 seconds after the pause began.",
         "It recognised 130 of 140 real ends (93 percent).",
@@ -204,7 +223,8 @@
         }
       ],
       notes: [
-        "Another study found 75.6 to 81.6 percent for English (see “Published research” below). We repeat it in four more languages.",
+        "Another study found 75.6 to 81.6 percent for English (see “Published research” below). We did a similar small test with a newer version of the model, with phone sound, in five languages.",
+        "We tested the model alone, not a whole phone system. The other study also ran the whole system on 75 recordings and saw one premature stop. Its author writes that this was too few to decide.",
         "Some pauses are natural ends of a clause. A listener might also think that the speaker had finished.",
         "The people read sentences aloud. That is not how people talk on the phone.",
         "After the run we also cut 55 other recordings in the middle of speech. The model said “finished” for 37 of 55. So on this kind of speech it says “finished” very often, not only at pauses."
@@ -231,21 +251,26 @@
   /* The public rule we quote. From the documentation of DeepEval, opened on 2026-12-26. */
   rule: [
     { text: 'DeepEval is an open tool for testing AI systems. It has two rules for interruptions in voice calls: one for the bot and one for the caller.', source: 'DeepEval on GitHub', url: 'https://github.com/confident-ai/deepeval' },
-    { text: 'The rule for the caller says that a caller’s line can only interrupt if it “starts while the agent has the floor”. The bot has the floor when it has been talking for more than half a second. The line then counts as an interruption if the caller stops within 1.5 seconds, or if both talk for 1 second or more.', source: 'DeepEval, User Interruption', url: 'https://deepeval.com/docs/metrics-user-interruption' },
-    { text: 'The rule for the bot counts two cases. In the first, the bot starts while the caller is talking. In the second, the caller starts within half a second after the bot, and the bot then stops within 1.5 seconds.', source: 'DeepEval, Agent Interruption', url: 'https://deepeval.com/docs/metrics-agent-interruption' }
+    { text: 'The rule for the caller: a caller’s line starts after at least 1 second of the caller’s own silence and lasts 1 second or more. It can only interrupt if it “starts while the agent has the floor”. The bot has the floor when it has been talking for more than half a second. The line then counts as an interruption if the caller stops within 1.5 seconds, or if both talk for 1 second or more.', source: 'DeepEval, User Interruption', url: 'https://deepeval.com/docs/metrics-user-interruption' },
+    { text: 'The rule for the bot counts two cases. In the first, the bot starts while the caller is talking, and then stops within 1.5 seconds or both talk for 1 second or more. In the second, the caller starts within half a second after the bot, and the bot stops within 1.5 seconds. The second case does not count if the caller had been silent for more than 4 seconds.', source: 'DeepEval, Agent Interruption', url: 'https://deepeval.com/docs/metrics-agent-interruption' },
+    { text: 'These rules record who started to talk over whom. They do not say whose fault it is. DeepEval writes that a caller who interrupts is not always the bot’s fault. Another score in the same package, Turn-Taking Naturalness, counts each such interruption against the bot’s reply.', source: 'DeepEval, questions at the end of the page', url: 'https://deepeval.com/docs/metrics-user-interruption' }
   ],
 
   /* A date in the limits. Check it again on the day of publication. */
-  standard: { text: 'EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026. On 26 December the page of the European Commission still named V3.2.1 as the latest cited version.',
+  standard: { text: 'EN 301 549 V4.1.1 was published in September 2026. On 26 December 2026 the page of the European Commission still named V3.2.1 as the latest version cited in the Official Journal. This may change soon.',
     source: 'European Commission', url: 'https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation' },
+
+  /* Screen 1, after the second call: why it matters and who it is for. The study is the first one under "Published research". */
+  why: { text: 'In a study of 41 people who stutter, a voice assistant cut off 23.8 percent of their utterances on average. Its target for the general population was 3 percent.', source: 'Lea and others, CHI 2023', url: 'https://arxiv.org/pdf/2302.09044',
+    who: 'This page is for the teams that release phone bots, and for the organisations that want proof.' },
 
   /* Published research. Not ours. */
   research: [
     { text: 'In a study of 41 people who stutter, a voice assistant’s end-of-speech detector cut off 23.8 percent of their utterances on average. Its target for the general population was 3 percent. For 7 of the 41 people it was more than half. The speech was US English, for a voice assistant, not for phone calls.',
       source: 'Lea and others, CHI 2023', url: 'https://arxiv.org/pdf/2302.09044' },
-    { text: 'In 2,760 English recordings, 8.0 percent of the clips from people in their twenties had an inner pause of 700 ms or more. For people in their sixties it was 19.7 percent.',
+    { text: 'In 2,760 English recordings, 8.0 percent of the clips from people in their twenties had an inner pause of 700 ms or more. For people in their sixties it was 19.7 percent, and for people in their seventies 16.6 percent.',
       source: 'asr-age-gap study', url: 'https://github.com/Kayvan-Zahiri/asr-age-gap' },
-    { text: 'In the same study, a turn detection model took 75.6 to 81.6 percent of 1,345 inner pauses for the end of the turn in its three age groups. The differences between the groups were not clear. Some of these pauses are natural ends of a clause, where a listener might think the same.',
+    { text: 'In the same study, a turn detection model took 75.6 to 81.6 percent of 1,345 inner pauses for the end of the turn in its three age groups. The differences between the groups were not clear. Some of these pauses are natural ends of a clause, where a listener might think the same. The study then ran the whole system on 75 recordings and saw one premature stop. The author writes that this was too few to decide.',
       source: 'asr-age-gap study', url: 'https://github.com/Kayvan-Zahiri/asr-age-gap' }
   ]
 };

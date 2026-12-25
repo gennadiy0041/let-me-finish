@@ -1,0 +1,388 @@
+{
+ "note": "Made after the run. The limits in checks.js were chosen on these recordings.",
+ "date": "2026-12-25T22:34:18.786Z",
+ "rules": "1.0",
+ "checks": "1.0",
+ "checksSha256": "632c9abf70c957ffc4ee314f8d55d331652861dc925fd6d1ae81a1504fd1c878",
+ "scriptSha256": "0cfa9e3fe80992156ebfbd8a8ee3470a7854e99497623bc0874d0ae6ad9f37d3",
+ "limits": {
+  "quietDb": -35,
+  "silentDb": -60,
+  "targetDb": -22,
+  "smoothSteps": 5,
+  "lagSteps": 40,
+  "windowDb": 6,
+  "sharedTime": 0.45,
+  "sharedFollow": 0.4,
+  "followBot": 0.6,
+  "followCaller": 0.4,
+  "echoBot": 0.3,
+  "echoCaller": 0.3,
+  "shortMs": 1000,
+  "joinMs": 1000
+ },
+ "none": {
+  "n": 560,
+  "refused": 0,
+  "louder": 0,
+  "echoWarned": 63
+ },
+ "short": {
+  "clean": {
+   "true": 120,
+   "trueMarked": 0,
+   "wrong": 6,
+   "wrongMarked": 3
+  },
+  "phone": {
+   "true": 120,
+   "trueMarked": 0,
+   "wrong": 4,
+   "wrongMarked": 1
+  }
+ },
+ "long": {
+  "n": 70,
+  "none": {
+   "refused": 0,
+   "warned": 0
+  },
+  "leaks": [
+   {
+    "name": "Both ways",
+    "db": -25,
+    "n": 70,
+    "wrong": 4,
+    "refused": 0,
+    "warned": 0,
+    "silent": 4
+   },
+   {
+    "name": "Both ways",
+    "db": -20,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Both ways",
+    "db": -17,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Both ways",
+    "db": -14,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Both ways",
+    "db": -8,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Both ways",
+    "db": -3,
+    "n": 70,
+    "wrong": 69,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -25,
+    "n": 70,
+    "wrong": 4,
+    "refused": 0,
+    "warned": 0,
+    "silent": 4
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -20,
+    "n": 70,
+    "wrong": 70,
+    "refused": 51,
+    "warned": 19,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -17,
+    "n": 70,
+    "wrong": 70,
+    "refused": 64,
+    "warned": 6,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -14,
+    "n": 70,
+    "wrong": 70,
+    "refused": 68,
+    "warned": 2,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -8,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel",
+    "db": -3,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -25,
+    "n": 70,
+    "wrong": 0,
+    "refused": 0,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -20,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -17,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -14,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -8,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Caller into the bot channel",
+    "db": -3,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -25,
+    "n": 70,
+    "wrong": 70,
+    "refused": 0,
+    "warned": 49,
+    "silent": 21
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -20,
+    "n": 70,
+    "wrong": 70,
+    "refused": 37,
+    "warned": 33,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -17,
+    "n": 70,
+    "wrong": 70,
+    "refused": 58,
+    "warned": 12,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -14,
+    "n": 70,
+    "wrong": 70,
+    "refused": 66,
+    "warned": 4,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -8,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   },
+   {
+    "name": "Bot into the caller channel, 0.12 s later",
+    "db": -3,
+    "n": 70,
+    "wrong": 70,
+    "refused": 70,
+    "warned": 0,
+    "silent": 0
+   }
+  ]
+ },
+ "overlap": {
+  "n": 280,
+  "refused": 0,
+  "warned": 36
+ },
+ "quiet": {
+  "n": 280,
+  "version": "phone",
+  "rows": [
+   {
+    "db": 0,
+    "alone": {
+     "found": 120,
+     "wrong": 4,
+     "refused": 0,
+     "measured": 280,
+     "medianAbs": 90
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 4,
+     "refused": 0,
+     "louder": 0,
+     "measured": 280,
+     "medianAbs": 90
+    }
+   },
+   {
+    "db": -10,
+    "alone": {
+     "found": 120,
+     "wrong": 1,
+     "refused": 0,
+     "measured": 280,
+     "medianAbs": 130
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 1,
+     "refused": 0,
+     "louder": 2,
+     "measured": 280,
+     "medianAbs": 130
+    }
+   },
+   {
+    "db": -15,
+    "alone": {
+     "found": 120,
+     "wrong": 1,
+     "refused": 0,
+     "measured": 280,
+     "medianAbs": 160
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 2,
+     "refused": 0,
+     "louder": 248,
+     "measured": 280,
+     "medianAbs": 140
+    }
+   },
+   {
+    "db": -20,
+    "alone": {
+     "found": 119,
+     "wrong": 0,
+     "refused": 0,
+     "measured": 278,
+     "medianAbs": 220
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 3,
+     "refused": 0,
+     "louder": 280,
+     "measured": 280,
+     "medianAbs": 90
+    }
+   },
+   {
+    "db": -25,
+    "alone": {
+     "found": 102,
+     "wrong": 0,
+     "refused": 3,
+     "measured": 255,
+     "medianAbs": 400
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 3,
+     "refused": 0,
+     "louder": 280,
+     "measured": 280,
+     "medianAbs": 90
+    }
+   },
+   {
+    "db": -30,
+    "alone": {
+     "found": 2,
+     "wrong": 0,
+     "refused": 267,
+     "measured": 12,
+     "medianAbs": 2010
+    },
+    "checked": {
+     "found": 120,
+     "wrong": 3,
+     "refused": 0,
+     "louder": 280,
+     "measured": 280,
+     "medianAbs": 90
+    }
+   }
+  ]
+ }
+}

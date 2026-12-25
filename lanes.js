@@ -65,13 +65,14 @@
     return lines;
   }
 
-  /* m: result of LMF.analyse. o: { width, unit (1 = 16 px text), cuts: {index: 'cutin' | 'unsure'}, captions, measure(text, px), compact } */
+  /* m: result of LMF.analyse. o: { width, unit (1 = 16 px text), cuts: {index: 'cutin' | 'unsure'}, captions, measure(text, px),
+     compact, low (thin lanes for a low window), window: { from, to } (one line with only this part of the call) } */
   function draw(m, o) {
     var u = o.unit || 1, W = Math.max(200, o.width), wide = !o.compact && W >= 700 * u;
     var measure = o.measure || function (t, px) { return t.length * px * 0.52; };
     var gut = wide ? 84 * u : 0, small = (wide ? 15 : 12.5) * u;
-    var long = m.durationMs > 90000, L = layout(m, W - gut, (long ? 20 : wide ? 44 : 27) * (u > 1 ? Math.min(u, 1.5) : 1), 160), pps = L.pps;
-    var bar = (wide ? (L.rows.length < 3 ? 66 : 38) : 30) * u, axis = (wide ? 30 : 21) * u;
+    var long = m.durationMs > 90000, L = o.window ? { rows: [o.window], pps: Math.min(160, (W - gut) / (o.window.to - o.window.from) * 1000) } : layout(m, W - gut, (long ? 20 : wide ? 44 : 27) * (u > 1 ? Math.min(u, 1.5) : 1), 160), pps = L.pps;
+    var bar = (wide ? (L.rows.length < 3 && !o.low ? 66 : 38) : 30) * u, axis = (wide ? 30 : 21) * u;
     var d = distances(m), cuts = o.cuts || {}, id = 'lmf-hatch-' + (++serial);
 
     /* words above and below the lanes, only when there is room */

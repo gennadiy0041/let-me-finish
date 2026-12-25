@@ -45,6 +45,11 @@ test('the flag of a cut-in stays inside the picture and hides no number half', (
     assert.equal(html.join('').split('class="mark"').length - 1, 3);
   });
 });
+test('one line with only a part of the call, for the row that is playing', () => {
+  const c = CALLS.find(x => x.id === 'sample-hurried'), from = 10500, p = D.draw(model(c), { width: 900, cuts: { 2: 'cutin' }, window: { from, to: from + 8000 } }), html = p.html.join('');
+  assert.equal(p.html.length, 1);
+  assert.ok(html.includes('Cut-in 0:12.5') && !/NaN|undefined|Infinity/.test(html));
+});
 test('clock and escape', () => {
   assert.deepEqual([D.clock(7786), D.clock(59960), D.clock(65000, true), D.secs(2410)], ['0:07.8', '1:00.0', '1:05', '2.4']);
   assert.equal(D.esc('<b a="1">&'), '&lt;b a=&quot;1&quot;&gt;&amp;');

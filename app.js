@@ -1,11 +1,11 @@
-/* Let Me Finish: the page. Uses analyser.js, commonrule.js, lanes.js, data-calls.js and data-results.js.
+/* Let Me Finish: the page. Uses analyser.js, checks.js, commonrule.js, lanes.js, data-calls.js and data-results.js.
    Nothing is stored and nothing is sent. */
 (function () {
   'use strict';
-  const A = window.LMF, D = window.LMFLanes, R = window.LMF_RESULTS;
+  const A = window.LMF, C = window.LMFChecks, D = window.LMFLanes, R = window.LMF_RESULTS;
   const CALLS = {};
   window.LMF_CALLS.calls.forEach(c => { CALLS[c.id] = c; });
-  const MAX_MINUTES = 10, MAX_MB = 100, RATE = 48000, LEAD = 2000;
+  const MAX_MINUTES = 10, MAX_MB = 120, RATE = 48000, LEAD = 2000;
 
   /* ---------- small helpers ---------- */
   const $ = id => document.getElementById(id);
@@ -28,8 +28,9 @@
     $('status').textContent = '';
     sayTimer = setTimeout(() => { $('status').textContent = text; }, wait || 60);
   }
-  const pen = document.createElement('canvas').getContext('2d');
-  function measure(text, px) { pen.font = '600 ' + px + 'px Overpass, "Segoe UI", system-ui, sans-serif'; return pen.measureText(text).width; }
+  /* The page draws all digits with the same width, the canvas may not. So every digit is measured as a 0. */
+  const pen = document.createElement('canvas').getContext('2d'), FONT = getComputedStyle(document.body).fontFamily;
+  function measure(text, px) { pen.font = '700 ' + px + 'px ' + FONT; return pen.measureText(text.replace(/\d/g, '0')).width; }
   const unit = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
 
   /* ---------- sound: one player, both voices in both ears ---------- */
@@ -50,7 +51,7 @@
     p.button.textContent = p.label;
     p.onEnd(p.finished);
   }
-  /* o: button, buffer, from (ms), gain, onTick(ms), onEnd(finished). A second press on the same button stops the sound. */
+  /* o: button, buffer, from (ms), gain, only (0 or 1: one channel alone), onTick(ms), onEnd(finished). A second press on the same button stops the sound. */
   function play(o) {
     if (now && now.button === o.button) { stop(); return; }
     stop();
@@ -67,8 +68,7 @@
     sum.gain.value = o.gain || 1;
     src.buffer = o.buffer;
     src.connect(parts);
-    parts.connect(sum, 0);
-    parts.connect(sum, 1);
+    [0, 1].filter(k => o.only == null || k === o.only).forEach(k => parts.connect(sum, k));
     sum.connect(volume);
     const from = (o.from || 0) / 1000, end = o.buffer.duration, p = Object.assign({}, o, { src, label: o.button.textContent, finished: false });
     const t0 = audio.currentTime + 0.05, clock0 = performance.now();
@@ -95,13 +95,14 @@
 
   /* ---------- a view of one call: the lanes, the moving line, the redraw when the width changes ---------- */
   function lanesView(host) {
-    const v = { model: null, cuts: {}, captions: null, only: null, rows: [], lines: [] };
+    const v = { model: null, cuts: {}, captions: null, only: null, window: null, low: null, rows: [], lines: [] };
     let width = 0, size = 0, last = null;
     v.draw = () => {
       if (!v.model || !host.clientWidth) return;
       width = host.clientWidth;
       size = unit();
-      const pic = D.draw(v.model, { width, unit: size, cuts: v.cuts, captions: v.captions, measure });
+      const low = !!(v.low && v.low());                                                           // in a low window the words are left out: captions and transcript have them
+      const pic = D.draw(v.model, { width, unit: size, cuts: v.cuts, captions: low ? null : v.captions, measure, low, window: v.window });
       v.rows = pic.rows;
       v.lines = pic.rows.map((r, i) => i);
       if (v.only) v.lines = v.only(pic.rows);
@@ -122,7 +123,10 @@
         g.setAttribute('transform', 'translate(' + (v.gutter + (t - r.from) * v.pps / 1000).toFixed(1) + ' 0)');
       });
     };
-    new ResizeObserver(() => { if (Math.abs(host.clientWidth - width) > 1 || unit() !== size) requestAnimationFrame(v.draw); }).observe(host);
+    let wasLow = null;
+    const again = () => { const low = !!(v.low && v.low()); if (Math.abs(host.clientWidth - width) > 1 || unit() !== size || low !== wasLow) { wasLow = low; requestAnimationFrame(v.draw); } };
+    new ResizeObserver(again).observe(host);
+    window.addEventListener('resize', again);
     return v;
   }
   function captionsAt(call, ms, callerBox, botBox) {
@@ -165,26 +169,32 @@
 
   /* ================= 1. HEAR IT ================= */
   const hear = { view: lanesView($('hear-lanes')), a: null, b: null };
+  hear.view.low = () => innerHeight < 800 * unit();
   function hearParts(o) {
     show($('hear-idle'), !!o.idle);
     show($('hear-captions'), !!o.captions);
     show($('hear-question'), !!o.question);
     show($('hear-answer'), !!o.answer);
+    show($('hear-rule'), !!o.answer && !!$('hear-rule').textContent);
     show($('hear-price'), !!o.price);
+    show($('hear-why'), !!o.price);
     show($('hear-next'), !!o.next);
     show($('hear-onward'), !!o.price);
   }
-  /* On a phone the second button is below the lanes. Bring the lanes into view, but never push the pressed button out of it. */
-  function inView(button) {
-    const l = $('hear-lanes').getBoundingClientRect(), b = button.getBoundingClientRect();
-    if (Math.min(l.top, b.top) < 0 || Math.max(l.bottom, b.bottom) > innerHeight) window.scrollBy({ top: b.top < l.top ? b.top - 8 : Math.max(l.top - 8, b.bottom + 8 - innerHeight) });
+  /* Scrolls just enough to show everything from the top of a to the end (or to the end of what stands under the lanes). The focus does not move.
+     If all of it is higher than the window, the part under the lanes comes first, with as much of the lanes as fits. */
+  function bring(a, end) {
+    const slot = $('hear-slot'), shown = end || Array.from(slot.children).filter(k => !k.hidden).pop() || slot;
+    const top = a.getBoundingClientRect().top - 8, from = slot.getBoundingClientRect().top, to = shown.getBoundingClientRect().bottom + 8, H = innerHeight;
+    const by = top >= 0 && to <= H ? 0 : to - top <= H ? (to > H ? to - H : top) : Math.min(to - H, from - 8);
+    if (by) window.scrollBy({ top: by });
   }
   function hearPlay(button, x, call, before, after) {
     if (now && now.button === button) { stop(); return; }
     stop();
     hear.view.set({ model: x.res, captions: call.captions, cuts: {} });
     before();
-    inView(button);
+    if (button === $('hear-play')) bring(button); else bring($('hear-lanes'), button);
     play({
       button, buffer: x.buffer,
       onTick: ms => { hear.view.head(ms); captionsAt(call, ms, $('cap-caller'), $('cap-bot')); },
@@ -194,6 +204,7 @@
   function ask() {
     all('#hear-question button').forEach(b => b.setAttribute('aria-pressed', 'false'));
     hearParts({ question: true });
+    bring($('hear-lanes'));
   }
   $('hear-play').addEventListener('click', () => {
     if (!hear.a) return;
@@ -207,27 +218,28 @@
     stop();
     hear.view.set({ model: hear.a.res, captions: CALLS['hear-hurried'].captions, cuts: {} });
     ask();
-    $('hear-question').scrollIntoView({ block: 'center' });
     $('hear-question').querySelector('button').focus({ preventScroll: true });
   });
   /* What the public rule says about this call: from the real package when it has been run, else our reading of its documentation. */
   function publicRule() {
     const c = R.ruleCheck, link = ' <a href="#rule">See the rule</a>';
     if (c.status === 'done') {
-      return c.blamed === 'caller' ? ' A public rule for testing voice bots says: the caller interrupted.' + link
-        : c.blamed === 'nobody' ? ' A public rule for testing voice bots does not count this against the bot.' + link : '';
+      return c.recorded === 'caller' ? 'A public rule for testing voice bots records it the other way round: the caller interrupted.' + (c.n ? ' In our ' + c.n + ' test calls it did this in ' + c.caller + '. In ' + c.nobody + ' it reported nothing.' : '') + link
+        : c.recorded === 'nobody' ? 'A public rule for testing voice bots does not count this against the bot.' + link : '';
     }
     const v = window.LMFCommon.judge(hear.a.res.caller, hear.a.res.botSpeech);
-    return v.some(x => x.blamed === 'caller') && !v.some(x => x.blamed === 'bot') ? ' A public rule for testing voice bots, as we read it, says: the caller interrupted.' + link : '';
+    return v.some(x => x.blamed === 'caller') && !v.some(x => x.blamed === 'bot') ? 'A public rule for testing voice bots, as we read it, records it the other way round: the caller interrupted.' + link : '';
   }
   all('#hear-question button').forEach(b => b.addEventListener('click', () => {
     const res = hear.a.res, i = res.events.findIndex(e => e.kind === 'cutin');
     all('#hear-question button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     $('hear-answer').innerHTML = i < 0 ? 'This browser measured the call in a way we did not expect, so there is no answer here.'
-      : '<strong>The bot spoke after ' + secs(res.events[i].silenceMs) + ' seconds of silence, while the caller was in the middle of a sentence.</strong> We call that a cut-in.' + publicRule();
+      : '<strong>The bot spoke after ' + secs(res.events[i].silenceMs) + ' seconds of silence, while the caller was in the middle of a sentence.</strong> We call that a <span class="one">cut-in</span>.';
+    $('hear-rule').innerHTML = i < 0 ? '' : publicRule();
     hear.view.set({ model: res, captions: CALLS['hear-hurried'].captions, cuts: i < 0 ? {} : { [i]: 'cutin' } });
     hearParts({ question: true, answer: true, next: true });
-    say($('hear-answer').textContent.replace(' See the rule', ''));
+    bring($('hear-lanes'));
+    say(($('hear-answer').textContent + ' ' + $('hear-rule').textContent).replace(' See the rule', ''));
   }));
   $('hear-patient').addEventListener('click', () => {
     hearPlay($('hear-patient'), hear.b, CALLS['hear-patient'], () => hearParts({ captions: true, next: true }), () => {
@@ -236,7 +248,8 @@
       $('hear-price').innerHTML = !cut || !reply || cuts ? 'This browser measured the call in a way we did not expect, so there is no result here.'
         : '<strong>The caller finished.</strong> The price: ' + secs(reply.silenceMs - cut.silenceMs) + ' seconds more silence after every answer.';
       hearParts({ price: true, next: true });
-      say($('hear-price').textContent);
+      bring($('hear-lanes'));
+      say($('hear-price').textContent + ' ' + $('hear-why').textContent);
     });
   });
 
@@ -253,7 +266,7 @@
     if (!$('try-rows').clientWidth) return;                                                     // hidden, for example while the report is printed
     all('.setting', $('try-rows')).forEach((li, i) => {
       const T = settings[i] * 1000, box = li.querySelector('.track'), hit = ms != null && ms >= T, state = li.querySelector('.state');
-      const text = hit ? 'would have cut in' : ms != null && !running ? 'would have waited' : '';
+      const text = hit ? 'would have cut in' : ms != null && !running ? 'this setting alone would have waited' : '';
       if (state.textContent !== text) state.textContent = text;
       li.classList.toggle('hit', hit);
       const w = box.clientWidth, h = box.clientHeight, still = calm.matches && running ? (hit ? T : null) : ms;     // reduced motion: no growing bars
@@ -325,8 +338,17 @@
   /* ================= 3. TEST A BOT ================= */
   const WORDS = { cutin: 'Cut in on a pause', over: 'Spoke over the caller', normal: 'Normal reply', reprompt: 'Asked again before the caller spoke', opening: 'Opening line' };
   const CHOICE = { cutin: 'Cut-in', not: 'Not a cut-in', unsure: 'Cannot tell' };
-  const test = { view: lanesView($('test-lanes')), S: null, all: false };
+  const SHORT = 'Short sound: listen';
+  const test = { view: lanesView($('test-lanes')), S: null, all: false, allRows: false, unsaved: false };
   let busy = 0;
+
+  /* The one sentence that must stand next to every result: what our own test said about the rule. */
+  function caution() {
+    const b = R.parts.partB, f = b.facts;
+    if (b.status !== 'done' || !f) return 'Not tested yet on real recorded speech. Check each row by ear.';
+    return (b.pass ? '' : 'Experimental. ') + 'In our test on real recorded speech this rule found ' + f.found + ' of ' + f.cutins + ' cut-ins, and ' + f.wrong + ' of its ' + f.alarms + ' alarms were wrong.' +
+      (b.pass ? '' : ' That is below the mark that we had set before the test.') + ' In 95 percent of the calls the error of the measured silence was ' + (f.silenceP95Ms / 1000).toFixed(2) + ' seconds or less. Check each row by ear.';
+  }
 
   const samples = ['sample-hurried', 'sample-middle', 'sample-patient'];
   samples.forEach(id => {
@@ -336,11 +358,14 @@
     $('samples').append(b);
   });
   function pressed(id) { samples.forEach(s => $(s).setAttribute('aria-pressed', String(s === id))); }
+  /* A file that cannot be used never closes the recording that is open. */
   function fail(text) {
-    $('file-error').textContent = text;
-    show($('file-error'), !!text);
-    if (text) { test.S = null; pressed(null); refresh(true); say(text); }
+    const full = text && test.S ? text + ' “' + test.S.name + '” is still open below.' : text;
+    $('file-error').textContent = full;
+    show($('file-error'), !!full);
+    if (full) say(full);
   }
+  function kept(text) { $('kept').textContent = text; show($('kept'), !!text); }
   async function loadSample(id, tell) {
     const job = ++busy;
     stop();
@@ -348,8 +373,7 @@
     const buffer = await decode(bytesOf(CALLS[id].mp3));
     if (job !== busy) return;
     $('file').value = '';
-    pressed(id);
-    open({ name: CALLS[id].title, sample: true, call: CALLS[id], buffer, gain: 1 }, tell);
+    open({ key: id, name: CALLS[id].title, sample: true, call: CALLS[id], buffer, gain: 1 }, tell);
   }
 
   /* The head of a WAV file: channels, sample rate and length, so that a wrong file is refused before it is decoded. */
@@ -378,14 +402,14 @@
   }
   const MONO = 'This file has only one channel, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other.';
   const TWICE = 'Both channels of this file have the same sound, so we cannot tell the caller from the bot. Record the caller on one channel and the bot on the other.';
-  const UNREADABLE = 'This browser cannot read the file as sound. Try WAV, MP3, M4A or OGG.';
+  const UNREADABLE = 'This browser cannot read this kind of sound file. Save it as WAV (16-bit PCM) or as MP3, with two channels.';
   const tooLong = s => 'This recording is ' + (s / 60).toFixed(1) + ' minutes long. The limit is ' + MAX_MINUTES + ' minutes.';
   $('file').addEventListener('change', async () => {
     const f = $('file').files[0], job = ++busy;
     if (!f) return;
     stop();
     fail('');
-    if (f.size > MAX_MB * 1e6) return fail('This file has ' + Math.round(f.size / 1e6) + ' MB. The limit is ' + MAX_MB + ' MB.');
+    if (f.size > MAX_MB * 1e6) return fail('This file has ' + Math.round(f.size / 1e6) + ' MB. The limit is ' + MAX_MB + ' MB. Save it as MP3, or as WAV at 8 kHz.');
     $('file-check').textContent = 'Reading the file.';
     let bytes, buffer;
     try {
@@ -409,53 +433,80 @@
     if (A.sameSound(l, r)) return fail(TWICE);
     let peak = 0;
     for (let i = 0; i < l.length; i++) { const x = Math.abs(l[i] + r[i]); if (x > peak) peak = x; }
-    pressed(null);
-    open({ name: f.name, sample: false, buffer, gain: Math.min(4, 0.9 / (peak || 1)) }, true);
+    open({ key: [f.name, f.size, f.lastModified].join('|'), name: f.name, sample: false, buffer, gain: Math.min(4, 0.9 / (peak || 1)) }, true);
   });
 
+  /* The tester's work: decisions and played rows, for each recording and for each side of it, until the page is closed.
+     So a wrong click, another recording or a swap never throws it away. */
+  let work = new Map();
+  function sideOf(S) {
+    if (!work.has(S.key)) work.set(S.key, [0, 1].map(() => ({ decisions: [], heard: [] })));
+    return work.get(S.key)[S.swapped ? 1 : 0];
+  }
+  const changes = S => S ? S.decisions.filter(Boolean).length : 0;
+
   function open(o, tell) {
-    const S = Object.assign({ swapped: false }, o);
+    const S = Object.assign({ swapped: false }, o), old = test.S;
     measureCall(S);
-    const q = S.res.quality, empty = ['caller', 'bot'].filter(k => q[k].reason === 'silent');
-    if (empty.length) return fail('We found no sound on the ' + list(empty) + ' channel. Record the caller on one channel and the bot on the other.');
+    const empty = S.look.refuse.filter(x => x.reason === 'silent').map(x => x.side);
+    if (empty.length) return fail('We found no sound on the ' + list(empty) + ' channel, or it is much too quiet. Record the caller on one channel and the bot on the other.');
+    pressed(S.sample ? S.key : null);
     test.S = S;
-    test.all = false;
+    test.all = test.allRows = false;
+    const again = changes(S), left = old && old.key !== S.key ? changes(old) : 0;
+    kept([left ? 'Your ' + many(left, 'change') + ' to “' + old.name + '” ' + (left === 1 ? 'is' : 'are') + ' kept while this page is open. Open it again to go on.' : '', again ? many(again, 'change') + ' of yours to this recording ' + (again === 1 ? 'is' : 'are') + ' back.' : ''].filter(Boolean).join(' '));
+    askSameBot(S);
     refresh(true);
-    if (tell) say(S.name + '. ' + headline(S) + '.');
+    if (tell) say([S.name + '. ' + headline(S) + '.', $('kept').textContent, $('same-bot').hidden ? '' : 'Same bot as before? Please choose Keep or Clear.'].filter(Boolean).join(' '));
   }
   function measureCall(S) {
     const ch = S.swapped ? [1, 0] : [0, 1];
-    S.res = A.analyse(S.buffer.getChannelData(ch[0]), S.buffer.getChannelData(ch[1]), S.buffer.sampleRate);
-    S.decisions = [];
-    S.judged = S.res.quality.caller.verdict !== 'refuse' && S.res.quality.bot.verdict !== 'refuse';
+    S.look = C.look(A, S.buffer.getChannelData(ch[0]), S.buffer.getChannelData(ch[1]), S.buffer.sampleRate);
+    S.res = S.look.res;
+    Object.assign(S, sideOf(S));                                                                // decisions and heard
+    S.judged = !S.look.refuse.length;
     S.wait = null;
+    S.waitTouched = false;
   }
   $('swap').addEventListener('click', () => {
     const S = test.S;
     if (!S) return;
     stop();
-    const changed = S.decisions.some(Boolean);
+    const left = changes(S);
     S.swapped = !S.swapped;
     measureCall(S);
+    const back = changes(S);
+    kept(left ? 'Your ' + many(left, 'change') + ' ' + (left === 1 ? 'is' : 'are') + ' kept. Swap back to see ' + (left === 1 ? 'it' : 'them') + ' again.' : back ? many(back, 'change') + ' of yours ' + (back === 1 ? 'is' : 'are') + ' back.' : '');
     refresh(true);
-    say('Caller and bot are swapped. ' + headline(S) + '.' + (changed ? ' Your changes to the rows were cleared.' : ''));
+    say('Caller and bot are swapped. ' + headline(S) + '. ' + $('kept').textContent);
   });
+  /* One channel alone, from where somebody first speaks on it. */
+  [['hear-caller', 'caller'], ['hear-bot', 'botSpeech']].forEach(([id, part], i) => $(id).addEventListener('click', () => {
+    const S = test.S, first = S.res[part][0];
+    play({ button: $(id), buffer: S.buffer, gain: S.gain, only: S.swapped ? 1 - i : i, from: first ? Math.max(0, first[0] - 300) : 0, onTick: ms => test.view.head(ms), onEnd: testEnd });
+  }));
 
+  const REFUSED = { noisy: 'too noisy', shared: 'both channels carry the same voices' };
+  const why = S => REFUSED[S.look.refuse[0].reason];
   function headline(S) {
     const n = A.review(S.res, S.decisions).cutIns;
-    return !S.judged ? 'Not judged: too noisy' : n ? 'Cut in ' + many(n, 'time') + ' in this recording' : 'No cut-ins found in this recording';
+    return !S.judged ? 'Not judged: ' + why(S) : n ? 'Cut in ' + many(n, 'time') + ' in this recording' : 'No cut-ins found in this recording';
   }
   function notes(S, v) {
-    const out = [], q = S.res.quality, side = k => k === 'caller' ? 'caller' : 'bot';
+    const out = [], q = S.res.quality, warned = r => S.look.warn.filter(x => x.reason === r);
     if (!S.judged) {
-      ['caller', 'bot'].filter(k => q[k].verdict === 'refuse').forEach(k => out.push('On the ' + side(k) + ' channel, speech is only ' + q[k].rangeDb + ' dB louder than the background. We need at least ' + A.P.refuseDb + ' dB. This can also happen when there is very little speech.'));
+      S.look.refuse.forEach(x => out.push(x.reason === 'shared' ? 'Both channels carry the same voices, so we cannot tell who spoke. Record each side separately.'
+        : 'On the ' + x.side + ' channel, speech is only ' + q[x.side].rangeDb + ' dB louder than the background. We need at least ' + A.P.refuseDb + ' dB. This can also happen when there is very little speech.'));
       return out;
     }
-    const n = v.rows.length;
+    const n = v.rows.length, soft = S.look.short.filter(i => v.rows[i].final === 'cutin').length;
     out.push(many(n, 'bot start') + ' checked' + (n >= 20 ? ', cut-ins in ' + Math.round(v.cutIns / n * 100) + ' percent of them' : '') + '.');
+    if (soft) out.push((soft === v.cutIns ? soft === 1 ? 'This cut-in rests' : 'These ' + soft + ' cut-ins rest' : soft + ' of the ' + v.cutIns + ' cut-ins rest' + (soft === 1 ? 's' : '')) + ' on a caller sound shorter than ' + C.P.shortMs / 1000 + ' second. That can be an “okay” or a breath during a correct reply, so listen before you count ' + (soft === 1 ? 'it.' : 'them.'));
     if (v.unsure) out.push(many(v.unsure, 'row') + ' marked “Cannot tell”.');
     if (v.changed) out.push(many(v.changed, 'row') + ' changed by tester.');
-    ['caller', 'bot'].filter(k => q[k].verdict === 'warn').forEach(k => out.push('There is some noise on the ' + side(k) + ' channel (' + q[k].rangeDb + ' dB between speech and background), so check each row by ear.'));
+    if (warned('echo').length) out.push('One channel seems to carry an echo of the other. An echo can look like a cut-in, so listen to each row.');
+    warned('noisy').forEach(x => out.push('There is some noise on the ' + x.side + ' channel (' + q[x.side].rangeDb + ' dB between speech and background), so check each row by ear.'));
+    warned('quiet').forEach(x => out.push('The ' + x.side + ' channel is very quiet. We made it ' + S.look.gainDb[x.side] + ' dB louder before we measured it.'));
     return out;
   }
   const cutsOf = v => { const c = {}; v.rows.forEach(r => { if (r.final !== 'not') c[r.index] = r.final; }); return c; };
@@ -463,11 +514,12 @@
   /* Long recordings: show the lines with a cut-in, and a button for the rest. */
   const FEW = 6;
   function onlyCuts(rows) {
-    const S = test.S, v = A.review(S.res, S.decisions), cuts = v.rows.filter(r => r.final !== 'not');
+    const S = test.S, v = A.review(S.res, S.decisions), cuts = v.rows.filter(r => r.final !== 'not'), within = i => cuts.filter(c => c.botStart >= rows[i].from && c.botStart < rows[i].to);
     if (rows.length <= FEW) { show($('test-more'), false); return rows.map((r, i) => i); }
-    let keep = rows.map((r, i) => i).filter(i => cuts.some(c => c.botStart >= rows[i].from && c.botStart < rows[i].to)).slice(0, FEW);
+    let keep = rows.map((r, i) => i).filter(i => within(i).length).slice(0, FEW);
+    const hidden = v.cutIns - keep.reduce((n, i) => n + within(i).filter(c => c.final === 'cutin').length, 0);
     if (!keep.length) keep = [0, 1, 2];
-    $('test-more').textContent = test.all ? 'Show fewer lines' : 'Show the whole call (' + rows.length + ' lines)';
+    $('test-more').textContent = test.all ? 'Show fewer lines' : (hidden ? many(hidden, 'more cut-in') + ': show all ' : 'Show the whole call (') + rows.length + ' lines' + (hidden ? '' : ')');
     show($('test-more'), true);
     return test.all ? rows.map((r, i) => i) : keep;
   }
@@ -477,15 +529,23 @@
   function refresh(fresh) {
     const S = test.S;
     show($('result'), !!S);
-    show($('step-rows'), !!S && S.judged);
-    show($('step-help'), !!S && S.judged);
+    ['rows', 'help'].forEach(k => {
+      show($('step-' + k), !!S);
+      show($(k + '-body'), !!S && S.judged);
+      show($(k + '-not'), !!S && !S.judged);
+      if (S && !S.judged) $(k + '-not').textContent = 'Not available, because ' + { noisy: 'the recording is too noisy', shared: 'both channels carry the same voices' }[S.look.refuse[0].reason] + '.';
+    });
     if (!S) { drawReport(); return; }
     const v = A.review(S.res, S.decisions);
     $('result-name').textContent = (S.sample ? 'Sample call: ' : 'File: ') + S.name + ', ' + secs(S.res.durationMs) + ' seconds' + (S.swapped ? ', channels swapped' : '');
+    show($('channels'), !S.sample);
+    $('channel-now').textContent = 'We take the ' + (S.swapped ? 'second (right)' : 'first (left)') + ' channel as the caller.';
+    $('channel-hint').textContent = S.look.callerFirst ? 'The caller speaks first here. Phone bots usually do. Check if the channels are swapped.' : '';
     $('result-headline').textContent = headline(S);
     $('result-headline').classList.toggle('has-cut', S.judged && v.cutIns > 0);
     $('result-note').textContent = notes(S, v).join(' ');
-    show($('result-call'), true);
+    $('result-caution').textContent = S.sample || !S.judged ? '' : caution();
+    show($('result-caution'), !S.sample && S.judged);
     show($('test-lanes'), S.judged);
     show($('test-words'), S.sample && S.judged);
     if (S.judged) test.view.set({ model: S.res, cuts: cutsOf(v), captions: S.call ? S.call.captions : null, only: onlyCuts });
@@ -493,23 +553,57 @@
     if (fresh) {
       if (S.call) transcript($('transcript-3'), S.call, S.res);
       if (S.judged) table(S, v);
-      S.wait = Math.min(6, Math.max(0.2, Math.round((v.waitMs == null ? 600 : v.waitMs) / 100) / 10));
-      $('wait-range').value = $('wait-number').value = S.wait;
-      $('wait-patient').checked = false;
     }
-    if (S.judged) help();
+    if (S.judged) { fewRows(S, v); setAdvice(S, v); help(); }
     drawReport();
   }
 
   scaleNumbers($('ruler-numbers'));
-  const testTick = ms => { show($('test-captions'), ms != null && !!(test.S && test.S.call)); const S = test.S; test.view.head(ms); if (S && S.call) captionsAt(S.call, ms, $('tcap-caller'), $('tcap-bot')); };
+  /* A bot start counts as played when the sound ran from before it to a second after it. */
+  function hearRows(S, ms) {
+    if (S.playFrom == null) return;
+    S.res.events.forEach((e, i) => {
+      if (S.heard[i] || S.playFrom > e.botStart - 300 || ms < Math.min(e.botStart + 1000, S.res.durationMs - 100)) return;
+      S.heard[i] = true;
+      const m = $('rows').querySelector('tr[data-row="' + i + '"] .heard');
+      if (m) m.textContent = 'played';
+      drawReport();
+    });
+  }
+  const testTick = ms => {
+    const S = test.S;
+    show($('test-captions'), ms != null && !!(S && S.call));
+    test.view.head(ms);
+    pieceTick(ms);
+    if (S && S.call) captionsAt(S.call, ms, $('tcap-caller'), $('tcap-bot'));
+    if (S && ms != null) hearRows(S, ms);
+  };
   const testEnd = () => testTick(null);
   $('test-play').addEventListener('click', () => {
-    if (!test.S) return;
+    const S = test.S;
+    if (!S) return;
     if (!test.all && !$('test-more').hidden && !(now && now.button === $('test-play'))) { test.all = true; test.view.draw(); }
-    play({ button: $('test-play'), buffer: test.S.buffer, gain: test.S.gain, onTick: testTick, onEnd: testEnd });
+    S.playFrom = 0;
+    play({ button: $('test-play'), buffer: S.buffer, gain: S.gain, onTick: testTick, onEnd: testEnd });
   });
 
+  /* A short piece of the lanes, right under the row that is playing. Only for the eye: the row itself says it all. */
+  const PIECE = 8000, pieceHost = el('div', { className: 'lanes' }), pieceRow = el('tr', { className: 'piece' }, el('td', { colSpan: 5 }, pieceHost)), piece = lanesView(pieceHost);
+  pieceRow.setAttribute('aria-hidden', 'true');
+  let pieceFrom = null;
+  function pieceAt(from) {
+    const S = test.S;
+    pieceFrom = from;
+    piece.set({ model: S.res, cuts: cutsOf(A.review(S.res, S.decisions)), window: { from, to: from + PIECE } });
+  }
+  function pieceTick(ms) {
+    if (pieceFrom == null) return;
+    if (ms == null) { pieceFrom = null; pieceRow.remove(); return; }
+    if (ms >= pieceFrom + PIECE) pieceAt(pieceFrom + PIECE);
+    piece.head(ms);
+  }
+
+  const LONG = 12;
   function table(S, v) {
     if (!v.rows.length) { $('rows').replaceChildren(el('p', {}, 'We found no moment when the bot starts to speak.')); return; }
     const head = ['Time', 'Caller silent for', 'What happened', 'Listen', 'Your decision'];
@@ -520,19 +614,28 @@
       const label = () => go.setAttribute('aria-label', go.textContent + ', ' + at);
       new MutationObserver(label).observe(go, { childList: true });
       label();
-      go.addEventListener('click', () => play({ button: go, buffer: S.buffer, gain: S.gain, from: Math.max(0, r.botStart - LEAD), onTick: testTick, onEnd: testEnd }));
+      go.addEventListener('click', () => {
+        const from = Math.max(0, r.botStart - LEAD), off = now && now.button === go;
+        S.playFrom = from;
+        play({ button: go, buffer: S.buffer, gain: S.gain, from, onTick: testTick, onEnd: testEnd });
+        if (!off) { go.closest('tr').after(pieceRow); pieceAt(from); }
+      });
       const pick = el('select', {}, ...Object.entries(CHOICE).map(([k, t]) => el('option', { value: k, selected: k === r.final }, t)));
       pick.setAttribute('aria-label', 'Your decision for the bot start at ' + at);
-      const mark = el('span', { className: 'changed' });
+      const mark = el('span', { className: 'changed' }, r.changed ? 'changed by tester' : '');
       pick.addEventListener('change', () => {
         S.decisions[i] = pick.value === r.rule ? null : pick.value;
+        if (!S.sample) test.unsaved = true;
         mark.textContent = S.decisions[i] ? 'changed by tester' : '';
         pick.closest('tr').classList.toggle('hit', pick.value === 'cutin');
         refresh(false);
+        if (pieceFrom != null) pieceAt(pieceFrom);
         say('Row at ' + at + ': ' + CHOICE[pick.value] + '. ' + headline(S) + '.');
       });
-      return role(el('tr', {}, role(el('th', { scope: 'row' }, at), 'rowheader'), cell(1, r.silenceMs == null ? 'not yet spoken' : secs(r.silenceMs) + ' s'),
-        cell(2, WORDS[r.kind]), cell(3, go), cell(4, pick, mark)), 'row');
+      const tr = role(el('tr', {}, role(el('th', { scope: 'row' }, at), 'rowheader'), cell(1, r.silenceMs == null ? 'not yet spoken' : secs(r.silenceMs) + ' s'),
+        cell(2, el('span', {}, WORDS[r.kind], S.look.short.includes(i) ? el('span', { className: 'ear' }, SHORT) : null)), cell(3, el('span', {}, go, el('span', { className: 'heard' }, S.heard[i] ? 'played' : ''))), cell(4, pick, mark)), 'row');
+      tr.dataset.row = i;
+      return tr;
     });
     body.forEach((tr, i) => tr.classList.toggle('hit', v.rows[i].final === 'cutin'));
     $('rows').replaceChildren(role(el('table', { className: 'rows' },
@@ -540,8 +643,40 @@
       role(el('thead', {}, role(el('tr', {}, ...head.map(h => role(el('th', { scope: 'col' }, h), 'columnheader'))), 'row')), 'rowgroup'),
       role(el('tbody', {}, ...body), 'rowgroup')), 'table'));
   }
+  /* In a long recording first only the rows that need a decision: cut-ins, "Cannot tell" and what the tester has changed. */
+  const needsEye = r => r.rule === 'cutin' || r.final !== 'not' || r.changed;
+  function fewRows(S, v) {
+    const n = v.rows.length, some = v.rows.filter(needsEye).length, long = n > LONG && some > 0 && some < n;
+    all('tr[data-row]', $('rows')).forEach(tr => { tr.hidden = long && !test.allRows && !needsEye(v.rows[+tr.dataset.row]); });
+    show($('rows-few'), n > LONG);
+    show($('rows-all'), long);
+    $('rows-count').textContent = long && !test.allRows ? 'Shown first: the ' + many(some, 'row') + ' with a cut-in, “Cannot tell” or a change of yours.' : 'All ' + n + ' bot starts are shown.';
+    $('rows-all').textContent = test.allRows ? 'Show only the ' + many(some, 'row') + ' that need' + (some === 1 ? 's' : '') + ' an ear' : 'Show all ' + n + ' bot starts';
+  }
+  $('rows-all').addEventListener('click', () => { const S = test.S; test.allRows = !test.allRows; fewRows(S, A.review(S.res, S.decisions)); say($('rows-count').textContent); });
 
   /* ---------- step 3 ---------- */
+  const MIN_WAIT = 0.2, MAX_WAIT = 6;
+  /* The shortest wait that leaves only the cut-ins that no wait can remove, never shorter than the wait now. */
+  function advice(v) {
+    const never = v.waits.filter(w => w.ms === Infinity).length, now = v.waitMs, start = Math.max(MIN_WAIT, now == null ? MIN_WAIT : Math.ceil(now / 100 - 1e-6) / 10);
+    let best = null;
+    for (let t = Math.round(start * 10); t <= MAX_WAIT * 10 && best == null; t++) if (A.whatIf(v.waits, t * 100) === never) best = t / 10;
+    const reach = now == null ? A.whatIf(v.waits, MIN_WAIT * 1000) - never : A.whatIf(v.waits, now) - never;       // pauses that a longer wait would save
+    const cost = best == null || now == null ? null : best * 1000 - now, stay = never ? ' ' + many(never, 'cut-in') + ' would stay at every wait.' : '';
+    const text = !reach ? (never ? 'A longer wait would not remove the ' + many(never, 'cut-in') + ' of this call.' : now == null ? 'We found no pause that a wait could save in this call.' : (v.changed ? 'With the changes of the tester, no' : 'No') + ' pause in this call reaches the wait that the bot has now. A longer wait would change nothing here.')
+      : best == null ? 'No wait up to ' + MAX_WAIT + ' seconds would save every pause in this call.' + stay
+      : 'A wait of ' + best.toFixed(1) + ' seconds would leave ' + (never ? 'no other cut-ins' : 'no cut-ins') + ' in this call.' + (cost == null ? '' : ' Every finished answer would then cost ' + secs(cost) + ' seconds more silence.') + stay;
+    return { text, wait: Math.min(MAX_WAIT, Math.max(MIN_WAIT, reach && best != null ? best : reach ? MAX_WAIT : Math.round((now == null ? 600 : now) / 100) / 10)) };
+  }
+  function setAdvice(S, v) {
+    const a = advice(v);
+    $('advice').textContent = a.text;
+    if (!S.waitTouched) { S.wait = a.wait; $('wait-range').value = S.wait; $('wait-number').value = S.wait.toFixed(1); $('wait-patient').checked = false; }
+    show($('ruler-now'), v.waitMs != null);
+    if (v.waitMs != null) $('ruler-now').firstElementChild.style.left = Math.min(100, v.waitMs / SCALE * 100) + '%';
+    $('ruler-now').classList.toggle('late', v.waitMs != null && v.waitMs > SCALE * 0.6);
+  }
   function helpNumbers(S) {
     const v = A.review(S.res, S.decisions), T = Math.round(S.wait * 1000), patient = $('wait-patient').checked && v.waitMs != null;
     const stay = v.waits.filter(w => w.ms === Infinity).length;
@@ -585,12 +720,14 @@
   }
   new ResizeObserver(ruler).observe($('ruler'));
   let helpTimer = 0;
+  const number = t => parseFloat(String(t).replace(',', '.'));                                  // 0.6 and 0,6 are the same number
   function setWait(value, from) {
-    const S = test.S, x = Math.round(parseFloat(value) * 10) / 10;
-    if (!S || !(x >= 0.2 && x <= 6)) return;
+    const S = test.S, x = Math.round(number(value) * 10) / 10;
+    if (!S || !(x >= MIN_WAIT && x <= MAX_WAIT)) return;
     S.wait = x;
+    S.waitTouched = true;
     if (from !== 'range') $('wait-range').value = x;
-    if (from !== 'number') $('wait-number').value = x;
+    if (from !== 'number') $('wait-number').value = x.toFixed(1);
     help();
     drawReport();
     clearTimeout(helpTimer);
@@ -598,19 +735,57 @@
   }
   $('wait-range').addEventListener('input', () => setWait($('wait-range').value, 'range'));
   $('wait-number').addEventListener('input', () => setWait($('wait-number').value, 'number'));
-  $('wait-number').addEventListener('change', () => { const x = parseFloat($('wait-number').value); setWait(isNaN(x) ? test.S.wait : Math.min(6, Math.max(0.2, x))); });
+  $('wait-number').addEventListener('change', () => { const x = number($('wait-number').value); setWait(isNaN(x) ? test.S.wait : Math.min(MAX_WAIT, Math.max(MIN_WAIT, x))); });
   $('wait-patient').addEventListener('change', () => { if (test.S) setWait(test.S.wait); });
 
   /* ---------- step 4: filled in by the tester only ---------- */
   const routes = [['speak', 'The same task by speaking'], ['keypad', 'The same task by keypad'], ['type', 'The same task by typing or on screen'], ['person', 'Reaching a person']];
+  const UNTESTED = 'Not tested';
   $('routes').append(...routes.map(([id, name]) => {
-    const pick = el('select', { id: 'route-' + id }, ...['Not tested', 'Works', 'Does not work'].map(t => el('option', {}, t)));
+    const pick = el('select', { id: 'route-' + id }, ...[UNTESTED, 'Works', 'Does not work'].map(t => el('option', {}, t)));
     const kids = [el('legend', {}, name), el('label', {}, 'Result ', pick), el('label', { className: 'grow' }, 'Note ', el('input', { type: 'text', id: 'note-' + id, maxLength: 200, autocomplete: 'off' }))];
-    if (id === 'person') kids.push(el('label', {}, 'Minutes ', el('input', { type: 'number', id: 'person-min', min: 0, max: 120, step: 1, inputMode: 'numeric' })), el('label', {}, 'Seconds ', el('input', { type: 'number', id: 'person-sec', min: 0, max: 59, step: 1, inputMode: 'numeric' })));
+    if (id === 'person') kids.push(el('label', {}, 'Minutes ', el('input', { type: 'number', id: 'person-min', min: 0, max: 120, step: 1, inputMode: 'numeric' })), el('label', {}, 'Seconds ', el('input', { type: 'number', id: 'person-sec', min: 0, max: 59, step: 1, inputMode: 'numeric' })),
+      el('p', { className: 'fine', id: 'person-hint', hidden: true }, 'Choose a result too. Without a result the time is not in the report.'));
     return el('fieldset', { className: 'route' }, ...kids);
   }));
-  $('routes').addEventListener('input', drawReport);
-  $('bot-name').addEventListener('input', drawReport);
+  const fields = () => all('#routes select, #routes input').concat($('bot-name')), blank = f => f.tagName === 'SELECT' ? f.selectedIndex === 0 : !f.value;
+  /* What the tester has typed belongs to one bot. With another recording the page asks, it never decides. */
+  let notesOf = null;
+  function askSameBot(S) {
+    const filled = fields().some(f => !blank(f));
+    if (!filled) notesOf = S.key;
+    show($('same-bot'), filled && notesOf !== S.key);
+    if (filled && notesOf !== S.key) $('same-bot-what').textContent = $('bot-name').value.trim() ? 'The name “' + $('bot-name').value.trim() + '” and your notes come from the last recording.' : 'Your notes in step 4 come from the last recording.';
+  }
+  function clearFields() { fields().forEach(f => { if (f.tagName === 'SELECT') f.selectedIndex = 0; else f.value = ''; }); show($('person-hint'), false); }
+  $('same-keep').addEventListener('click', () => { notesOf = test.S.key; show($('same-bot'), false); drawReport(); $('test-play').focus(); say('Your notes are kept for this recording.'); });
+  $('same-clear').addEventListener('click', () => { clearFields(); notesOf = test.S.key; show($('same-bot'), false); drawReport(); $('test-play').focus(); say('The name and your notes are cleared.'); });
+  function typed() {
+    if ($('same-bot').hidden && test.S) notesOf = test.S.key;
+    if (test.S && !test.S.sample) test.unsaved = true;
+    show($('person-hint'), $('route-person').selectedIndex === 0 && !!($('person-min').value || $('person-sec').value));
+    drawReport();
+  }
+  $('routes').addEventListener('input', typed);
+  $('bot-name').addEventListener('input', typed);
+  $('new-test').addEventListener('click', () => {
+    if ((test.S && !test.S.sample || changes(test.S) || fields().some(f => !blank(f))) && !window.confirm('Clear the recording, all your decisions and all your notes?')) return;
+    stop();
+    clearFields();
+    work = new Map();
+    notesOf = null;
+    test.S = null;
+    test.unsaved = false;
+    $('file').value = '';
+    fail('');
+    kept('');
+    pressed(null);
+    show($('same-bot'), false);
+    refresh(true);
+    $(samples[0]).focus();
+    say('Everything is cleared. Choose a recording.');
+  });
+  window.addEventListener('beforeunload', e => { if (test.unsaved) { e.preventDefault(); e.returnValue = ''; } });
 
   /* ---------- step 5: the report ---------- */
   const two = n => String(n).padStart(2, '0');
@@ -618,40 +793,51 @@
   function reportData() {
     const S = test.S;
     if (!S) return null;
-    const v = A.review(S.res, S.decisions), h = S.judged ? helpNumbers(S) : null, d = new Date();
+    const v = A.review(S.res, S.decisions), h = S.judged ? helpNumbers(S) : null, d = new Date(), b = R.parts.partB;
     const whole = id => { const x = parseInt($(id).value, 10); return x >= 0 ? x : null; };
     const min = whole('person-min'), sec = whole('person-sec');
     return {
-      tool: 'Let Me Finish', rulesVersion: A.RULES, date: day(d), time: two(d.getHours()) + ':' + two(d.getMinutes()),
+      tool: 'Let Me Finish', rulesVersion: A.RULES, checksVersion: C.CHECKS, date: day(d), time: two(d.getHours()) + ':' + two(d.getMinutes()),
+      headline: headline(S), experimental: b.pass !== true, warning: caution(), ourTestOfTheRule: b.facts || null,
       botName: $('bot-name').value.trim(),
-      recording: { name: S.name, sample: S.sample, seconds: +secs(S.res.durationMs), callerChannel: S.swapped ? 'second' : 'first', speechAboveBackgroundDb: { caller: S.res.quality.caller.rangeDb, bot: S.res.quality.bot.rangeDb } },
-      headline: headline(S), notes: notes(S, v), judged: S.judged,
-      botStarts: S.judged ? v.rows.length : null, cutIns: S.judged ? v.cutIns : null, cannotTell: S.judged ? v.unsure : null, changedByTester: S.judged ? v.changed : null,
-      rows: S.judged ? v.rows.map(r => ({ time: clock(r.botStart), botStartMs: r.botStart, callerSilentSeconds: r.silenceMs == null ? null : +secs(r.silenceMs), whatHappened: WORDS[r.kind], ruleSays: CHOICE[r.rule], decision: CHOICE[r.final], changedByTester: r.changed })) : [],
-      whatIf: h && { botWaitsSeconds: S.wait, onlyAfterTheFirstCutIn: h.patient, currentWaitSeconds: v.waitMs == null ? null : +secs(v.waitMs), cutInsLeft: h.left, extraSilence: extraText(h) },
-      otherWaysIn: routes.map(([id, name]) => ({ way: name, result: $('route-' + id).value, note: $('note-' + id).value.trim(), time: id === 'person' && (min != null || sec != null) ? (min || 0) + ' min ' + (sec || 0) + ' s' : null })),
-      settings: A.P, limits: all('#limits li').map(x => x.textContent)
+      recording: { name: S.name, sample: S.sample, seconds: +secs(S.res.durationMs), callerChannel: S.swapped ? 'second' : 'first', channelsSwappedByTester: S.swapped, callerSpeaksFirst: S.look.callerFirst,
+        speechAboveBackgroundDb: { caller: S.res.quality.caller.rangeDb, bot: S.res.quality.bot.rangeDb }, madeLouderByDb: S.look.gainDb, channelsAlike: S.look.shared },
+      notes: notes(S, v), judged: S.judged,
+      botStarts: S.judged ? v.rows.length : null, cutIns: S.judged ? v.cutIns : null, cannotTell: S.judged ? v.unsure : null, changedByTester: S.judged ? v.changed : null, playedByTester: S.judged ? S.heard.filter(Boolean).length : null,
+      rows: S.judged ? v.rows.map((r, i) => ({ time: clock(r.botStart), botStartMs: r.botStart, callerSilentSeconds: r.silenceMs == null ? null : +secs(r.silenceMs), whatHappened: WORDS[r.kind], shortCallerSound: S.look.short.includes(i), ruleSays: CHOICE[r.rule], decision: CHOICE[r.final], changedByTester: r.changed, playedByTester: !!S.heard[i] })) : [],
+      whatWouldHelp: h && advice(v).text,
+      whatIf: h && { botWaitsSeconds: S.wait, chosenByTester: S.waitTouched, onlyAfterTheFirstCutIn: h.patient, currentWaitSeconds: v.waitMs == null ? null : +secs(v.waitMs), cutInsLeft: h.left, extraSilence: extraText(h) },
+      notesFromAnotherRecording: !$('same-bot').hidden,
+      otherWaysIn: routes.map(([id, name]) => { const result = $('route-' + id).value; return { way: name, result, note: $('note-' + id).value.trim(), time: id === 'person' && result !== UNTESTED && (min != null || sec != null) ? (min || 0) + ' min ' + (sec || 0) + ' s' : null }; }),
+      settings: { rule: A.P, checks: C.P }, limits: all('#limits li').map(x => x.textContent)
     };
   }
   function reportHtml(d, S, width, u, h) {                                                       // h = first heading level
-    const H = (n, t) => '<h' + (h + n) + '>' + t + '</h' + (h + n) + '>', row = a => '<tr><th scope="row">' + a[0] + '</th>' + a.slice(1).map(x => '<td>' + x + '</td>').join('') + '</tr>';
-    const nb = t => '<span class="nb">' + t + '</span>';
-    const tab = (cap, cols, rows, kind) => '<div class="scroll"><table' + (kind ? ' class="' + kind + '"' : '') + '><caption>' + cap + '</caption><thead><tr>' + cols.map(c => '<th scope="col">' + c + '</th>').join('') + '</tr></thead><tbody>' + rows.map(row).join('') + '</tbody></table></div>';
-    let s = '<p>Let Me Finish: test report for a phone bot</p>' + H(0, d.cutIns ? '<span class="has-cut">' + esc(d.headline) + '</span>' : esc(d.headline)) + '<p>' + esc(d.notes.join(' ')) + '</p>';
-    s += '<dl><div><dt>Bot</dt><dd>' + (esc(d.botName) || 'no name given') + '</dd></div><div><dt>Recording</dt><dd>' + (d.recording.sample ? 'Sample call: ' : '') + esc(d.recording.name) + ', ' + d.recording.seconds.toFixed(1) + ' s</dd></div><div><dt>Date of the report</dt><dd>' + d.date + ', ' + d.time + '</dd></div><div><dt>Version of the rules</dt><dd>' + d.rulesVersion + '</dd></div></dl>';
+    const H = (n, t) => '<h' + (h + n) + '>' + t + '</h' + (h + n) + '>', nb = t => '<span class="nb">' + t + '</span>';
+    /* On a narrow screen the rows become cards. The name of each column then comes from data-name, and the roles keep it a table for screen readers. */
+    const tab = (cap, cols, rows) => '<div class="scroll"><table class="cards" role="table"><caption>' + cap + '</caption><thead role="rowgroup"><tr role="row">' + cols.map(c => '<th scope="col" role="columnheader">' + c + '</th>').join('') + '</tr></thead><tbody role="rowgroup">' +
+      rows.map(r => '<tr role="row"><th scope="row" role="rowheader">' + r[0] + '</th>' + r.slice(1).map((x, i) => '<td role="cell" data-name="' + cols[i + 1] + '"><span>' + x + '</span></td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    const fact = (k, x) => '<div><dt>' + k + '</dt><dd>' + x + '</dd></div>';
+    let s = '<p>Let Me Finish: test report for a phone bot</p>' + H(0, d.cutIns ? '<span class="has-cut">' + esc(d.headline) + '</span>' : esc(d.headline)) + '<p class="caution">' + esc(d.warning) + '</p><p>' + esc(d.notes.join(' ')) + '</p>';
+    s += '<dl>' + fact('Bot', esc(d.botName) || 'no name given') + fact('Recording', (d.recording.sample ? 'Sample call: ' : '') + esc(d.recording.name) + ', ' + d.recording.seconds.toFixed(1) + ' s') +
+      fact('Taken as the caller', d.recording.callerChannel === 'first' ? 'first (left) channel' : 'second (right) channel, swapped by tester') +
+      (d.judged ? fact('Bot starts played by tester', d.playedByTester + ' of ' + d.botStarts) : '') + fact('Date of the report', d.date + ', ' + d.time) + fact('Version of the rules', d.rulesVersion) + '</dl>';
+    const cols = ['Time', 'Caller silent for', 'What happened', 'Decision'];
+    const line = r => [r.time, r.callerSilentSeconds == null ? 'not yet spoken' : r.callerSilentSeconds.toFixed(1) + ' s', r.whatHappened + (r.shortCallerSound ? '. Short sound' : ''), (r.changedByTester ? '<strong>' + nb(r.decision) + '</strong>, changed by tester. The rule said: ' + nb(r.ruleSays) : nb(r.decision)) + (r.playedByTester ? '' : ' (not played)')];
+    const caption = 'The rule fills in a decision, the tester has the last word', eye = r => r.ruleSays !== CHOICE.not || r.decision !== CHOICE.not, long = d.rows.length > LONG && d.rows.some(eye);
     if (d.judged) {
       const v = A.review(S.res, S.decisions), cuts = cutsOf(v), pic = D.draw(S.res, { width, unit: u, cuts, measure, compact: true });
       s += H(1, 'The call') + '<div class="lanes" role="img" aria-label="' + esc(D.describe(S.res, cuts)) + '">' + pic.html.join('') + '</div>';
-      s += H(1, 'Every bot start') + (d.rows.length ? tab('The rule fills in a decision, the tester has the last word', ['Time', 'Caller silent for', 'What happened', 'Decision'],
-        d.rows.map(r => [r.time, r.callerSilentSeconds == null ? 'not yet spoken' : r.callerSilentSeconds.toFixed(1) + ' s', r.whatHappened, r.changedByTester ? '<strong>' + nb(r.decision) + '</strong>, changed by tester. The rule said: ' + nb(r.ruleSays) : nb(r.decision)])) : '<p>No bot start was found.</p>');
+      s += !d.rows.length ? H(1, 'Every bot start') + '<p>No bot start was found.</p>' : long ? H(1, 'Cut-ins and changed rows') + tab(caption + '. All ' + d.rows.length + ' bot starts are at the end', cols, d.rows.filter(eye).map(line)) : H(1, 'Every bot start') + tab(caption, cols, d.rows.map(line));
       const w = d.whatIf;
-      s += H(1, 'What would help') + '<p>' + (w.currentWaitSeconds == null ? 'The current wait is not known.' : 'The bot waits about ' + w.currentWaitSeconds.toFixed(1) + ' seconds now.') + ' With a wait of ' + w.botWaitsSeconds.toFixed(1) + ' seconds' + (w.onlyAfterTheFirstCutIn ? ', used only after the first cut-in' : '') +
-        ', cut-ins left in this call: ' + w.cutInsLeft + '. Extra silence after each finished answer: ' + w.extraSilence + '. This is arithmetic on this recording, not a prediction.</p>';
+      s += H(1, 'What would help') + '<p>' + (w.currentWaitSeconds == null ? 'The current wait is not known.' : 'The bot waits about ' + w.currentWaitSeconds.toFixed(1) + ' seconds now.') + ' ' + d.whatWouldHelp +
+        (w.chosenByTester ? ' The tester also looked at a wait of ' + w.botWaitsSeconds.toFixed(1) + ' seconds' + (w.onlyAfterTheFirstCutIn ? ', used only after the first cut-in' : '') + ': cut-ins left in this call: ' + w.cutInsLeft + ', extra silence after each finished answer: ' + w.extraSilence + '.' : '') + ' This is arithmetic on this recording, not a prediction.</p>';
     }
-    s += H(1, 'Other ways in') + tab('Filled in by the tester', ['Way', 'Result', 'Note'], d.otherWaysIn.map(o => [o.way, o.result + (o.time ? ', ' + o.time : ''), o.note ? '<span class="free">' + esc(o.note) + '</span>' : 'none']), 'fixed');
+    s += H(1, 'Other ways in') + tab('Filled in by the tester' + (d.notesFromAnotherRecording ? ' for another recording. Nobody has confirmed that it is the same bot' : ''), ['Way', 'Result', 'Note'], d.otherWaysIn.map(o => [o.way, o.result + (o.time ? ', ' + o.time : ''), o.note ? '<span class="free">' + esc(o.note) + '</span>' : 'none']));
     s += '<p>EN 301 549 V4.1.1, clause 6.4, asks for a way to get the information and finish the task without hearing or speech.</p>';
     s += H(1, 'Limits') + '<ol>' + d.limits.map(l => '<li>' + esc(l) + '</li>').join('') + '</ol>';
-    s += H(1, 'Settings of the measurement') + '<p class="fine">' + Object.entries(d.settings).map(([k, x]) => k + ' ' + x).join(', ') + '. Caller on the ' + d.recording.callerChannel + ' channel. Speech above background: caller ' + d.recording.speechAboveBackgroundDb.caller + ' dB, bot ' + d.recording.speechAboveBackgroundDb.bot + ' dB.</p>';
+    if (long) s += H(1, 'Every bot start') + tab(caption, cols, d.rows.map(line));
+    s += '<p class="fine">Speech is louder than the background by ' + d.recording.speechAboveBackgroundDb.caller + ' dB (caller) and ' + d.recording.speechAboveBackgroundDb.bot + ' dB (bot). All settings of the measurement are in the data file (JSON).</p>';
     return s;
   }
   function drawReport(fixed) {
@@ -687,7 +873,7 @@
     window.addEventListener('afterprint', () => { delete root.dataset.print; if (what === 'report') { show($('report'), $('report-open').getAttribute('aria-expanded') === 'true'); drawReport(); } }, { once: true });
     window.print();
   }
-  $('report-print').addEventListener('click', () => { if (!needsCall()) print('report'); });
+  $('report-print').addEventListener('click', () => { if (needsCall()) return; test.unsaved = false; print('report'); });
   $('card-print').addEventListener('click', () => print('card'));
   function save(name, type, text) {
     const url = URL.createObjectURL(new Blob([text], { type })), a = el('a', { href: url, download: name });
@@ -696,16 +882,20 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
-  const REPORT_CSS = ':root{--ink:#161e63;--bg:#fff;--cut:#c3260d}body{font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;margin:0 auto;padding:24px;max-width:680px}h1{font-size:34px;line-height:1.1;margin:.2em 0 .4em}h2{font-size:20px;margin:1.6em 0 .4em}' +
-    'table{border-collapse:collapse;width:100%}caption{text-align:left}th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #8a90b8}dl div{display:flex;gap:12px}dt{min-width:170px}dd{margin:0;font-weight:700;overflow-wrap:anywhere}.free{overflow-wrap:anywhere}.fixed{table-layout:fixed}.nb{white-space:nowrap}.has-cut{color:var(--cut)}.scroll+p{margin-top:12px}svg{display:block;max-width:100%;height:auto;margin:0 0 10px;break-inside:avoid}tr{break-inside:avoid}h2{break-after:avoid}.fine{font-size:13px;overflow-wrap:anywhere}@page{size:A4;margin:16mm}@media print{body{padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
+  /* The saved report is one file without anything from outside, so it has its own small style sheet. */
+  const REPORT_CSS = ':root{--ink:#161e63;--bg:#fff;--cut:#c3260d}*{box-sizing:border-box}body{font:16px/1.5 ' + FONT.replace(/'/g, '"') + ';color:var(--ink);background:#fff;margin:0 auto;padding:24px;max-width:728px;overflow-wrap:break-word;font-variant-numeric:tabular-nums}h1{font-size:34px;line-height:1.1;margin:.2em 0 .4em}h2{font-size:20px;margin:1.6em 0 .4em}' +
+    'table{border-collapse:collapse;width:100%}caption{text-align:left}th,td{text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #8a90b8}dl div{display:flex;flex-wrap:wrap;gap:0 12px}dt{min-width:230px}dd{margin:0;font-weight:700;overflow-wrap:anywhere;min-width:0}.free{overflow-wrap:anywhere}.nb{white-space:nowrap}.has-cut{color:var(--cut)}.caution{border-left:6px solid var(--ink);padding-left:14px;font-weight:600}.scroll+p{margin-top:12px}svg{display:block;max-width:100%;height:auto;margin:0 0 10px;break-inside:avoid}tr{break-inside:avoid}h2{break-after:avoid}.fine{font-size:13px;margin-top:2em}' +
+    '@media screen and (max-width:30rem){body{padding:16px}.nb{white-space:normal}.cards,.cards tbody,.cards tr,.cards caption,.cards tbody th{display:block}.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cards tr{border-bottom:1px solid #8a90b8;padding:8px 0}.cards th,.cards td{border:0;padding:2px 0}.cards td{display:grid;grid-template-columns:2fr 3fr;gap:12px}.cards td::before{content:attr(data-name)}}' +
+    '@page{size:A4;margin:16mm}@media print{body{padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
   const fileName = ext => 'let-me-finish-report-' + day(new Date()) + '.' + ext;
   $('report-html').addEventListener('click', () => {
     if (needsCall()) return;
     const d = reportData();
     save(fileName('html'), 'text/html', '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Let Me Finish report: ' + esc(d.botName || d.recording.name) + '</title><style>' + REPORT_CSS + '</style></head><body><main>' + reportHtml(d, test.S, 680, 1, 1) + '</main></body></html>\n');
+    test.unsaved = false;
     say('The report was saved as a file.');
   });
-  $('report-json').addEventListener('click', () => { if (needsCall()) return; save(fileName('json'), 'application/json', JSON.stringify(reportData(), null, 1) + '\n'); say('The data were saved as a file.'); });
+  $('report-json').addEventListener('click', () => { if (needsCall()) return; save(fileName('json'), 'application/json', JSON.stringify(reportData(), null, 1) + '\n'); test.unsaved = false; say('The data were saved as a file.'); });
 
   /* ================= 4. EVIDENCE ================= */
   /* On a phone a table with many columns shows the name of each row above its numbers. The roles keep it a table for screen readers. */
@@ -725,7 +915,7 @@
   const cited = r => el('p', {}, r.text + ' Source: ', el('a', { href: r.url }, r.source), '.');
   const hidden = t => el('span', { className: 'unseen' }, t);
   const WHO = ['bot', 'caller', 'nobody'];                                                        // the order of the numbers in a cell of the grid
-  /* The main result as a table with one bar for each number. The marks are those of the lanes: bot hatched, caller solid, silence empty. */
+  /* The main result as a table with one bar for each number (part A). The marks are those of the lanes: bot hatched, caller solid, silence empty. */
   function blameChart(c) {
     const cell = (who, n) => {
       const bar = el('i', { className: 'bar ' + who });
@@ -734,7 +924,7 @@
     };
     const row = r => el('tr', {}, el('th', { scope: 'row' }, r.label, r.hint ? el('span', { className: 'fine' }, r.hint) : null), ...r.n.map(n => cell(r.who, n)));
     return el('div', { className: 'scroll' }, el('table', { className: 'blame' }, el('caption', {}, c.caption),
-      el('thead', {}, el('tr', {}, ...['Given to', ...c.tools].map(t => el('th', { scope: 'col' }, t)))),
+      el('thead', {}, el('tr', {}, ...['Recorded as interrupting', ...c.tools].map(t => el('th', { scope: 'col' }, t)))),
       el('tbody', {}, ...c.rows.map(row)), el('tbody', { className: 'other' }, row(c.other))));
   }
   function blameGrid(g) {
@@ -743,7 +933,7 @@
       el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, hidden('Bot waits, caller pauses')), ...g.pauses.map(p => el('th', { scope: 'col' }, p)))),
       el('tbody', {}, ...t.cells.map((r, i) => el('tr', {}, el('th', { scope: 'row' }, g.waits[i]), ...r.map(c => el('td', {}, marks(c))))))));
     return el('details', { className: 'whole' }, el('summary', {}, g.title), el('p', { className: 'fine' }, g.note),
-      el('p', { className: 'key' }, ...WHO.map(w => el('span', {}, el('i', { className: w }), ' given to ' + (w === 'nobody' ? w : 'the ' + w)))),
+      el('p', { className: 'key' }, ...WHO.map(w => el('span', {}, el('i', { className: w }), ' ' + (w === 'nobody' ? w : 'the ' + w)))),
       ...g.halves.map(h => el('div', {}, el('h5', {}, h.title), el('div', { className: 'grids' }, ...h.tools.map(one)))));
   }
   function evidence() {
@@ -769,23 +959,23 @@
     $('rule-text').append(...R.rule.map(cited));
     const c = R.ruleCheck;
     $('rule-status').textContent = c.status === 'done'
-      ? 'We ran the real package (' + c.tool + ') on the call at the top of this page. It gives the interruption to ' + { caller: 'the caller', bot: 'the bot', nobody: 'nobody' }[c.blamed] + '.' + (c.n ? ' It does not do this in every call: in our measurement it blamed the caller in ' + c.caller + ' of ' + c.n + ' cut-ins.' : '')
+      ? 'We ran the real package (' + c.tool + ') on the call at the top of this page. It records ' + { caller: 'the caller', bot: 'the bot', nobody: 'nobody' }[c.recorded] + ' as the one who interrupted.' + (c.n ? ' It does not do this in every call: in our ' + c.n + ' test calls it did so in ' + c.caller + ', and in ' + c.nobody + ' it reported nothing.' : '')
       : 'This is our reading of the documentation. We have not run the real package yet. The sentence under the first call comes from our own version of these rules, computed on this page.';
     $('settings-table').append(el('div', { className: 'scroll' }, el('table', { className: 'plain' }, el('caption', {}, 'Opened on ' + inWords(R.settingsOpened) + (R.settingsOpenedAgain ? ', and again on ' + inWords(R.settingsOpenedAgain) + ' with the same values' : '')),
       el('thead', {}, el('tr', {}, ...['Silence', 'Product', 'What the documentation says'].map(c => el('th', { scope: 'col' }, c)))),
       el('tbody', {}, ...R.settings.map(s => el('tr', {}, el('th', { scope: 'row' }, s.seconds + ' s'), el('td', {}, el('a', { href: s.url }, s.name)), el('td', {}, s.text)))))));
     $('research').append(...R.research.map(cited));
     $('limit-standard').append(...cited(R.standard).childNodes);
+    $('limit-mark').textContent = caution().replace(' Check each row by ear.', '');
+    $('hear-why').append(R.why.text + ' ', el('a', { href: R.why.url }, R.why.source), '. ' + R.why.who);
+    $('try-model').textContent = 'Some products also ask a model, and can answer earlier than their setting. In our small test such a model took ' + R.parts.partC.facts.taken + ' of ' + R.parts.partC.facts.pauses + ' pauses inside a sentence for the end.';
     $('rules-version').textContent = A.RULES;
+    $('checks-version').textContent = C.CHECKS;
     /* Numbers inside sentences come from the constants that the page really uses. */
-    const live = { minutes: MAX_MINUTES, megabytes: MAX_MB, lead: LEAD / 1000, resume: A.P.resumeMs / 1000, step: A.P.hopMs, refuse: A.P.refuseDb };
+    const live = { minutes: MAX_MINUTES, megabytes: MAX_MB, lead: LEAD / 1000, resume: A.P.resumeMs / 1000, step: A.P.hopMs, refuse: A.P.refuseDb, quiet: -C.P.quietDb, short: C.P.shortMs / 1000 };
     all('[data-live]').forEach(n => { n.textContent = live[n.dataset.live]; });
   }
-  function accuracy() {
-    const b = R.parts.partB;
-    $('file-check').textContent = b.status !== 'done' ? 'The check of our rule on real recorded speech has not been run yet. Please check each row by ear.'
-      : b.pass ? 'On real recorded speech our rule reached the mark we had set before. Still check each row by ear.' : 'Experimental: on real recorded speech our rule did not reach the mark we had set before. Check each row by ear.';
-  }
+  function accuracy() { $('file-check').textContent = caution(); }
 
   /* ---------- start ---------- */
   async function start() {
@@ -793,7 +983,6 @@
     accuracy();
     trialDraw(null);
     refresh(true);
-    try { await document.fonts.load('600 16px Overpass'); } catch (e) { /* the system font is fine */ }
     const measured = async id => { const buffer = await decode(bytesOf(CALLS[id].mp3)); return { buffer, res: A.analyse(buffer.getChannelData(0), buffer.getChannelData(1), buffer.sampleRate) }; };
     try {
       hear.a = await measured('hear-hurried');

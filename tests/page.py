@@ -56,6 +56,12 @@ def recordings(work):
     wav(f('silent.wav'), [np.zeros(sr * 10), b], sr)
     wav(f('three.wav'), [c, b, c], sr)
     wav(f('long.wav'), [np.zeros(sr * 660)] * 2, sr)
+    wav(f('quiet.wav'), [c * 10 ** (-30 / 20), b * 10 ** (-30 / 20)], sr)
+    wav(f('leak.wav'), [np.clip(c + b * 10 ** (-10 / 20), -1, 1), np.clip(b + c * 10 ** (-10 / 20), -1, 1)], sr)
+    wav(f('swapped.wav'), [b[:sr * 10], c], sr)
+    okay = [[2000, 5000], [7200, 7650]], [[300, 1300], [6000, 10000]]
+    wav(f('okay.wav'), [speech(12000, okay[0], sr), speech(12000, okay[1], sr, seed=2)], sr)
+    with open(f('too-big.wav'), 'wb') as big: big.truncate(121 * 10 ** 6)
     open(f('text.wav'), 'w').write('This is a text, not a sound.')
     open(f('empty.mp3'), 'w').close()
     wav(f('no-samples.wav'), [np.zeros(0)] * 2, sr)
@@ -68,6 +74,7 @@ def recordings(work):
         bs += [[t + 7300, t + 10000]]
     wav(f('nine-minutes.wav'), [speech(540000, cs, sr), speech(540000, bs, sr, seed=3)], sr)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f('good.wav'), '-c:a', 'libmp3lame', '-b:a', '64k', f('good.mp3')], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f('good.wav'), '-c:a', 'adpcm_ms', f('adpcm.wav')], check=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anoisesrc=d=720:a=0.01:r=44100', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', '128k', f('twelve-minutes.mp3')], check=True)
     return f
 
@@ -89,7 +96,11 @@ SMALL = """() => [...document.querySelectorAll('button, select, input:not(.unsee
 WIDE = """() => { const W = document.documentElement.clientWidth; return { scroll: document.documentElement.scrollWidth, W, out: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1) && !e.closest('.unseen, .skip, .rows thead, .stack thead th:first-child, svg') && !(e.closest('.scroll') && getComputedStyle(e.closest('.scroll')).overflowX === 'auto' && !e.matches('.scroll')); }).slice(0, 5).map(e => e.tagName + '#' + e.id + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)) }; }"""
 CUT = """() => [...document.querySelectorAll('button, .button, h1, h2, h3, h4, p, dd, td, th, label, legend, select, li')].filter(e => e.getClientRects().length && !e.closest('.unseen, .rows thead, .stack thead th:first-child') && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').slice(0, 5).map(e => e.tagName + '#' + e.id + ' ' + e.textContent.trim().slice(0, 30) + ' ' + e.scrollWidth + '>' + e.clientWidth)"""
 
+INSIDE = """s => s.map(q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [q, Math.round(r.top), Math.round(r.bottom), r.top >= 0 && r.bottom <= innerHeight]; })).flat()"""
+FLAGS = """() => [...document.querySelectorAll('.lanes .mark')].filter(g => g.getClientRects().length).map(g => [g.querySelector('text').getBBox(), g.querySelector('rect').getBBox(), g.textContent]).filter(([t, r]) => t.x < r.x - .5 || t.x + t.width > r.x + r.width + .5).map(x => x[2])"""
+TABLES = """() => [...document.querySelectorAll('.sheet table, .step table')].filter(t => t.getClientRects().length).filter(t => { const box = t.closest('.sheet') || t.closest('.step'), s = getComputedStyle(box); return t.getBoundingClientRect().right > box.getBoundingClientRect().right - parseFloat(s.paddingRight) - parseFloat(s.borderRightWidth) + 1; }).map(t => t.caption && t.caption.textContent)"""
 OPEN = "() => { document.querySelectorAll('details').forEach(e => { e.open = true; }); }"
+WARNING = 'Experimental. In our test on real recorded speech this rule found 120 of 140 cut-ins, and 7 of its 127 alarms were wrong. That is below the mark that we had set before the test.'
 SECTION_11 = 'No person with a speech disability has tested this yet. We did not imitate anyone’s speech. The numbers about people who stutter come from published research, not from us. Before any operator uses this, people who stutter and people with dysarthria should be paid to test it and should be able to change the rules.'
 
 
@@ -150,11 +161,13 @@ def main():
             pg.click('[data-answer=caller]')
             ans = text(pg, '#hear-answer')
             check(ans.startswith('The bot spoke after 0.6 seconds of silence, while the caller was in the middle of a sentence. We call that a cut-in.'), mode + ': answer with the measured silence', ans)
-            check('A public rule for testing voice bots says: the caller interrupted. See the rule' in ans and 'DeepEval 4.3.7' in text(pg, '#rule-status'), mode + ': the public rule, from the run of the real package', ans)
+            check(text(pg, '#hear-rule') == 'A public rule for testing voice bots records it the other way round: the caller interrupted. In our 140 test calls it did this in 34. In 97 it reported nothing. See the rule' and 'DeepEval 4.3.7' in text(pg, '#rule-status'), mode + ': the public rule, from the run of the real package', text(pg, '#hear-rule'))
+            check('A free test that shows when a phone bot jumps into a caller’s pause.' in text(pg, '#hear .lead'), mode + ': the first screen says what this is')
             check(pg.locator('#hear-lanes .mark').count() == 1, mode + ': one cut-in mark')
             pg.click('#hear-patient')
             pg.wait_for_selector('#hear-price:not([hidden])', timeout=30000)
             check(text(pg, '#hear-price') == 'The caller finished. The price: 2.4 seconds more silence after every answer.', mode + ': price of the patient bot', text(pg, '#hear-price'))
+            check('23.8 percent' in text(pg, '#hear-why') and 'organisations that want proof' in text(pg, '#hear-why') and pg.locator('#hear-why a').count() == 1, mode + ': why it matters and who it is for, with the source', text(pg, '#hear-why'))
             check(pg.locator('#hear-lanes .mark').count() == 0, mode + ': no cut-in mark for the patient bot')
             # screen 2
             pg.click('#try-toggle')
@@ -180,6 +193,7 @@ def main():
             pg.set_input_files('#file', f('good.wav'))
             until(pg, "() => document.querySelector('#result-name').textContent.includes('good.wav')")
             check(text(pg, '#result-headline') == 'Cut in 1 time in this recording', mode + ': own recording is judged')
+            check(text(pg, '#result-caution').startswith(WARNING) and 'We take the first (left) channel as the caller. Is that right?' in text(pg, '#channels'), mode + ': own recording: the warning and the question about the channels', text(pg, '#result-caution'))
             check([u for u in pg.net if not u.startswith('blob:')] == [], mode + ': no request after loading', pg.net)
             check(pg.log == [], mode + ': no errors in the console', pg.log)
             facts['requestsWhileLoading_' + mode] = len([u for u in loaded if not u.startswith('data:')])
@@ -200,7 +214,11 @@ def main():
         cells = lambda n: pg.locator('#rows tbody tr').nth(n).locator('td').all_text_contents()
         check('Cut in on a pause' in ' '.join(cells(2)) and '0.6 s' in ' '.join(cells(2)), 'row of the cut-in', cells(2))
         check('Opening line' in ' '.join(cells(0)), 'row of the opening line', cells(0))
-        check((text(pg, '#left'), text(pg, '#extra')) == ('1', 'none'), 'what-if at the current wait', (text(pg, '#left'), text(pg, '#extra')))
+        check(text(pg, '#advice') == 'A wait of 2.1 seconds would leave no cut-ins in this call. Every finished answer would then cost 1.5 seconds more silence.' and pg.input_value('#wait-number') == '2.1' and (text(pg, '#left'), text(pg, '#extra')) == ('0', '+1.5 s'), 'step 3 starts with what would help', text(pg, '#advice'))
+        now = pg.evaluate("() => { const r = s => document.querySelector(s).getBoundingClientRect(), a = r('#ruler'); return (r('#ruler-now span').left - a.left) / a.width * 6; }")
+        check(abs(now - 0.6) < 0.06, 'the wait of now is marked on the scale', now)
+        pg.fill('#wait-number', '0,6')
+        check((text(pg, '#left'), text(pg, '#extra')) == ('1', 'none'), 'what-if at the current wait, typed with a comma', (text(pg, '#left'), text(pg, '#extra')))
         pg.fill('#wait-number', '3')
         check((text(pg, '#left'), text(pg, '#extra')) == ('0', '+2.4 s') and pg.input_value('#wait-range') == '3', 'what-if with 3 seconds', (text(pg, '#left'), text(pg, '#extra'), pg.input_value('#wait-range')))
         pg.wait_for_timeout(1000)
@@ -208,7 +226,7 @@ def main():
         pg.fill('#wait-number', '2')
         check(text(pg, '#left') == '1', 'a pause as long as the wait is a cut-in')
         pg.fill('#wait-number', '99'); pg.press('#wait-number', 'Tab')
-        check(pg.input_value('#wait-number') == '6', 'the number field stays in its range', pg.input_value('#wait-number'))
+        check(pg.input_value('#wait-number') == '6.0', 'the number field stays in its range', pg.input_value('#wait-number'))
         pg.fill('#wait-number', '3')
         pg.check('#wait-patient')
         check((text(pg, '#left'), text(pg, '#extra')) == ('1', 'none before the first cut-in, then +2.4 s'), 'patient after the first cut-in', (text(pg, '#left'), text(pg, '#extra')))
@@ -224,26 +242,34 @@ def main():
         go.click(); pg.wait_for_timeout(700)
         check(go.inner_text() == 'Stop' and pg.locator('#test-lanes .playhead:not([display])').count() == 1, 'play from here')
         check(pg.locator('#hear-play').inner_text() == 'Play the call', 'only one sound at a time')
+        check(pg.locator('#rows .piece svg.line').count() == 1 and pg.locator('#rows .piece .playhead:not([display])').count() == 1, 'a piece of the lanes in the row that is playing')
+        pg.wait_for_timeout(3600)
         go.click()
-        check(go.inner_text() == 'Play from here', 'stop')
+        check(go.inner_text() == 'Play from here' and pg.locator('#rows .piece').count() == 0, 'stop')
+        check('played' in cells(2)[2] and 'played' not in cells(1)[2], 'the row that was really played is marked', cells(2))
         # report
         pg.fill('#bot-name', 'Line <b>7</b>')
         pg.select_option('#route-person', 'Works'); pg.fill('#note-person', 'After "agent" & a wait'); pg.fill('#person-min', '2'); pg.fill('#person-sec', '30')
         pg.click('#report-open')
         rep = text(pg, '#report')
-        for want in ('No cut-ins found in this recording', 'Line <b>7</b>', 'Hurried bot (0.6 s), 21.5 s', 'Cannot tell, changed by tester. The rule said: Cut-in', 'Works, 2 min 30 s', 'After "agent" & a wait', 'Not tested', 'Version of the rules', 'With a wait of 3.0 seconds', 'No law we found sets a number of seconds'):
+        for want in ('No cut-ins found in this recording', 'Line <b>7</b>', 'Hurried bot (0.6 s), 21.5 s', 'Cannot tell, changed by tester. The rule said: Cut-in', 'Works, 2 min 30 s', 'After "agent" & a wait', 'Not tested', 'Version of the rules', 'The tester also looked at a wait of 3.0 seconds', WARNING, 'Bot starts played by tester', '1 of 4', 'first (left) channel', 'No law we found sets a number of seconds'):
             check(want in rep, 'report has: ' + want, rep[:300])
-        check(not re.search(r'compliant|certified|percent', rep.replace('10 percent', ''), re.I), 'report has no forbidden words and no percentage below 20 bot starts')
+        check(not re.search(r'compliant|certified|cut-ins in \d+ percent|hopMs', rep, re.I), 'report has no forbidden words and no percentage below 20 bot starts')
         with pg.expect_download() as d: pg.click('#report-html')
         d.value.save_as(f('report.html'))
         with pg.expect_download() as d: pg.click('#report-json')
         d.value.save_as(f('report.json'))
         j = json.load(open(f('report.json'), encoding='utf-8'))
         check(j['headline'] == 'No cut-ins found in this recording' and len(j['rows']) == 4 and j['rows'][2]['changedByTester'] and len(j['otherWaysIn']) == 4 and j['rulesVersion'] == '1.0', 'JSON report')
+        check(j['experimental'] is True and j['warning'].startswith(WARNING) and j['ourTestOfTheRule']['found'] == 120 and j['playedByTester'] == 1 and j['rows'][2]['playedByTester'] and j['recording']['callerChannel'] == 'first', 'JSON report: the warning, the rows played and the channel of the caller', j['warning'])
         r = br.new_page(); rl = []
         r.on('console', lambda m: rl.append(m.text)); r.goto('file:///' + f('report.html'))
         check(r.locator('h1').inner_text() == 'No cut-ins found in this recording' and r.locator('svg.line').count() >= 1 and rl == [], 'downloaded report opens by itself', rl)
+        check(WARNING in r.locator('body').inner_text(), 'downloaded report has the warning')
         r.pdf(path=f('report-file.pdf'), prefer_css_page_size=True)
+        r.set_viewport_size(dict(width=320, height=600))
+        check(r.evaluate("document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('table')].every(t => t.getBoundingClientRect().right <= innerWidth - 15)"), 'downloaded report fits 320 px')
+        r.set_viewport_size(dict(width=1280, height=720))
         if a.shots: r.screenshot(path=os.path.join(a.shots, 'report-file.png'), full_page=True)
         r.close()
         # print: the report alone, then the script alone, as A4 PDF
@@ -265,21 +291,57 @@ def main():
             until(pg, "b => document.querySelector('#file-error').textContent || document.querySelector('#result-name').textContent !== b", before)
             pg.wait_for_timeout(120)
             return text(pg, '#file-error') if pg.locator('#file-error').is_visible() else None
-        for name, want in (('mono.wav', 'only one channel'), ('text.wav', 'cannot read the file as sound'), ('empty.mp3', 'cannot read the file as sound'), ('no-samples.wav', ''), ('twice.wav', 'the same sound'),
+        for name, want in (('mono.wav', 'only one channel'), ('text.wav', 'cannot read this kind of sound file'), ('empty.mp3', 'cannot read this kind of sound file'), ('adpcm.wav', 'WAV (16-bit PCM)'), ('too-big.wav', '121 MB. The limit is 120 MB'), ('no-samples.wav', ''), ('twice.wav', 'the same sound'),
                            ('silent.wav', 'no sound on the caller channel'), ('three.wav', 'has 3 channels'), ('long.wav', '11.0 minutes long. The limit is 10 minutes'), ('twelve-minutes.mp3', '12.0 minutes long')):
             msg = load(name)
-            check(bool(msg) and want in msg and text(pg, '#status') == msg and pg.locator('#result').is_hidden(), 'refused: ' + name, msg)
+            check(bool(msg) and want in msg and text(pg, '#status') == msg and '“Hurried bot (0.6 s)” is still open below.' in msg and pg.locator('#result').is_visible() and '1 row marked' in text(pg, '#result-note'), 'refused, and the open recording stays with its decisions: ' + name, msg)
             facts.setdefault('messages', {})[name] = msg
+        # the notes about one bot do not slip into the report of the next one
+        load('good.wav')
+        check(pg.locator('#same-bot').is_visible() and 'Your 1 change to “Hurried bot (0.6 s)” is kept' in text(pg, '#kept') and pg.input_value('#bot-name') == 'Line <b>7</b>', 'another recording: the page asks if it is the same bot, and keeps the changes', text(pg, '#kept'))
+        check('Nobody has confirmed that it is the same bot' in pg.locator('#report').text_content(), 'until then the report says so')
+        pg.click('#same-clear')
+        check(pg.input_value('#bot-name') == '' and pg.input_value('#note-person') == '' and pg.locator('#same-bot').is_hidden() and text(pg, '#route-person') and pg.evaluate("document.querySelector('#route-person').selectedIndex") == 0, 'the notes are cleared')
+        leaves = "() => { const e = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; }"
+        check(pg.evaluate(leaves) is False, 'leaving without unsaved work: no question')
+        pg.locator('#rows tbody tr').nth(1).locator('select').select_option('unsure')
+        check(pg.evaluate(leaves) is True, 'leaving with unsaved work on an own recording: the browser asks')
+        pg.click('#swap')
+        check('Your 1 change is kept. Swap back' in text(pg, '#kept') and 'Cannot tell”.' not in text(pg, '#result-note'), 'swap keeps the changes', text(pg, '#kept'))
+        pg.click('#swap')
+        check('1 row marked “Cannot tell”.' in text(pg, '#result-note'), 'and swapping back brings them again', text(pg, '#result-note'))
+        pg.click('#sample-hurried'); until(pg, "() => document.querySelector('#result-name').textContent.includes('Hurried')")
+        check('1 row marked' in text(pg, '#result-note'), 'the changes to the first recording are back too', text(pg, '#result-note'))
+        pg.fill('#person-min', '3')
+        check(pg.locator('#person-hint').is_visible() and '3 min' not in pg.locator('#report').text_content(), 'a time without a result is not in the report')
+        pg.once('dialog', lambda d: d.accept())
+        pg.click('#new-test')
+        check(pg.locator('#result').is_hidden() and pg.input_value('#person-min') == '', 'Start a new test clears everything')
         pg.click('#report-open')
         check(text(pg, '#report-error') == 'Choose a recording first.', 'no report without a recording')
         load('noisy.wav')
-        check(text(pg, '#result-headline') == 'Not judged: too noisy' and 'We need at least 12 dB' in text(pg, '#result-note') and pg.locator('#step-rows').is_hidden() and pg.locator('#step-help').is_hidden(), 'too noisy to judge', text(pg, '#result-note'))
+        check(text(pg, '#result-headline') == 'Not judged: too noisy' and 'We need at least 12 dB' in text(pg, '#result-note') and text(pg, '#rows-not') == text(pg, '#help-not') == 'Not available, because the recording is too noisy.' and pg.locator('#rows-body').is_hidden() and pg.locator('#help-body').is_hidden(), 'too noisy to judge', text(pg, '#result-note'))
         facts['messages']['noisy.wav'] = text(pg, '#result-headline') + '. ' + text(pg, '#result-note')
         pg.click('#report-open')
         check('Not judged: too noisy' in text(pg, '#report') and 'Every bot start' not in text(pg, '#report'), 'report of a noisy file')
         pg.click('#report-open')
+        load('leak.wav')
+        check(text(pg, '#result-headline') == 'Not judged: both channels carry the same voices' and 'Record each side separately.' in text(pg, '#result-note') and pg.locator('#rows-body').is_hidden(), 'voices on both channels: not judged', text(pg, '#result-headline'))
+        load('quiet.wav')
+        check(text(pg, '#result-headline') == 'Cut in 1 time in this recording' and 'The caller channel is very quiet. We made it' in text(pg, '#result-note') and '0.6 s' in ' '.join(cells(1)), 'a quiet recording gives the same answer, with a remark', text(pg, '#result-note'))
+        load('swapped.wav')
+        check('The caller speaks first here.' in text(pg, '#channel-hint'), 'swapped channels: the page asks', text(pg, '#channels'))
+        for i, side in enumerate(('caller', 'bot')):
+            pg.click('#hear-' + side); pg.wait_for_timeout(200)
+            check(text(pg, '#hear-' + side) == 'Stop', 'hear one channel alone: ' + side)
+            pg.click('#hear-' + side)
+        pg.click('#swap')
+        if pg.locator('#report').is_hidden(): pg.click('#report-open')
+        check(text(pg, '#channel-hint') == '' and 'second (right) channel' in text(pg, '#channel-now') and 'swapped by tester' in pg.locator('#report').text_content(), 'after the swap the question is gone, and the report names the channel', text(pg, '#channels'))
+        load('okay.wav')
+        check('Short sound: listen' in ' '.join(cells(1)) and 'This cut-in rests on a caller sound shorter than 1 second.' in text(pg, '#result-note'), 'a short sound during a reply is marked', text(pg, '#result-note'))
         load('some-noise.wav')
-        check('some noise on the caller channel' in text(pg, '#result-note') and pg.locator('#step-rows').is_visible(), 'some noise: judged with a warning', text(pg, '#result-note'))
+        check('some noise on the caller channel' in text(pg, '#result-note') and pg.locator('#rows-body').is_visible(), 'some noise: judged with a warning', text(pg, '#result-note'))
         load('good.mp3')
         check(text(pg, '#result-headline') == 'Cut in 1 time in this recording', 'own MP3')
         pg.click('#swap')
@@ -291,7 +353,20 @@ def main():
         facts['nineMinuteFileSeconds'] = round(time.time() - t0, 1)
         check(text(pg, '#result-headline') == 'Cut in 15 times in this recording' and pg.locator('#rows tbody tr').count() == 60, 'nine-minute recording', (text(pg, '#result-headline'), pg.locator('#rows tbody tr').count()))
         check('60 bot starts checked, cut-ins in 25 percent of them.' in text(pg, '#result-note'), 'a percentage from 20 bot starts on', text(pg, '#result-note'))
-        few = pg.locator('#test-lanes svg').count()
+        shown = lambda: pg.evaluate("[...document.querySelectorAll('#rows tr[data-row]')].filter(e => e.getClientRects().length).length")
+        check(shown() == 15 and text(pg, '#rows-all') == 'Show all 60 bot starts', 'long recording: the rows that need an ear come first', (shown(), text(pg, '#rows-all')))
+        pg.click('#rows-all')
+        check(shown() == 60 and text(pg, '#rows-all') == 'Show only the 15 rows that need an ear', 'and all rows after a click', (shown(), text(pg, '#rows-all')))
+        late = pg.locator('#rows tr[data-row]').nth(50).locator('button'); late.scroll_into_view_if_needed(); late.click(); pg.wait_for_timeout(500)
+        q = pg.evaluate("() => { const r = document.querySelector('.piece svg').getBoundingClientRect(); return [r.top, r.bottom, innerHeight, r.width / document.querySelector('#rows table').getBoundingClientRect().width]; }")
+        check(q[1] > 0 and q[0] < q[2] and q[3] > 0.95, 'the lanes move along next to a late row', q)
+        if a.shots: pg.screenshot(path=os.path.join(a.shots, 'late-row.png'))
+        late.click()
+        pg.evaluate("() => { if (document.querySelector('#report').hidden) document.querySelector('#report-open').click(); }")
+        heads = pg.locator('#report h5').all_text_contents()
+        check(heads[:2] == ['The call', 'Cut-ins and changed rows'] and heads[-1] == 'Every bot start', 'long report: cut-ins first, the full table at the end', heads)
+        few, more = pg.locator('#test-lanes svg').count(), text(pg, '#test-more')
+        check(re.match(r'\d+ more cut-ins: show all \d+ lines$|Show the whole call', more) is not None, 'the button says how many cut-ins are hidden', more)
         pg.click('#test-more')
         check(few == 6 and pg.locator('#test-lanes svg').count() > 6, 'long recording: some lines first, then all', (few, pg.locator('#test-lanes svg').count()))
         if a.shots: pg.locator('#result').screenshot(path=os.path.join(a.shots, 'nine-minutes.png'))
@@ -321,7 +396,7 @@ def main():
         check(all(h.startswith(('https://', '#')) or os.path.exists(os.path.join(ROOT, h)) for h in links) and all(pg.locator(h).count() == 1 for h in links if h[0] == '#'), 'evidence: links inside the page and the folder have a target', links)
         raw = dict(re.findall(r'data-live="(\w+)">([^<]*)<', open(ROOT + '/index.html', encoding='utf-8').read()))
         live = pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-live]')].map(e => [e.dataset.live, e.textContent]))")
-        check(live == raw and len(live) == 6, 'numbers inside sentences are those the page uses', (live, raw))
+        check(live == raw and len(live) == 8, 'numbers inside sentences are those the page uses', (live, raw))
         pg.click('.whole summary')
         cells = pg.evaluate("[...document.querySelectorAll('.grid tbody td')].map(td => ['bot', 'caller', 'nobody'].map(w => td.querySelectorAll('i.' + w).length))")
         want = [c or [0, 0, 0] for h_ in R['parts']['partA']['grid']['halves'] for t_ in h_['tools'] for row in t_['cells'] for c in row]
@@ -332,12 +407,12 @@ def main():
         # ---------- other results: made-up numbers, only in this test ----------
         def fake(route):
             s = open(ROOT + '/data-results.js', encoding='utf-8').read()
-            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'not run',tool:null,blamed:null};['partA','partC'].forEach(k=>{LMF_RESULTS.parts[k].tables=[];delete LMF_RESULTS.parts[k].chart;delete LMF_RESULTS.parts[k].grid;});LMF_RESULTS.protocol={file:'measure/protocol.json',all:'measure/RESULTS.md',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
+            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'not run',tool:null,recorded:null};['partA','partC'].forEach(k=>{LMF_RESULTS.parts[k].tables=[];delete LMF_RESULTS.parts[k].chart;delete LMF_RESULTS.parts[k].grid;});LMF_RESULTS.protocol={file:'measure/protocol.json',all:'measure/RESULTS.md',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
         ctx = br.new_context(viewport=dict(width=390, height=800)); pg = ctx.new_page(); pg.route('**/data-results.js', fake); pg.goto(urls['http']); pg.wait_for_selector('html[data-ready=yes]')
         check('Done, 27 December 2026' in text(pg, '#parts') and pg.locator('#parts table').count() == 1 and 'TEST weak' in text(pg, '#parts') and 'We have not run the real package yet' in text(pg, '#rule-status'), 'filled results are shown')
         check(text(pg, '#file-check').startswith('Experimental'), 'a failed pass mark marks the upload as experimental')
         pg.click('#hear-skip'); pg.click('[data-answer=bot]')
-        check('A public rule for testing voice bots, as we read it, says: the caller interrupted.' in text(pg, '#hear-answer'), 'without a run of the real package, the rule is marked as our reading')
+        check('A public rule for testing voice bots, as we read it, records it the other way round: the caller interrupted.' in text(pg, '#hear-rule'), 'without a run of the real package, the rule is marked as our reading')
         check(pg.evaluate(WIDE)['out'] == [], 'filled results at 390 px: no sideways scrolling', pg.evaluate(WIDE))
         ctx.close()
 
@@ -376,7 +451,7 @@ def main():
         check('2 of 5 settings would have cut in: 0.5 and 0.6.' in text(pg, '#try-result') and pg.evaluate("document.activeElement.id") == 'try-toggle', 'keyboard: try it', text(pg, '#try-result'))
         pg.focus('#wait-range')
         for _ in range(5): pg.keyboard.press('ArrowRight')
-        check(pg.input_value('#wait-number') == '1.1' and pg.get_attribute('#wait-range', 'aria-valuetext') == '1.1 seconds', 'keyboard: slider', pg.input_value('#wait-number'))
+        check(pg.input_value('#wait-number') == '2.6' and pg.get_attribute('#wait-range', 'aria-valuetext') == '2.6 seconds', 'keyboard: slider', pg.input_value('#wait-number'))
         pg.keyboard.press('End')
         check(text(pg, '#left') == '0', 'keyboard: slider to the end')
         pg.focus('#report-open'); pg.keyboard.press('Enter')
@@ -412,6 +487,8 @@ def main():
             v = pg.evaluate(WIDE)
             check(v['scroll'] <= v['W'] and v['out'] == [], '%d px: no sideways scrolling' % w, v)
             check(pg.evaluate(CUT) == [], '%d px: no text is cut off' % w, pg.evaluate(CUT))
+            check(pg.evaluate(TABLES) == [], '%d px: every table ends inside its sheet or step' % w, pg.evaluate(TABLES))
+            check(pg.evaluate(FLAGS) == [], '%d px: the time in a red flag fits' % w, pg.evaluate(FLAGS))
             small = [x for x in pg.evaluate(SMALL) if x[1] < 43.9 or x[2] < 43.9]
             check(small == [], '%d px: buttons and fields are at least 44 by 44 px' % w, small)
             c = pg.evaluate(CONTRAST)
@@ -441,6 +518,25 @@ def main():
             v = pg.evaluate(WIDE)
             check(v['scroll'] <= v['W'] and v['out'] == [] and pg.evaluate(CUT) == [], 'text at 200 percent, %d px: nothing lost, no sideways scrolling' % w, (v, pg.evaluate(CUT)))
             if a.shots: pg.screenshot(path=os.path.join(a.shots, 'text200-%d.png' % w), full_page=True)
+            pg.context.close()
+
+        # ---------- a low window: captions, question and answer are inside it without scrolling by hand ----------
+        for w, h in ((1366, 650), (1536, 730), (1440, 765), (390, 664), (360, 560)):
+            pg = new(urls['file'], w, h, reduced_motion='reduce')
+            size, seen = '%d x %d: ' % (w, h), {}
+            def inside(step, *s):
+                pg.wait_for_timeout(250)
+                seen[step] = pg.evaluate(INSIDE, list(s))
+                check(len(seen[step]) >= len(s) and all(x[3] for x in seen[step]), size + step, seen[step])
+            pg.click('#hear-play'); inside('Stop button and captions while the call plays' if h > 600 else 'captions while the call plays', *(['#hear-play'] if h > 600 else []), '.captions')
+            pg.wait_for_selector('#hear-question:not([hidden])', timeout=30000)
+            inside('question and both buttons after the call', '#hear-question', '[data-answer=bot]', '[data-answer=caller]')
+            check(pg.evaluate('document.activeElement.id') == 'hear-play', size + 'the focus did not move')
+            pg.click('[data-answer=bot]'); inside('the whole answer and the next button', '#hear-answer', '#hear-rule', '#hear-patient')
+            pg.click('#hear-patient'); pg.wait_for_selector('#hear-price:not([hidden])', timeout=30000)
+            inside('the price', '#hear-price')
+            if a.shots: pg.screenshot(path=os.path.join(a.shots, 'low-%d.png' % w))
+            facts.setdefault('lowWindows', {})['%dx%d' % (w, h)] = seen
             pg.context.close()
 
         # ---------- on a phone the lanes stay in view while the second call plays ----------
