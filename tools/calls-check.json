@@ -1,0 +1,853 @@
+{
+ "checkedWith": "Microsoft Edge 159.0.4402.78",
+ "analyser": [
+  "ref/analyser.js",
+  "ref/commonrule.js"
+ ],
+ "notTested": "Firefox and Safari are not on this computer.",
+ "transcripts": "models--Systran--faster-whisper-small.en",
+ "dataCallsBytes": 1126403,
+ "problems": [],
+ "calls": [
+  {
+   "id": "hear-hurried",
+   "durationMs": 14636,
+   "channels": {
+    "caller": {
+     "lufs": -25.5,
+     "speechDbfs": -24.7,
+     "noiseDbfs": -61.0,
+     "peakDbfs": -6.4,
+     "samplesAtFullScale": 0,
+     "pitchHz": 205,
+     "script": "Hi. My customer number is four one seven, two two nine. It is about my bill.",
+     "heard": "Hi, my customer number is...417-229, it is about my bill.",
+     "words": 16,
+     "wordErrors": 0
+    },
+    "bot": {
+     "lufs": -25.1,
+     "speechDbfs": -24.5,
+     "noiseDbfs": -69.0,
+     "peakDbfs": -3.6,
+     "samplesAtFullScale": 0,
+     "pitchHz": 116,
+     "script": "Hello, this is the customer service line. How can I help you today? Sorry, I did not catch that. Please say your customer number again, or say main menu.",
+     "heard": "Hello, this is the customer service line. How can I help you today? Sorry, I did not catch that. Please say your customer number again, or say main menu.",
+     "words": 29,
+     "wordErrors": 0
+    }
+   },
+   "shiftMsEdge": {
+    "48000": [
+     0.0,
+     0.0
+    ],
+    "44100": [
+     0.0,
+     0.0
+    ],
+    "24000": [
+     0.0,
+     0.0
+    ]
+   },
+   "shiftMsIfDelayIsNotRemoved": [
+    23.02,
+    23.02
+   ],
+   "peakBothDbfs": -3.7,
+   "analyser": {
+    "48000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 52,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": -6.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      }
+     ],
+     "pausesMs": [
+      2010,
+      460
+     ],
+     "commonRuleBlames": [
+      "caller",
+      "caller"
+     ]
+    },
+    "44100": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 52,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": -6.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      }
+     ],
+     "pausesMs": [
+      2010,
+      460
+     ],
+     "commonRuleBlames": [
+      "caller",
+      "caller"
+     ]
+    },
+    "24000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 52,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": -6.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      }
+     ],
+     "pausesMs": [
+      2010,
+      460
+     ],
+     "commonRuleBlames": [
+      "caller",
+      "caller"
+     ]
+    }
+   }
+  },
+  {
+   "id": "hear-patient",
+   "durationMs": 18631,
+   "channels": {
+    "caller": {
+     "lufs": -25.6,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -61.0,
+     "peakDbfs": -6.7,
+     "samplesAtFullScale": 0,
+     "pitchHz": 205,
+     "script": "Hi. My customer number is four one seven, two two nine. It is about my bill.",
+     "heard": "Hi, my customer number is...417-229, it is about my bill.",
+     "words": 16,
+     "wordErrors": 0
+    },
+    "bot": {
+     "lufs": -25.2,
+     "speechDbfs": -24.5,
+     "noiseDbfs": -69.0,
+     "peakDbfs": -5.7,
+     "samplesAtFullScale": 0,
+     "pitchHz": 119,
+     "script": "Hello, this is the customer service line. How can I help you today? Thank you. Let me open your last bill.",
+     "heard": "Hello, this is the customer service line. How can I help you today? Thank you. Let me open your last bill.",
+     "words": 21,
+     "wordErrors": 0
+    }
+   },
+   "shiftMsEdge": {
+    "48000": [
+     0.0,
+     0.0
+    ],
+    "44100": [
+     0.0,
+     0.0
+    ],
+    "24000": [
+     0.0,
+     0.0
+    ]
+   },
+   "shiftMsIfDelayIsNotRemoved": [
+    23.02,
+    23.02
+   ],
+   "peakBothDbfs": -5.7,
+   "analyser": {
+    "48000": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2010,
+      450
+     ],
+     "commonRuleBlames": []
+    },
+    "44100": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2010,
+      450
+     ],
+     "commonRuleBlames": []
+    },
+    "24000": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": 0.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2010,
+      450
+     ],
+     "commonRuleBlames": []
+    }
+   }
+  },
+  {
+   "id": "sample-hurried",
+   "durationMs": 21548,
+   "channels": {
+    "caller": {
+     "lufs": -25.5,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -61.0,
+     "peakDbfs": -7.5,
+     "samplesAtFullScale": 0,
+     "pitchHz": 200,
+     "script": "My internet is not working. The problem started on Monday evening, after the storm. The light on the box is red.",
+     "heard": "My internet is not working. The problem started. On Monday evening, after the storm, the light on the box is red.",
+     "words": 21,
+     "wordErrors": 0
+    },
+    "bot": {
+     "lufs": -25.4,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -68.9,
+     "peakDbfs": -5.3,
+     "samplesAtFullScale": 0,
+     "pitchHz": 119,
+     "script": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Sorry, I did not catch that. Please say that again. Thank you. I will check your line now.",
+     "heard": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Sorry I did not catch that. Please say that again. Thank you. I will check your line now.",
+     "words": 39,
+     "wordErrors": 0
+    }
+   },
+   "shiftMsEdge": {
+    "48000": [
+     0.0,
+     0.0
+    ],
+    "44100": [
+     0.0,
+     0.0
+    ],
+    "24000": [
+     0.0,
+     0.0
+    ]
+   },
+   "shiftMsIfDelayIsNotRemoved": [
+    23.02,
+    23.02
+   ],
+   "peakBothDbfs": -5.3,
+   "analyser": {
+    "48000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -14.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 610,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 620,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": [
+      "caller"
+     ]
+    },
+    "44100": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -14.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 610,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 620,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": [
+      "caller"
+     ]
+    },
+    "24000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -14.0,
+       "silenceMs": 600,
+       "silenceErrMs": 0
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 610,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 620,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": [
+      "caller"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sample-middle",
+   "durationMs": 23348,
+   "channels": {
+    "caller": {
+     "lufs": -25.6,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -61.0,
+     "peakDbfs": -8.1,
+     "samplesAtFullScale": 0,
+     "pitchHz": 205,
+     "script": "My internet is not working. The problem started on Monday evening, after the storm. The light on the box is red.",
+     "heard": "My internet is not working. The problem started. On Monday evening, after the storm, the light on the box is red.",
+     "words": 21,
+     "wordErrors": 0
+    },
+    "bot": {
+     "lufs": -25.4,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -69.0,
+     "peakDbfs": -4.7,
+     "samplesAtFullScale": 0,
+     "pitchHz": 119,
+     "script": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Sorry, I did not catch that. Please say that again. Thank you. I will check your line now.",
+     "heard": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Sorry I did not catch that. Please say that again. Thank you. I will check your line now.",
+     "words": 39,
+     "wordErrors": 0
+    }
+   },
+   "shiftMsEdge": {
+    "48000": [
+     0.0,
+     0.0
+    ],
+    "44100": [
+     0.0,
+     0.0
+    ],
+    "24000": [
+     0.0,
+     0.0
+    ]
+   },
+   "shiftMsIfDelayIsNotRemoved": [
+    23.02,
+    23.02
+   ],
+   "peakBothDbfs": -4.7,
+   "analyser": {
+    "48000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -4.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 1520,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      520
+     ],
+     "commonRuleBlames": []
+    },
+    "44100": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -4.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 1520,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      520
+     ],
+     "commonRuleBlames": []
+    },
+    "24000": {
+     "cutIns": 1,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -4.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "cutin",
+       "startErrMs": 1.0,
+       "silenceMs": 1510,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 1520,
+       "silenceErrMs": 20
+      }
+     ],
+     "pausesMs": [
+      2000,
+      520
+     ],
+     "commonRuleBlames": []
+    }
+   }
+  },
+  {
+   "id": "sample-patient",
+   "durationMs": 26348,
+   "channels": {
+    "caller": {
+     "lufs": -25.6,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -61.0,
+     "peakDbfs": -8.1,
+     "samplesAtFullScale": 0,
+     "pitchHz": 200,
+     "script": "My internet is not working. The problem started on Monday evening, after the storm. The light on the box is red.",
+     "heard": "My internet is not working. The problem started. On Monday evening, after the storm, the light on the box is red.",
+     "words": 21,
+     "wordErrors": 0
+    },
+    "bot": {
+     "lufs": -25.4,
+     "speechDbfs": -24.6,
+     "noiseDbfs": -69.0,
+     "peakDbfs": -5.3,
+     "samplesAtFullScale": 0,
+     "pitchHz": 119,
+     "script": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Thank you. I will check your line now.",
+     "heard": "Hello, this is technical support. How can I help you? I am sorry to hear that. When did the problem start? Thank you. I will check your line now.",
+     "words": 29,
+     "wordErrors": 0
+    }
+   },
+   "shiftMsEdge": {
+    "48000": [
+     0.0,
+     0.0
+    ],
+    "44100": [
+     0.0,
+     0.0
+    ],
+    "24000": [
+     0.0,
+     0.0
+    ]
+   },
+   "shiftMsIfDelayIsNotRemoved": [
+    23.02,
+    23.02
+   ],
+   "peakBothDbfs": -5.3,
+   "analyser": {
+    "48000": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -14.0,
+       "silenceMs": 3000,
+       "silenceErrMs": 0
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": []
+    },
+    "44100": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -14.0,
+       "silenceMs": 3000,
+       "silenceErrMs": 0
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": []
+    },
+    "24000": {
+     "cutIns": 0,
+     "quality": {
+      "caller": {
+       "rangeDb": 42,
+       "verdict": "ok"
+      },
+      "bot": {
+       "rangeDb": 51,
+       "verdict": "ok"
+      }
+     },
+     "events": [
+      {
+       "kind": "opening",
+       "startErrMs": -10.0,
+       "silenceMs": null,
+       "silenceErrMs": null
+      },
+      {
+       "kind": "normal",
+       "startErrMs": -4.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      },
+      {
+       "kind": "normal",
+       "startErrMs": 8.0,
+       "silenceMs": 3010,
+       "silenceErrMs": 10
+      }
+     ],
+     "pausesMs": [
+      2000,
+      500
+     ],
+     "commonRuleBlames": []
+    }
+   }
+  }
+ ]
+}

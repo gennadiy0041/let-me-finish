@@ -1,0 +1,764 @@
+{
+ "label": "Scripted call, synthetic voices",
+ "made": "Kokoro-82M v1.0 voice model (weights Apache 2.0), voices af_heart (caller) and am_michael (bot), tools/make-calls.py",
+ "times": "All times are in ms from the start of the audio. truth = speech placed by the script, not measured from the recording.",
+ "settings": {
+  "seed": 20261225,
+  "speechDbfs": -24.0,
+  "noiseDbfs": {
+   "caller": -60.0,
+   "bot": -68.0
+  },
+  "edgeDb": 35.0,
+  "joinMs": 200,
+  "kbps": 64,
+  "sampleRate": 48000,
+  "voices": {
+   "caller": {
+    "voice": "af_heart",
+    "speed": 0.9
+   },
+   "bot": {
+    "voice": "am_michael",
+    "speed": 0.95
+   }
+  },
+  "modelSha256": {
+   "model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+   "af_heart.bin": "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+   "am_michael.bin": "1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1"
+  }
+ },
+ "calls": [
+  {
+   "id": "hear-hurried",
+   "title": "The call",
+   "screen": "hear",
+   "botWaitMs": 600,
+   "pauseMs": 2000,
+   "durationMs": 14636,
+   "sampleRate": 48000,
+   "channels": [
+    "caller",
+    "bot"
+   ],
+   "truth": {
+    "caller": [
+     [
+      5363.0,
+      7186.0
+     ],
+     [
+      9186.0,
+      11128.0
+     ],
+     [
+      11585.0,
+      12532.0
+     ]
+    ],
+    "bot": [
+     [
+      500.0,
+      2838.0
+     ],
+     [
+      3281.0,
+      4563.0
+     ],
+     [
+      7786.0,
+      9457.0
+     ],
+     [
+      9845.0,
+      12062.0
+     ],
+     [
+      12279.0,
+      13636.0
+     ]
+    ]
+   },
+   "botStarts": [
+    {
+     "at": 500.0,
+     "kind": "opening",
+     "silenceMs": null
+    },
+    {
+     "at": 7786.0,
+     "kind": "cutin",
+     "silenceMs": 600
+    }
+   ],
+   "captions": [
+    {
+     "who": "bot",
+     "start": 500.0,
+     "end": 2838.0,
+     "text": "Hello, this is the customer service line."
+    },
+    {
+     "who": "bot",
+     "start": 3281.0,
+     "end": 4563.0,
+     "text": "How can I help you today?"
+    },
+    {
+     "who": "caller",
+     "start": 5363.0,
+     "end": 7186.0,
+     "text": "Hi. My customer number is"
+    },
+    {
+     "who": "caller",
+     "kind": "pause",
+     "start": 7186.0,
+     "end": 9186.0,
+     "text": "[looks for the letter]"
+    },
+    {
+     "who": "bot",
+     "start": 7786.0,
+     "end": 9457.0,
+     "text": "Sorry, I did not catch that."
+    },
+    {
+     "who": "caller",
+     "start": 9186.0,
+     "end": 11128.0,
+     "text": "four one seven, two two nine."
+    },
+    {
+     "who": "bot",
+     "start": 9845.0,
+     "end": 13636.0,
+     "text": "Please say your customer number again, or say main menu."
+    },
+    {
+     "who": "caller",
+     "start": 11585.0,
+     "end": 12532.0,
+     "text": "It is about my bill."
+    }
+   ],
+   "mp3Sha256": "be068c361b54d11e10bb1497cd60a743c7a57297c55e8fc9145ae3929ec2425c"
+  },
+  {
+   "id": "hear-patient",
+   "title": "The same call with a bot that waits",
+   "screen": "hear",
+   "botWaitMs": 3000,
+   "pauseMs": 2000,
+   "durationMs": 18631,
+   "sampleRate": 48000,
+   "channels": [
+    "caller",
+    "bot"
+   ],
+   "truth": {
+    "caller": [
+     [
+      5363.0,
+      7186.0
+     ],
+     [
+      9186.0,
+      11128.0
+     ],
+     [
+      11585.0,
+      12532.0
+     ]
+    ],
+    "bot": [
+     [
+      500.0,
+      2838.0
+     ],
+     [
+      3281.0,
+      4563.0
+     ],
+     [
+      15532.0,
+      17631.0
+     ]
+    ]
+   },
+   "botStarts": [
+    {
+     "at": 500.0,
+     "kind": "opening",
+     "silenceMs": null
+    },
+    {
+     "at": 15532.0,
+     "kind": "normal",
+     "silenceMs": 3000
+    }
+   ],
+   "captions": [
+    {
+     "who": "bot",
+     "start": 500.0,
+     "end": 2838.0,
+     "text": "Hello, this is the customer service line."
+    },
+    {
+     "who": "bot",
+     "start": 3281.0,
+     "end": 4563.0,
+     "text": "How can I help you today?"
+    },
+    {
+     "who": "caller",
+     "start": 5363.0,
+     "end": 7186.0,
+     "text": "Hi. My customer number is"
+    },
+    {
+     "who": "caller",
+     "kind": "pause",
+     "start": 7186.0,
+     "end": 9186.0,
+     "text": "[looks for the letter]"
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 7186.0,
+     "end": 9186.0,
+     "text": "[silence, 2 seconds]"
+    },
+    {
+     "who": "caller",
+     "start": 9186.0,
+     "end": 11128.0,
+     "text": "four one seven, two two nine."
+    },
+    {
+     "who": "caller",
+     "start": 11585.0,
+     "end": 12532.0,
+     "text": "It is about my bill."
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 12532.0,
+     "end": 15532.0,
+     "text": "[silence, 3 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 15532.0,
+     "end": 17631.0,
+     "text": "Thank you. Let me open your last bill."
+    }
+   ],
+   "mp3Sha256": "a5d1f22a56ac1debb3c171216f17c5e419c3e19129750366b8ff81b9a0a9ef37"
+  },
+  {
+   "id": "sample-hurried",
+   "title": "Hurried bot (0.6 s)",
+   "screen": "test",
+   "botWaitMs": 600,
+   "pauseMs": 2000,
+   "durationMs": 21548,
+   "sampleRate": 48000,
+   "channels": [
+    "caller",
+    "bot"
+   ],
+   "truth": {
+    "caller": [
+     [
+      4540.0,
+      6114.0
+     ],
+     [
+      10713.0,
+      11899.0
+     ],
+     [
+      13899.0,
+      15812.0
+     ],
+     [
+      16316.0,
+      17922.0
+     ]
+    ],
+    "bot": [
+     [
+      500.0,
+      2352.0
+     ],
+     [
+      2733.0,
+      3740.0
+     ],
+     [
+      6714.0,
+      8106.0
+     ],
+     [
+      8516.0,
+      9913.0
+     ],
+     [
+      12499.0,
+      14033.0
+     ],
+     [
+      14423.0,
+      15673.0
+     ],
+     [
+      18522.0,
+      20548.0
+     ]
+    ]
+   },
+   "botStarts": [
+    {
+     "at": 500.0,
+     "kind": "opening",
+     "silenceMs": null
+    },
+    {
+     "at": 6714.0,
+     "kind": "normal",
+     "silenceMs": 600
+    },
+    {
+     "at": 12499.0,
+     "kind": "cutin",
+     "silenceMs": 600
+    },
+    {
+     "at": 18522.0,
+     "kind": "normal",
+     "silenceMs": 600
+    }
+   ],
+   "captions": [
+    {
+     "who": "bot",
+     "start": 500.0,
+     "end": 2352.0,
+     "text": "Hello, this is technical support."
+    },
+    {
+     "who": "bot",
+     "start": 2733.0,
+     "end": 3740.0,
+     "text": "How can I help you?"
+    },
+    {
+     "who": "caller",
+     "start": 4540.0,
+     "end": 6114.0,
+     "text": "My internet is not working."
+    },
+    {
+     "who": "bot",
+     "start": 6714.0,
+     "end": 8106.0,
+     "text": "I am sorry to hear that."
+    },
+    {
+     "who": "bot",
+     "start": 8516.0,
+     "end": 9913.0,
+     "text": "When did the problem start?"
+    },
+    {
+     "who": "caller",
+     "start": 10713.0,
+     "end": 11899.0,
+     "text": "The problem started"
+    },
+    {
+     "who": "caller",
+     "kind": "pause",
+     "start": 11899.0,
+     "end": 13899.0,
+     "text": "[tries to remember]"
+    },
+    {
+     "who": "bot",
+     "start": 12499.0,
+     "end": 14033.0,
+     "text": "Sorry, I did not catch that."
+    },
+    {
+     "who": "caller",
+     "start": 13899.0,
+     "end": 15812.0,
+     "text": "on Monday evening, after the storm."
+    },
+    {
+     "who": "bot",
+     "start": 14423.0,
+     "end": 15673.0,
+     "text": "Please say that again."
+    },
+    {
+     "who": "caller",
+     "start": 16316.0,
+     "end": 17922.0,
+     "text": "The light on the box is red."
+    },
+    {
+     "who": "bot",
+     "start": 18522.0,
+     "end": 20548.0,
+     "text": "Thank you. I will check your line now."
+    }
+   ],
+   "mp3Sha256": "6ea2935accfc1d43c06c07f85f24e9207a13fbf26102646dd6ac85c42e91dc37"
+  },
+  {
+   "id": "sample-middle",
+   "title": "Middle bot (1.5 s)",
+   "screen": "test",
+   "botWaitMs": 1500,
+   "pauseMs": 2000,
+   "durationMs": 23348,
+   "sampleRate": 48000,
+   "channels": [
+    "caller",
+    "bot"
+   ],
+   "truth": {
+    "caller": [
+     [
+      4540.0,
+      6114.0
+     ],
+     [
+      11613.0,
+      12799.0
+     ],
+     [
+      14799.0,
+      16712.0
+     ],
+     [
+      17216.0,
+      18822.0
+     ]
+    ],
+    "bot": [
+     [
+      500.0,
+      2352.0
+     ],
+     [
+      2733.0,
+      3740.0
+     ],
+     [
+      7614.0,
+      9006.0
+     ],
+     [
+      9416.0,
+      10813.0
+     ],
+     [
+      14299.0,
+      15833.0
+     ],
+     [
+      16223.0,
+      17473.0
+     ],
+     [
+      20322.0,
+      22348.0
+     ]
+    ]
+   },
+   "botStarts": [
+    {
+     "at": 500.0,
+     "kind": "opening",
+     "silenceMs": null
+    },
+    {
+     "at": 7614.0,
+     "kind": "normal",
+     "silenceMs": 1500
+    },
+    {
+     "at": 14299.0,
+     "kind": "cutin",
+     "silenceMs": 1500
+    },
+    {
+     "at": 20322.0,
+     "kind": "normal",
+     "silenceMs": 1500
+    }
+   ],
+   "captions": [
+    {
+     "who": "bot",
+     "start": 500.0,
+     "end": 2352.0,
+     "text": "Hello, this is technical support."
+    },
+    {
+     "who": "bot",
+     "start": 2733.0,
+     "end": 3740.0,
+     "text": "How can I help you?"
+    },
+    {
+     "who": "caller",
+     "start": 4540.0,
+     "end": 6114.0,
+     "text": "My internet is not working."
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 6114.0,
+     "end": 7614.0,
+     "text": "[silence, 1.5 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 7614.0,
+     "end": 9006.0,
+     "text": "I am sorry to hear that."
+    },
+    {
+     "who": "bot",
+     "start": 9416.0,
+     "end": 10813.0,
+     "text": "When did the problem start?"
+    },
+    {
+     "who": "caller",
+     "start": 11613.0,
+     "end": 12799.0,
+     "text": "The problem started"
+    },
+    {
+     "who": "caller",
+     "kind": "pause",
+     "start": 12799.0,
+     "end": 14799.0,
+     "text": "[tries to remember]"
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 12799.0,
+     "end": 14299.0,
+     "text": "[silence, 1.5 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 14299.0,
+     "end": 15833.0,
+     "text": "Sorry, I did not catch that."
+    },
+    {
+     "who": "caller",
+     "start": 14799.0,
+     "end": 16712.0,
+     "text": "on Monday evening, after the storm."
+    },
+    {
+     "who": "bot",
+     "start": 16223.0,
+     "end": 17473.0,
+     "text": "Please say that again."
+    },
+    {
+     "who": "caller",
+     "start": 17216.0,
+     "end": 18822.0,
+     "text": "The light on the box is red."
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 18822.0,
+     "end": 20322.0,
+     "text": "[silence, 1.5 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 20322.0,
+     "end": 22348.0,
+     "text": "Thank you. I will check your line now."
+    }
+   ],
+   "mp3Sha256": "9241b46fbfd7734cdf821b78f9b44b319e5bdf6d408ed35e4615693d602f6463"
+  },
+  {
+   "id": "sample-patient",
+   "title": "Patient bot (3 s)",
+   "screen": "test",
+   "botWaitMs": 3000,
+   "pauseMs": 2000,
+   "durationMs": 26348,
+   "sampleRate": 48000,
+   "channels": [
+    "caller",
+    "bot"
+   ],
+   "truth": {
+    "caller": [
+     [
+      4540.0,
+      6114.0
+     ],
+     [
+      13113.0,
+      14299.0
+     ],
+     [
+      16299.0,
+      18212.0
+     ],
+     [
+      18716.0,
+      20322.0
+     ]
+    ],
+    "bot": [
+     [
+      500.0,
+      2352.0
+     ],
+     [
+      2733.0,
+      3740.0
+     ],
+     [
+      9114.0,
+      10506.0
+     ],
+     [
+      10916.0,
+      12313.0
+     ],
+     [
+      23322.0,
+      25348.0
+     ]
+    ]
+   },
+   "botStarts": [
+    {
+     "at": 500.0,
+     "kind": "opening",
+     "silenceMs": null
+    },
+    {
+     "at": 9114.0,
+     "kind": "normal",
+     "silenceMs": 3000
+    },
+    {
+     "at": 23322.0,
+     "kind": "normal",
+     "silenceMs": 3000
+    }
+   ],
+   "captions": [
+    {
+     "who": "bot",
+     "start": 500.0,
+     "end": 2352.0,
+     "text": "Hello, this is technical support."
+    },
+    {
+     "who": "bot",
+     "start": 2733.0,
+     "end": 3740.0,
+     "text": "How can I help you?"
+    },
+    {
+     "who": "caller",
+     "start": 4540.0,
+     "end": 6114.0,
+     "text": "My internet is not working."
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 6114.0,
+     "end": 9114.0,
+     "text": "[silence, 3 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 9114.0,
+     "end": 10506.0,
+     "text": "I am sorry to hear that."
+    },
+    {
+     "who": "bot",
+     "start": 10916.0,
+     "end": 12313.0,
+     "text": "When did the problem start?"
+    },
+    {
+     "who": "caller",
+     "start": 13113.0,
+     "end": 14299.0,
+     "text": "The problem started"
+    },
+    {
+     "who": "caller",
+     "kind": "pause",
+     "start": 14299.0,
+     "end": 16299.0,
+     "text": "[tries to remember]"
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 14299.0,
+     "end": 16299.0,
+     "text": "[silence, 2 seconds]"
+    },
+    {
+     "who": "caller",
+     "start": 16299.0,
+     "end": 18212.0,
+     "text": "on Monday evening, after the storm."
+    },
+    {
+     "who": "caller",
+     "start": 18716.0,
+     "end": 20322.0,
+     "text": "The light on the box is red."
+    },
+    {
+     "who": "both",
+     "kind": "silence",
+     "start": 20322.0,
+     "end": 23322.0,
+     "text": "[silence, 3 seconds]"
+    },
+    {
+     "who": "bot",
+     "start": 23322.0,
+     "end": 25348.0,
+     "text": "Thank you. I will check your line now."
+    }
+   ],
+   "mp3Sha256": "d33aa70850691fab501956b126ddf1a63bb690a89a5656793b1d4ac088e9f716"
+  }
+ ]
+}

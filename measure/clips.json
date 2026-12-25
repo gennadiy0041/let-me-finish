@@ -1,0 +1,3489 @@
+{
+ "source": "google/fleurs, test split, CC BY 4.0",
+ "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+ "detector": "Silero VAD v6.2.1 (MIT), default settings, speech_pad_ms 0",
+ "modelSha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+ "rule": {
+  "minPauseS": 0.2,
+  "pauseBetweenShareOfSpeech": [0.2, 0.9],
+  "minSpeechEachSideS": 1.0,
+  "onePerSentence": true,
+  "order": "archive order",
+  "pauseUsed": "longest that fits"
+ },
+ "times": "Seconds from the start of the clip, in steps of 32 ms (the window of the detector).",
+ "languages": {
+  "en_us": {
+   "bytesRead": 34400000,
+   "archiveEnd": "stopped early",
+   "clipsLookedAt": 80,
+   "kept": 28,
+   "leftOut": 52,
+   "reasons": {
+    "no inner pause of 200 ms or more": 42,
+    "pause only outside 20 to 90 percent": 4,
+    "same sentence as an earlier clip": 6
+   },
+   "clips": [
+    {
+     "file": "1003119935936341070.wav",
+     "sentence": 1904,
+     "gender": "MALE",
+     "seconds": 10.56,
+     "speech": [
+      [1.088, 1.632],
+      [2.08, 3.744],
+      [4.448, 8.8]
+     ],
+     "pause": [3.744, 4.448]
+    },
+    {
+     "file": "10052240106321793346.wav",
+     "sentence": 1675,
+     "gender": "MALE",
+     "seconds": 8.76,
+     "speech": [
+      [0.608, 3.424],
+      [3.68, 5.888],
+      [6.208, 8.0]
+     ],
+     "pause": [5.888, 6.208]
+    },
+    {
+     "file": "10167324587744183095.wav",
+     "sentence": 1950,
+     "gender": "FEMALE",
+     "seconds": 11.46,
+     "speech": [
+      [0.48, 6.272],
+      [6.656, 10.88]
+     ],
+     "pause": [6.272, 6.656]
+    },
+    {
+     "file": "10235738076911595987.wav",
+     "sentence": 1938,
+     "gender": "MALE",
+     "seconds": 11.42,
+     "speech": [
+      [0.928, 9.216],
+      [9.472, 10.752]
+     ],
+     "pause": [9.216, 9.472]
+    },
+    {
+     "file": "10383288285905292158.wav",
+     "sentence": 1729,
+     "gender": "FEMALE",
+     "seconds": 11.28,
+     "speech": [
+      [0.448, 6.016],
+      [6.24, 10.944]
+     ],
+     "pause": [6.016, 6.24]
+    },
+    {
+     "file": "1045619486290403122.wav",
+     "sentence": 1685,
+     "gender": "FEMALE",
+     "seconds": 13.92,
+     "speech": [
+      [1.6, 2.496],
+      [2.816, 7.296],
+      [7.84, 11.776]
+     ],
+     "pause": [7.296, 7.84]
+    },
+    {
+     "file": "10481451226514948764.wav",
+     "sentence": 1982,
+     "gender": "MALE",
+     "seconds": 10.14,
+     "speech": [
+      [0.96, 1.376],
+      [2.176, 5.216],
+      [5.568, 6.592],
+      [6.752, 8.992]
+     ],
+     "pause": [5.216, 5.568]
+    },
+    {
+     "file": "10492761258488775721.wav",
+     "sentence": 1952,
+     "gender": "FEMALE",
+     "seconds": 8.58,
+     "speech": [
+      [0.672, 3.264],
+      [3.52, 7.584]
+     ],
+     "pause": [3.264, 3.52]
+    },
+    {
+     "file": "10536763405165824117.wav",
+     "sentence": 1752,
+     "gender": "MALE",
+     "seconds": 11.44,
+     "speech": [
+      [0.992, 3.392],
+      [3.648, 4.736],
+      [5.056, 6.336],
+      [6.656, 7.84],
+      [8.16, 9.152],
+      [9.376, 10.304]
+     ],
+     "pause": [4.736, 5.056]
+    },
+    {
+     "file": "10614481583312370701.wav",
+     "sentence": 1662,
+     "gender": "MALE",
+     "seconds": 8.38,
+     "speech": [
+      [0.864, 3.584],
+      [3.872, 7.264]
+     ],
+     "pause": [3.584, 3.872]
+    },
+    {
+     "file": "10731896540541531669.wav",
+     "sentence": 1790,
+     "gender": "MALE",
+     "seconds": 14.66,
+     "speech": [
+      [0.832, 7.072],
+      [7.488, 9.056],
+      [9.408, 10.624],
+      [11.168, 13.984]
+     ],
+     "pause": [10.624, 11.168]
+    },
+    {
+     "file": "10768814098664478369.wav",
+     "sentence": 1789,
+     "gender": "MALE",
+     "seconds": 14.6,
+     "speech": [
+      [0.8, 5.984],
+      [6.272, 7.04],
+      [7.264, 8.16],
+      [8.512, 9.408],
+      [9.6, 10.528],
+      [10.752, 11.36],
+      [11.52, 12.064],
+      [12.288, 13.568]
+     ],
+     "pause": [8.16, 8.512]
+    },
+    {
+     "file": "10861831846737909528.wav",
+     "sentence": 1897,
+     "gender": "MALE",
+     "seconds": 9.58,
+     "speech": [
+      [1.408, 4.224],
+      [4.544, 6.272],
+      [6.528, 8.0]
+     ],
+     "pause": [4.224, 4.544]
+    },
+    {
+     "file": "10937407360976471523.wav",
+     "sentence": 1987,
+     "gender": "MALE",
+     "seconds": 9.82,
+     "speech": [
+      [1.568, 4.992],
+      [5.216, 8.48]
+     ],
+     "pause": [4.992, 5.216]
+    },
+    {
+     "file": "11147918080606585533.wav",
+     "sentence": 1701,
+     "gender": "MALE",
+     "seconds": 10.62,
+     "speech": [
+      [1.184, 2.4],
+      [2.592, 6.048],
+      [6.272, 8.64]
+     ],
+     "pause": [6.048, 6.272]
+    },
+    {
+     "file": "1116401173651214130.wav",
+     "sentence": 1991,
+     "gender": "MALE",
+     "seconds": 11.4,
+     "speech": [
+      [0.992, 2.176],
+      [2.624, 4.096],
+      [4.512, 5.472],
+      [6.016, 8.608],
+      [8.928, 10.4]
+     ],
+     "pause": [5.472, 6.016]
+    },
+    {
+     "file": "11265842188315045636.wav",
+     "sentence": 1975,
+     "gender": "FEMALE",
+     "seconds": 10.74,
+     "speech": [
+      [0.736, 3.488],
+      [3.936, 7.488]
+     ],
+     "pause": [3.488, 3.936]
+    },
+    {
+     "file": "11318597463051480163.wav",
+     "sentence": 1864,
+     "gender": "MALE",
+     "seconds": 19.12,
+     "speech": [
+      [0.832, 1.984],
+      [2.176, 6.144],
+      [6.496, 10.048],
+      [10.464, 11.968],
+      [12.288, 13.024],
+      [13.216, 16.384]
+     ],
+     "pause": [10.048, 10.464]
+    },
+    {
+     "file": "11374239868879585530.wav",
+     "sentence": 1720,
+     "gender": "FEMALE",
+     "seconds": 6.42,
+     "speech": [
+      [0.896, 2.08],
+      [2.496, 6.016]
+     ],
+     "pause": [2.08, 2.496]
+    },
+    {
+     "file": "11426556553252626005.wav",
+     "sentence": 1723,
+     "gender": "MALE",
+     "seconds": 12.78,
+     "speech": [
+      [1.024, 2.304],
+      [2.656, 3.744],
+      [4.128, 5.312],
+      [5.696, 7.136],
+      [7.328, 11.904]
+     ],
+     "pause": [3.744, 4.128]
+    },
+    {
+     "file": "11668734600035674277.wav",
+     "sentence": 1830,
+     "gender": "MALE",
+     "seconds": 10.64,
+     "speech": [
+      [0.736, 4.992],
+      [5.408, 8.512],
+      [8.896, 9.888]
+     ],
+     "pause": [4.992, 5.408]
+    },
+    {
+     "file": "11670188897888947692.wav",
+     "sentence": 1841,
+     "gender": "FEMALE",
+     "seconds": 9.48,
+     "speech": [
+      [0.768, 5.568],
+      [5.92, 8.96]
+     ],
+     "pause": [5.568, 5.92]
+    },
+    {
+     "file": "11766033532714442721.wav",
+     "sentence": 1712,
+     "gender": "MALE",
+     "seconds": 17.46,
+     "speech": [
+      [0.672, 2.272],
+      [2.656, 3.84],
+      [4.032, 4.608],
+      [5.024, 7.2],
+      [7.456, 11.712],
+      [12.192, 12.832],
+      [13.28, 17.46]
+     ],
+     "pause": [11.712, 12.192]
+    },
+    {
+     "file": "11781376959217630586.wav",
+     "sentence": 1831,
+     "gender": "MALE",
+     "seconds": 15.36,
+     "speech": [
+      [1.376, 5.376],
+      [5.632, 6.816],
+      [7.232, 8.8],
+      [8.992, 13.216]
+     ],
+     "pause": [6.816, 7.232]
+    },
+    {
+     "file": "11853072634976133891.wav",
+     "sentence": 1941,
+     "gender": "MALE",
+     "seconds": 6.84,
+     "speech": [
+      [0.832, 2.688],
+      [3.072, 4.48],
+      [4.864, 5.856]
+     ],
+     "pause": [2.688, 3.072]
+    },
+    {
+     "file": "11880309600276730497.wav",
+     "sentence": 1911,
+     "gender": "FEMALE",
+     "seconds": 14.88,
+     "speech": [
+      [1.376, 1.632],
+      [2.208, 8.416],
+      [8.736, 11.36]
+     ],
+     "pause": [8.416, 8.736]
+    },
+    {
+     "file": "11966709226632417907.wav",
+     "sentence": 1698,
+     "gender": "MALE",
+     "seconds": 6.42,
+     "speech": [
+      [0.768, 2.688],
+      [3.072, 5.76]
+     ],
+     "pause": [2.688, 3.072]
+    },
+    {
+     "file": "12156117084384995618.wav",
+     "sentence": 1757,
+     "gender": "FEMALE",
+     "seconds": 10.98,
+     "speech": [
+      [1.152, 4.32],
+      [4.736, 8.256]
+     ],
+     "pause": [4.32, 4.736]
+    }
+   ],
+   "others": [
+    {
+     "file": "10197164397713068203.wav",
+     "sentence": 1728,
+     "gender": "FEMALE",
+     "seconds": 5.76,
+     "speech": [
+      [0.512, 5.28]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10233995782544396174.wav",
+     "sentence": 1972,
+     "gender": "FEMALE",
+     "seconds": 4.32,
+     "speech": [
+      [0.576, 4.032]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10323357556845456822.wav",
+     "sentence": 1876,
+     "gender": "FEMALE",
+     "seconds": 10.8,
+     "speech": [
+      [0.864, 7.456]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10335587906469246566.wav",
+     "sentence": 1914,
+     "gender": "FEMALE",
+     "seconds": 6.96,
+     "speech": [
+      [1.312, 6.048]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10344335557154974057.wav",
+     "sentence": 1846,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [1.088, 7.456],
+      [7.616, 10.272]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1036771894648013441.wav",
+     "sentence": 1806,
+     "gender": "FEMALE",
+     "seconds": 9.9,
+     "speech": [
+      [0.896, 8.64]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1038214857203833067.wav",
+     "sentence": 1776,
+     "gender": "FEMALE",
+     "seconds": 4.8,
+     "speech": [
+      [0.48, 4.512]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10405958125670257178.wav",
+     "sentence": 1855,
+     "gender": "FEMALE",
+     "seconds": 10.92,
+     "speech": [
+      [1.312, 10.112]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10411016628242228511.wav",
+     "sentence": 1919,
+     "gender": "FEMALE",
+     "seconds": 11.28,
+     "speech": [
+      [1.44, 9.792]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1042003289011443756.wav",
+     "sentence": 1802,
+     "gender": "MALE",
+     "seconds": 5.72,
+     "speech": [
+      [1.216, 5.344]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1043394666292127188.wav",
+     "sentence": 1711,
+     "gender": "MALE",
+     "seconds": 15.56,
+     "speech": [
+      [1.056, 2.784],
+      [2.976, 7.712],
+      [7.904, 13.28]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1046653381869710616.wav",
+     "sentence": 1992,
+     "gender": "FEMALE",
+     "seconds": 8.64,
+     "speech": [
+      [1.056, 7.744]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10471564175308895403.wav",
+     "sentence": 2005,
+     "gender": "MALE",
+     "seconds": 5.36,
+     "speech": [
+      [0.704, 4.992]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10492135991603561867.wav",
+     "sentence": 1674,
+     "gender": "FEMALE",
+     "seconds": 5.64,
+     "speech": [
+      [0.8, 4.704]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1054805305879816018.wav",
+     "sentence": 1749,
+     "gender": "FEMALE",
+     "seconds": 9.6,
+     "speech": [
+      [1.056, 8.288]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10550734868852131138.wav",
+     "sentence": 1705,
+     "gender": "MALE",
+     "seconds": 10.12,
+     "speech": [
+      [1.184, 2.016],
+      [3.2, 6.624],
+      [6.816, 9.504]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "10622204403793540766.wav",
+     "sentence": 1729,
+     "gender": "FEMALE",
+     "seconds": 11.4,
+     "speech": [
+      [0.32, 10.944]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "10751756685109361684.wav",
+     "sentence": 1858,
+     "gender": "FEMALE",
+     "seconds": 6.3,
+     "speech": [
+      [0.608, 5.888]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10849792007407044602.wav",
+     "sentence": 1909,
+     "gender": "FEMALE",
+     "seconds": 5.64,
+     "speech": [
+      [0.416, 5.312]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10894616243452123700.wav",
+     "sentence": 1680,
+     "gender": "FEMALE",
+     "seconds": 10.2,
+     "speech": [
+      [1.408, 9.248]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10899527843662463911.wav",
+     "sentence": 1953,
+     "gender": "FEMALE",
+     "seconds": 6.84,
+     "speech": [
+      [1.312, 4.992]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10903101168349732260.wav",
+     "sentence": 1740,
+     "gender": "MALE",
+     "seconds": 8.34,
+     "speech": [
+      [1.12, 7.456]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10933070083389897676.wav",
+     "sentence": 1717,
+     "gender": "FEMALE",
+     "seconds": 10.92,
+     "speech": [
+      [1.376, 9.536]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10938576782105608041.wav",
+     "sentence": 1990,
+     "gender": "FEMALE",
+     "seconds": 8.76,
+     "speech": [
+      [0.672, 8.384]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10969774925516121312.wav",
+     "sentence": 1908,
+     "gender": "FEMALE",
+     "seconds": 4.5,
+     "speech": [
+      [0.8, 4.064]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11060294228176938598.wav",
+     "sentence": 1752,
+     "gender": "FEMALE",
+     "seconds": 7.56,
+     "speech": [
+      [0.416, 5.408],
+      [5.76, 7.232]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "1107772981946748169.wav",
+     "sentence": 2005,
+     "gender": "MALE",
+     "seconds": 5.78,
+     "speech": [
+      [0.576, 5.312]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "1111475259790805601.wav",
+     "sentence": 1678,
+     "gender": "FEMALE",
+     "seconds": 12.78,
+     "speech": [
+      [1.44, 9.472],
+      [9.664, 11.264]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1116140877447157610.wav",
+     "sentence": 2001,
+     "gender": "FEMALE",
+     "seconds": 7.32,
+     "speech": [
+      [0.448, 7.008]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11200231708585274851.wav",
+     "sentence": 1895,
+     "gender": "MALE",
+     "seconds": 10.18,
+     "speech": [
+      [0.544, 8.704],
+      [8.896, 9.152]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11260391063812418810.wav",
+     "sentence": 1710,
+     "gender": "FEMALE",
+     "seconds": 9.12,
+     "speech": [
+      [0.48, 0.832],
+      [1.216, 1.504],
+      [1.664, 7.2],
+      [7.36, 8.384]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "11459777646810052940.wav",
+     "sentence": 1769,
+     "gender": "FEMALE",
+     "seconds": 8.94,
+     "speech": [
+      [0.928, 7.776]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1146643745158029931.wav",
+     "sentence": 1794,
+     "gender": "FEMALE",
+     "seconds": 8.88,
+     "speech": [
+      [0.736, 7.584]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11483786862560523973.wav",
+     "sentence": 1950,
+     "gender": "FEMALE",
+     "seconds": 12.48,
+     "speech": [
+      [1.376, 10.4]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11497310594035767755.wav",
+     "sentence": 1855,
+     "gender": "FEMALE",
+     "seconds": 10.2,
+     "speech": [
+      [1.12, 7.776],
+      [7.936, 9.824]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11504385604540375365.wav",
+     "sentence": 1882,
+     "gender": "FEMALE",
+     "seconds": 6.18,
+     "speech": [
+      [0.544, 5.728]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11525263464519603482.wav",
+     "sentence": 1890,
+     "gender": "FEMALE",
+     "seconds": 6.84,
+     "speech": [
+      [0.64, 6.464]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1153104690713813269.wav",
+     "sentence": 1849,
+     "gender": "FEMALE",
+     "seconds": 6.78,
+     "speech": [
+      [0.672, 6.336]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11536232800365538941.wav",
+     "sentence": 1893,
+     "gender": "FEMALE",
+     "seconds": 10.2,
+     "speech": [
+      [0.864, 8.864]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11554335886429174193.wav",
+     "sentence": 1667,
+     "gender": "FEMALE",
+     "seconds": 14.22,
+     "speech": [
+      [0.832, 2.112],
+      [2.432, 10.976],
+      [11.136, 12.16]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "11559094331412401332.wav",
+     "sentence": 1814,
+     "gender": "FEMALE",
+     "seconds": 7.68,
+     "speech": [
+      [0.448, 7.296]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11593450817032542587.wav",
+     "sentence": 1893,
+     "gender": "FEMALE",
+     "seconds": 12.24,
+     "speech": [
+      [1.248, 10.944]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11596505942268625598.wav",
+     "sentence": 1999,
+     "gender": "FEMALE",
+     "seconds": 8.76,
+     "speech": [
+      [1.12, 7.232]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11617272550749387741.wav",
+     "sentence": 1722,
+     "gender": "FEMALE",
+     "seconds": 9.42,
+     "speech": [
+      [0.96, 8.064]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11665346626937246597.wav",
+     "sentence": 1778,
+     "gender": "FEMALE",
+     "seconds": 5.04,
+     "speech": [
+      [1.152, 3.744]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11705046490861852963.wav",
+     "sentence": 1866,
+     "gender": "FEMALE",
+     "seconds": 7.86,
+     "speech": [
+      [2.112, 5.472],
+      [5.664, 6.688]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11820398005906165915.wav",
+     "sentence": 1939,
+     "gender": "FEMALE",
+     "seconds": 7.02,
+     "speech": [
+      [0.48, 6.592]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11827077161070295147.wav",
+     "sentence": 1870,
+     "gender": "FEMALE",
+     "seconds": 4.32,
+     "speech": [
+      [0.512, 3.872]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11974497390699501411.wav",
+     "sentence": 1750,
+     "gender": "FEMALE",
+     "seconds": 4.62,
+     "speech": [
+      [0.96, 4.288]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11987168412167267165.wav",
+     "sentence": 1803,
+     "gender": "MALE",
+     "seconds": 8.52,
+     "speech": [
+      [0.864, 7.424],
+      [7.616, 7.968],
+      [8.192, 8.52]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "12018418318980824126.wav",
+     "sentence": 1792,
+     "gender": "FEMALE",
+     "seconds": 5.88,
+     "speech": [
+      [0.576, 4.736]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "12164368102080603077.wav",
+     "sentence": 1860,
+     "gender": "FEMALE",
+     "seconds": 7.26,
+     "speech": [
+      [1.216, 4.992]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    }
+   ]
+  },
+  "de_de": {
+   "bytesRead": 26600000,
+   "archiveEnd": "stopped early",
+   "clipsLookedAt": 35,
+   "kept": 28,
+   "leftOut": 7,
+   "reasons": {
+    "no inner pause of 200 ms or more": 5,
+    "pause only outside 20 to 90 percent": 1,
+    "same sentence as an earlier clip": 1
+   },
+   "clips": [
+    {
+     "file": "10004059102127011984.wav",
+     "sentence": 2003,
+     "gender": "MALE",
+     "seconds": 17.94,
+     "speech": [
+      [4.288, 11.648],
+      [12.096, 13.152],
+      [13.312, 13.888]
+     ],
+     "pause": [11.648, 12.096]
+    },
+    {
+     "file": "10009182821551087671.wav",
+     "sentence": 1738,
+     "gender": "MALE",
+     "seconds": 11.16,
+     "speech": [
+      [2.272, 3.68],
+      [3.84, 4.96],
+      [5.344, 8.928]
+     ],
+     "pause": [4.96, 5.344]
+    },
+    {
+     "file": "10014044777125235464.wav",
+     "sentence": 1849,
+     "gender": "MALE",
+     "seconds": 12.42,
+     "speech": [
+      [1.152, 5.664],
+      [6.144, 12.0]
+     ],
+     "pause": [5.664, 6.144]
+    },
+    {
+     "file": "10030056357041867775.wav",
+     "sentence": 1683,
+     "gender": "MALE",
+     "seconds": 10.68,
+     "speech": [
+      [0.64, 6.56],
+      [6.784, 10.176]
+     ],
+     "pause": [6.56, 6.784]
+    },
+    {
+     "file": "10058186628567796965.wav",
+     "sentence": 1739,
+     "gender": "MALE",
+     "seconds": 9.9,
+     "speech": [
+      [1.6, 3.744],
+      [3.968, 5.984],
+      [6.176, 8.32]
+     ],
+     "pause": [3.744, 3.968]
+    },
+    {
+     "file": "10058299886985225661.wav",
+     "sentence": 1796,
+     "gender": "MALE",
+     "seconds": 8.4,
+     "speech": [
+      [1.472, 3.2],
+      [3.456, 7.648]
+     ],
+     "pause": [3.2, 3.456]
+    },
+    {
+     "file": "10095057775426831514.wav",
+     "sentence": 1990,
+     "gender": "MALE",
+     "seconds": 12.96,
+     "speech": [
+      [0.768, 4.896],
+      [5.312, 9.696],
+      [9.856, 12.48]
+     ],
+     "pause": [4.896, 5.312]
+    },
+    {
+     "file": "10159541282515887574.wav",
+     "sentence": 1721,
+     "gender": "MALE",
+     "seconds": 19.68,
+     "speech": [
+      [3.776, 7.904],
+      [8.576, 11.392],
+      [12.032, 14.592],
+      [15.072, 16.416]
+     ],
+     "pause": [7.904, 8.576]
+    },
+    {
+     "file": "10166547362714956625.wav",
+     "sentence": 1884,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [1.792, 3.552],
+      [3.84, 5.12],
+      [5.344, 9.536]
+     ],
+     "pause": [3.552, 3.84]
+    },
+    {
+     "file": "10171859810965764480.wav",
+     "sentence": 1852,
+     "gender": "MALE",
+     "seconds": 43.38,
+     "speech": [
+      [4.0, 7.104],
+      [7.776, 13.952],
+      [14.656, 19.136],
+      [19.712, 22.048],
+      [22.56, 27.36],
+      [28.064, 30.656],
+      [31.168, 32.672],
+      [33.056, 34.048],
+      [35.136, 36.0],
+      [36.768, 37.792],
+      [38.048, 38.624]
+     ],
+     "pause": [34.048, 35.136]
+    },
+    {
+     "file": "10229344228128634115.wav",
+     "sentence": 1797,
+     "gender": "MALE",
+     "seconds": 7.14,
+     "speech": [
+      [0.736, 3.744],
+      [4.192, 6.56]
+     ],
+     "pause": [3.744, 4.192]
+    },
+    {
+     "file": "10240730312646485406.wav",
+     "sentence": 1862,
+     "gender": "MALE",
+     "seconds": 16.86,
+     "speech": [
+      [0.736, 4.864],
+      [5.12, 7.072],
+      [7.232, 8.832],
+      [9.12, 12.48],
+      [12.704, 15.104]
+     ],
+     "pause": [8.832, 9.12]
+    },
+    {
+     "file": "10243976286554101786.wav",
+     "sentence": 1777,
+     "gender": "MALE",
+     "seconds": 14.88,
+     "speech": [
+      [1.312, 5.152],
+      [5.504, 9.44],
+      [9.792, 13.472]
+     ],
+     "pause": [9.44, 9.792]
+    },
+    {
+     "file": "10287357790080034783.wav",
+     "sentence": 1869,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [0.576, 6.624],
+      [6.88, 10.688]
+     ],
+     "pause": [6.624, 6.88]
+    },
+    {
+     "file": "10308608197319017935.wav",
+     "sentence": 1941,
+     "gender": "MALE",
+     "seconds": 6.9,
+     "speech": [
+      [1.152, 4.416],
+      [4.8, 6.368]
+     ],
+     "pause": [4.416, 4.8]
+    },
+    {
+     "file": "10320843719886214788.wav",
+     "sentence": 1705,
+     "gender": "MALE",
+     "seconds": 8.64,
+     "speech": [
+      [1.12, 5.472],
+      [5.792, 8.128]
+     ],
+     "pause": [5.472, 5.792]
+    },
+    {
+     "file": "10347138311808731867.wav",
+     "sentence": 1944,
+     "gender": "MALE",
+     "seconds": 23.28,
+     "speech": [
+      [4.32, 6.624],
+      [6.784, 8.832],
+      [9.088, 11.872],
+      [12.16, 13.952],
+      [14.656, 16.64],
+      [16.864, 17.536]
+     ],
+     "pause": [13.952, 14.656]
+    },
+    {
+     "file": "103625751236710165.wav",
+     "sentence": 1891,
+     "gender": "MALE",
+     "seconds": 8.82,
+     "speech": [
+      [1.088, 5.632],
+      [5.984, 8.512]
+     ],
+     "pause": [5.632, 5.984]
+    },
+    {
+     "file": "10365333717345563614.wav",
+     "sentence": 1894,
+     "gender": "MALE",
+     "seconds": 10.92,
+     "speech": [
+      [2.144, 3.712],
+      [4.224, 6.144],
+      [6.432, 8.8]
+     ],
+     "pause": [3.712, 4.224]
+    },
+    {
+     "file": "10376367261184486277.wav",
+     "sentence": 1670,
+     "gender": "MALE",
+     "seconds": 46.5,
+     "speech": [
+      [4.16, 11.232],
+      [11.68, 15.712],
+      [16.416, 18.56],
+      [19.232, 22.624],
+      [23.328, 24.384],
+      [24.672, 25.248],
+      [25.728, 26.08],
+      [26.592, 28.288],
+      [28.768, 31.968],
+      [32.416, 34.112],
+      [34.848, 35.968],
+      [36.384, 38.464],
+      [38.816, 39.936],
+      [40.352, 41.248]
+     ],
+     "pause": [34.112, 34.848]
+    },
+    {
+     "file": "10394143367436767913.wav",
+     "sentence": 1712,
+     "gender": "MALE",
+     "seconds": 22.98,
+     "speech": [
+      [3.584, 4.192],
+      [4.64, 10.048],
+      [10.56, 16.384],
+      [16.768, 19.68]
+     ],
+     "pause": [10.048, 10.56]
+    },
+    {
+     "file": "10400220672903290490.wav",
+     "sentence": 1907,
+     "gender": "MALE",
+     "seconds": 19.62,
+     "speech": [
+      [5.376, 5.888],
+      [6.08, 8.96],
+      [9.568, 14.528],
+      [14.688, 15.68]
+     ],
+     "pause": [8.96, 9.568]
+    },
+    {
+     "file": "10438132720416552229.wav",
+     "sentence": 1841,
+     "gender": "MALE",
+     "seconds": 10.8,
+     "speech": [
+      [0.512, 5.664],
+      [6.272, 10.176]
+     ],
+     "pause": [5.664, 6.272]
+    },
+    {
+     "file": "10468958335301071458.wav",
+     "sentence": 1875,
+     "gender": "MALE",
+     "seconds": 10.86,
+     "speech": [
+      [1.216, 6.08],
+      [6.4, 7.776]
+     ],
+     "pause": [6.08, 6.4]
+    },
+    {
+     "file": "10504450071805589678.wav",
+     "sentence": 1713,
+     "gender": "MALE",
+     "seconds": 23.04,
+     "speech": [
+      [4.096, 11.552],
+      [12.16, 17.664],
+      [18.016, 18.848]
+     ],
+     "pause": [11.552, 12.16]
+    },
+    {
+     "file": "10523281885564082084.wav",
+     "sentence": 1769,
+     "gender": "MALE",
+     "seconds": 15.84,
+     "speech": [
+      [2.144, 3.968],
+      [4.256, 5.856],
+      [6.048, 7.552],
+      [7.744, 10.08],
+      [10.528, 13.216]
+     ],
+     "pause": [10.08, 10.528]
+    },
+    {
+     "file": "10534115037762380445.wav",
+     "sentence": 1665,
+     "gender": "MALE",
+     "seconds": 10.68,
+     "speech": [
+      [0.768, 8.192],
+      [8.576, 10.24]
+     ],
+     "pause": [8.192, 8.576]
+    },
+    {
+     "file": "10539427407639372945.wav",
+     "sentence": 1961,
+     "gender": "MALE",
+     "seconds": 28.68,
+     "speech": [
+      [4.448, 10.24],
+      [10.496, 14.656],
+      [14.976, 20.16],
+      [20.576, 25.184]
+     ],
+     "pause": [20.16, 20.576]
+    }
+   ],
+   "others": [
+    {
+     "file": "10271188615398617841.wav",
+     "sentence": 1678,
+     "gender": "MALE",
+     "seconds": 16.02,
+     "speech": [
+      [1.888, 3.008],
+      [3.2, 6.592],
+      [6.784, 10.432],
+      [10.624, 13.888]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10342213717361642954.wav",
+     "sentence": 1772,
+     "gender": "MALE",
+     "seconds": 5.16,
+     "speech": [
+      [0.832, 4.704]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10371526464884803925.wav",
+     "sentence": 1805,
+     "gender": "MALE",
+     "seconds": 13.8,
+     "speech": [
+      [3.84, 10.176]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10389623687459114198.wav",
+     "sentence": 1828,
+     "gender": "MALE",
+     "seconds": 8.52,
+     "speech": [
+      [0.544, 7.776]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10477370799955229240.wav",
+     "sentence": 1935,
+     "gender": "MALE",
+     "seconds": 7.08,
+     "speech": [
+      [0.64, 1.792],
+      [2.24, 6.656]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "1051177360594616241.wav",
+     "sentence": 1890,
+     "gender": "MALE",
+     "seconds": 7.68,
+     "speech": [
+      [0.704, 7.168]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10531322632885167607.wav",
+     "sentence": 1683,
+     "gender": "MALE",
+     "seconds": 14.04,
+     "speech": [
+      [1.344, 5.472],
+      [5.664, 10.208],
+      [10.56, 12.672]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    }
+   ]
+  },
+  "fr_fr": {
+   "bytesRead": 28400000,
+   "archiveEnd": "stopped early",
+   "clipsLookedAt": 52,
+   "kept": 28,
+   "leftOut": 24,
+   "reasons": {
+    "no inner pause of 200 ms or more": 21,
+    "pause only outside 20 to 90 percent": 1,
+    "same sentence as an earlier clip": 2
+   },
+   "clips": [
+    {
+     "file": "10043298898524273336.wav",
+     "sentence": 1987,
+     "gender": "FEMALE",
+     "seconds": 10.2,
+     "speech": [
+      [2.304, 4.768],
+      [5.024, 8.832]
+     ],
+     "pause": [4.768, 5.024]
+    },
+    {
+     "file": "10097171356371990207.wav",
+     "sentence": 1690,
+     "gender": "MALE",
+     "seconds": 23.4,
+     "speech": [
+      [3.072, 5.184],
+      [5.44, 6.912],
+      [7.264, 11.36],
+      [11.52, 12.8],
+      [13.344, 14.336],
+      [14.528, 19.264],
+      [19.456, 20.864]
+     ],
+     "pause": [12.8, 13.344]
+    },
+    {
+     "file": "10143749263702132703.wav",
+     "sentence": 1913,
+     "gender": "FEMALE",
+     "seconds": 10.2,
+     "speech": [
+      [0.192, 3.584],
+      [3.84, 8.384]
+     ],
+     "pause": [3.584, 3.84]
+    },
+    {
+     "file": "10166091086920486572.wav",
+     "sentence": 2004,
+     "gender": "FEMALE",
+     "seconds": 8.34,
+     "speech": [
+      [0.256, 3.104],
+      [3.36, 4.096],
+      [4.384, 4.704],
+      [4.928, 5.856],
+      [6.112, 6.592],
+      [6.816, 8.34]
+     ],
+     "pause": [4.096, 4.384]
+    },
+    {
+     "file": "10399459061919571703.wav",
+     "sentence": 1729,
+     "gender": "MALE",
+     "seconds": 14.82,
+     "speech": [
+      [1.28, 7.904],
+      [8.352, 9.376],
+      [9.6, 14.432]
+     ],
+     "pause": [7.904, 8.352]
+    },
+    {
+     "file": "10473501692975174389.wav",
+     "sentence": 1940,
+     "gender": "MALE",
+     "seconds": 14.4,
+     "speech": [
+      [2.944, 7.36],
+      [7.744, 12.64]
+     ],
+     "pause": [7.36, 7.744]
+    },
+    {
+     "file": "10481242713503018126.wav",
+     "sentence": 1805,
+     "gender": "MALE",
+     "seconds": 10.2,
+     "speech": [
+      [2.016, 3.968],
+      [4.16, 5.856],
+      [6.432, 8.384]
+     ],
+     "pause": [5.856, 6.432]
+    },
+    {
+     "file": "10496509281839367149.wav",
+     "sentence": 1855,
+     "gender": "MALE",
+     "seconds": 11.64,
+     "speech": [
+      [0.768, 3.52],
+      [4.096, 8.0],
+      [8.192, 10.944]
+     ],
+     "pause": [3.52, 4.096]
+    },
+    {
+     "file": "10550408276028637262.wav",
+     "sentence": 1724,
+     "gender": "MALE",
+     "seconds": 10.74,
+     "speech": [
+      [2.528, 4.608],
+      [4.8, 6.464],
+      [6.72, 8.288]
+     ],
+     "pause": [6.464, 6.72]
+    },
+    {
+     "file": "10551999992203614767.wav",
+     "sentence": 1843,
+     "gender": "MALE",
+     "seconds": 13.68,
+     "speech": [
+      [1.28, 4.672],
+      [4.96, 8.544],
+      [8.704, 9.888],
+      [10.144, 10.752],
+      [10.976, 11.584]
+     ],
+     "pause": [4.672, 4.96]
+    },
+    {
+     "file": "1057422269812878594.wav",
+     "sentence": 1937,
+     "gender": "MALE",
+     "seconds": 27.6,
+     "speech": [
+      [2.72, 5.792],
+      [6.208, 14.656],
+      [15.104, 16.288],
+      [16.576, 18.88],
+      [19.072, 21.248],
+      [21.536, 25.408]
+     ],
+     "pause": [14.656, 15.104]
+    },
+    {
+     "file": "10603531439273760949.wav",
+     "sentence": 1882,
+     "gender": "MALE",
+     "seconds": 14.28,
+     "speech": [
+      [2.432, 6.112],
+      [6.272, 8.896],
+      [9.12, 11.904]
+     ],
+     "pause": [8.896, 9.12]
+    },
+    {
+     "file": "1063626966878784571.wav",
+     "sentence": 1742,
+     "gender": "MALE",
+     "seconds": 10.08,
+     "speech": [
+      [1.984, 4.672],
+      [5.056, 8.224]
+     ],
+     "pause": [4.672, 5.056]
+    },
+    {
+     "file": "10709985934106699878.wav",
+     "sentence": 1858,
+     "gender": "MALE",
+     "seconds": 11.16,
+     "speech": [
+      [2.08, 4.832],
+      [5.184, 8.384]
+     ],
+     "pause": [4.832, 5.184]
+    },
+    {
+     "file": "10777874021057022864.wav",
+     "sentence": 1933,
+     "gender": "MALE",
+     "seconds": 14.28,
+     "speech": [
+      [2.144, 2.688],
+      [2.848, 4.32],
+      [4.512, 7.744],
+      [8.224, 11.904]
+     ],
+     "pause": [7.744, 8.224]
+    },
+    {
+     "file": "10879520346624605576.wav",
+     "sentence": 1993,
+     "gender": "MALE",
+     "seconds": 12.36,
+     "speech": [
+      [1.664, 3.808],
+      [4.64, 7.744],
+      [8.512, 10.688]
+     ],
+     "pause": [3.808, 4.64]
+    },
+    {
+     "file": "10946670521716589729.wav",
+     "sentence": 1928,
+     "gender": "MALE",
+     "seconds": 8.16,
+     "speech": [
+      [0.672, 3.776],
+      [4.064, 7.552]
+     ],
+     "pause": [3.776, 4.064]
+    },
+    {
+     "file": "10991225759022624703.wav",
+     "sentence": 1762,
+     "gender": "MALE",
+     "seconds": 6.66,
+     "speech": [
+      [1.344, 3.648],
+      [3.968, 5.92]
+     ],
+     "pause": [3.648, 3.968]
+    },
+    {
+     "file": "1100355315202232555.wav",
+     "sentence": 1831,
+     "gender": "MALE",
+     "seconds": 11.52,
+     "speech": [
+      [0.768, 2.88],
+      [3.2, 4.16],
+      [4.416, 6.528],
+      [7.168, 11.104]
+     ],
+     "pause": [6.528, 7.168]
+    },
+    {
+     "file": "11053552208891406186.wav",
+     "sentence": 1898,
+     "gender": "MALE",
+     "seconds": 14.28,
+     "speech": [
+      [2.336, 3.616],
+      [3.904, 5.504],
+      [6.048, 8.0],
+      [8.48, 12.192]
+     ],
+     "pause": [5.504, 6.048]
+    },
+    {
+     "file": "11120673739162246199.wav",
+     "sentence": 1989,
+     "gender": "MALE",
+     "seconds": 15.36,
+     "speech": [
+      [2.784, 5.28],
+      [5.728, 6.752],
+      [7.008, 14.08]
+     ],
+     "pause": [5.28, 5.728]
+    },
+    {
+     "file": "11158186597445588152.wav",
+     "sentence": 1782,
+     "gender": "MALE",
+     "seconds": 13.44,
+     "speech": [
+      [0.928, 2.176],
+      [2.336, 6.016],
+      [6.24, 9.28],
+      [9.44, 13.184]
+     ],
+     "pause": [6.016, 6.24]
+    },
+    {
+     "file": "11276086981803797470.wav",
+     "sentence": 1851,
+     "gender": "MALE",
+     "seconds": 10.74,
+     "speech": [
+      [2.112, 6.304],
+      [6.656, 8.96]
+     ],
+     "pause": [6.304, 6.656]
+    },
+    {
+     "file": "11291886014285704936.wav",
+     "sentence": 1711,
+     "gender": "MALE",
+     "seconds": 10.44,
+     "speech": [
+      [1.408, 7.04],
+      [7.296, 8.256],
+      [8.416, 10.144]
+     ],
+     "pause": [7.04, 7.296]
+    },
+    {
+     "file": "11295389174145067264.wav",
+     "sentence": 1714,
+     "gender": "FEMALE",
+     "seconds": 9.78,
+     "speech": [
+      [0.16, 2.848],
+      [3.328, 9.088]
+     ],
+     "pause": [2.848, 3.328]
+    },
+    {
+     "file": "11394417412118428520.wav",
+     "sentence": 1789,
+     "gender": "MALE",
+     "seconds": 17.7,
+     "speech": [
+      [0.672, 4.256],
+      [4.704, 7.552],
+      [7.808, 16.864]
+     ],
+     "pause": [4.256, 4.704]
+    },
+    {
+     "file": "11535401847300751607.wav",
+     "sentence": 1825,
+     "gender": "MALE",
+     "seconds": 8.22,
+     "speech": [
+      [0.96, 5.76],
+      [6.048, 7.968]
+     ],
+     "pause": [5.76, 6.048]
+    },
+    {
+     "file": "11607313175569654.wav",
+     "sentence": 1967,
+     "gender": "MALE",
+     "seconds": 18.36,
+     "speech": [
+      [2.368, 9.504],
+      [9.664, 13.632],
+      [14.176, 16.096]
+     ],
+     "pause": [13.632, 14.176]
+    }
+   ],
+   "others": [
+    {
+     "file": "10138021779681596478.wav",
+     "sentence": 1857,
+     "gender": "MALE",
+     "seconds": 8.28,
+     "speech": [
+      [0.896, 7.744]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10174413140250646001.wav",
+     "sentence": 1853,
+     "gender": "MALE",
+     "seconds": 7.2,
+     "speech": [
+      [1.248, 6.592]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10221277978969763776.wav",
+     "sentence": 1929,
+     "gender": "MALE",
+     "seconds": 8.4,
+     "speech": [
+      [1.088, 7.872]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10334413597118469552.wav",
+     "sentence": 1980,
+     "gender": "MALE",
+     "seconds": 11.64,
+     "speech": [
+      [1.824, 2.56],
+      [2.816, 8.192],
+      [8.352, 9.76]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "10385751433252343757.wav",
+     "sentence": 1696,
+     "gender": "FEMALE",
+     "seconds": 7.68,
+     "speech": [
+      [0.224, 7.008]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10451502537136425109.wav",
+     "sentence": 1685,
+     "gender": "FEMALE",
+     "seconds": 8.1,
+     "speech": [
+      [0.16, 7.808]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10583265778505453148.wav",
+     "sentence": 1912,
+     "gender": "MALE",
+     "seconds": 7.8,
+     "speech": [
+      [0.96, 7.264]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10677508033193966655.wav",
+     "sentence": 2006,
+     "gender": "MALE",
+     "seconds": 8.28,
+     "speech": [
+      [1.184, 6.912]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10703796668246155041.wav",
+     "sentence": 1720,
+     "gender": "MALE",
+     "seconds": 5.04,
+     "speech": [
+      [0.864, 4.576]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10876086819338968684.wav",
+     "sentence": 1703,
+     "gender": "MALE",
+     "seconds": 7.2,
+     "speech": [
+      [1.344, 6.592]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10926529561499706520.wav",
+     "sentence": 1745,
+     "gender": "MALE",
+     "seconds": 12.24,
+     "speech": [
+      [2.528, 10.208]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10929892609691631011.wav",
+     "sentence": 1713,
+     "gender": "MALE",
+     "seconds": 10.08,
+     "speech": [
+      [0.736, 9.504]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11026160349720831517.wav",
+     "sentence": 1982,
+     "gender": "MALE",
+     "seconds": 5.94,
+     "speech": [
+      [0.8, 5.696]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11083144489197368524.wav",
+     "sentence": 1894,
+     "gender": "MALE",
+     "seconds": 8.64,
+     "speech": [
+      [2.208, 6.112]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11249797993904983848.wav",
+     "sentence": 1917,
+     "gender": "MALE",
+     "seconds": 10.68,
+     "speech": [
+      [2.592, 8.64]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11274182791174433905.wav",
+     "sentence": 1753,
+     "gender": "MALE",
+     "seconds": 13.8,
+     "speech": [
+      [2.304, 7.744],
+      [7.936, 9.6],
+      [9.792, 12.0]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11290827732467943769.wav",
+     "sentence": 1742,
+     "gender": "MALE",
+     "seconds": 8.94,
+     "speech": [
+      [0.64, 6.592]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11393230959697418927.wav",
+     "sentence": 1974,
+     "gender": "MALE",
+     "seconds": 8.34,
+     "speech": [
+      [2.88, 5.728]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11431212784065590790.wav",
+     "sentence": 1755,
+     "gender": "FEMALE",
+     "seconds": 3.78,
+     "speech": [
+      [0.16, 3.072]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11459739058484338122.wav",
+     "sentence": 1736,
+     "gender": "FEMALE",
+     "seconds": 4.2,
+     "speech": [
+      [0.512, 3.552]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11533511509432532232.wav",
+     "sentence": 1906,
+     "gender": "MALE",
+     "seconds": 9.06,
+     "speech": [
+      [2.432, 5.76]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11537679603629573994.wav",
+     "sentence": 1748,
+     "gender": "MALE",
+     "seconds": 7.98,
+     "speech": [
+      [2.656, 5.76]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11575460016199460203.wav",
+     "sentence": 1910,
+     "gender": "MALE",
+     "seconds": 4.44,
+     "speech": [
+      [0.576, 4.096]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11578776386501968433.wav",
+     "sentence": 1825,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [2.912, 8.576]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    }
+   ]
+  },
+  "es_419": {
+   "bytesRead": 30400000,
+   "archiveEnd": "stopped early",
+   "clipsLookedAt": 49,
+   "kept": 28,
+   "leftOut": 21,
+   "reasons": {
+    "no inner pause of 200 ms or more": 17,
+    "pause only outside 20 to 90 percent": 1,
+    "same sentence as an earlier clip": 3
+   },
+   "clips": [
+    {
+     "file": "10050510856477907332.wav",
+     "sentence": 1852,
+     "gender": "MALE",
+     "seconds": 21.36,
+     "speech": [
+      [1.664, 7.168],
+      [7.616, 10.4],
+      [10.88, 18.4],
+      [18.88, 20.128]
+     ],
+     "pause": [10.4, 10.88]
+    },
+    {
+     "file": "1008205615316519958.wav",
+     "sentence": 1764,
+     "gender": "MALE",
+     "seconds": 9.72,
+     "speech": [
+      [2.368, 4.992],
+      [5.216, 7.456],
+      [7.648, 8.96]
+     ],
+     "pause": [4.992, 5.216]
+    },
+    {
+     "file": "10150624747569080019.wav",
+     "sentence": 1816,
+     "gender": "FEMALE",
+     "seconds": 10.26,
+     "speech": [
+      [1.568, 6.304],
+      [6.656, 8.416]
+     ],
+     "pause": [6.304, 6.656]
+    },
+    {
+     "file": "10192388533260519980.wav",
+     "sentence": 1794,
+     "gender": "FEMALE",
+     "seconds": 12.12,
+     "speech": [
+      [1.376, 5.696],
+      [6.432, 7.296],
+      [7.52, 12.12]
+     ],
+     "pause": [5.696, 6.432]
+    },
+    {
+     "file": "10206659851013694932.wav",
+     "sentence": 1965,
+     "gender": "MALE",
+     "seconds": 12.18,
+     "speech": [
+      [1.28, 7.2],
+      [7.776, 8.8],
+      [9.28, 10.72]
+     ],
+     "pause": [7.2, 7.776]
+    },
+    {
+     "file": "10234623649795772963.wav",
+     "sentence": 1835,
+     "gender": "MALE",
+     "seconds": 13.26,
+     "speech": [
+      [1.44, 4.832],
+      [5.024, 7.808],
+      [8.064, 12.736]
+     ],
+     "pause": [7.808, 8.064]
+    },
+    {
+     "file": "10286137499198568147.wav",
+     "sentence": 1964,
+     "gender": "FEMALE",
+     "seconds": 12.0,
+     "speech": [
+      [0.8, 3.104],
+      [3.872, 10.528]
+     ],
+     "pause": [3.104, 3.872]
+    },
+    {
+     "file": "10312331453126623791.wav",
+     "sentence": 1728,
+     "gender": "MALE",
+     "seconds": 10.32,
+     "speech": [
+      [2.4, 4.064],
+      [4.288, 9.568]
+     ],
+     "pause": [4.064, 4.288]
+    },
+    {
+     "file": "10326364514449199568.wav",
+     "sentence": 1837,
+     "gender": "FEMALE",
+     "seconds": 14.4,
+     "speech": [
+      [0.16, 9.632],
+      [10.048, 10.848],
+      [11.392, 13.12]
+     ],
+     "pause": [10.848, 11.392]
+    },
+    {
+     "file": "10333693975325005728.wav",
+     "sentence": 1705,
+     "gender": "MALE",
+     "seconds": 14.88,
+     "speech": [
+      [1.952, 5.056],
+      [5.568, 8.448],
+      [9.088, 12.832]
+     ],
+     "pause": [8.448, 9.088]
+    },
+    {
+     "file": "10354312288366679631.wav",
+     "sentence": 1688,
+     "gender": "FEMALE",
+     "seconds": 15.72,
+     "speech": [
+      [1.568, 8.064],
+      [8.288, 9.344],
+      [9.728, 10.592],
+      [11.168, 14.4]
+     ],
+     "pause": [10.592, 11.168]
+    },
+    {
+     "file": "10390556751893819479.wav",
+     "sentence": 1681,
+     "gender": "MALE",
+     "seconds": 12.96,
+     "speech": [
+      [0.992, 4.064],
+      [4.48, 12.32]
+     ],
+     "pause": [4.064, 4.48]
+    },
+    {
+     "file": "10392071693484834973.wav",
+     "sentence": 1704,
+     "gender": "MALE",
+     "seconds": 11.16,
+     "speech": [
+      [1.248, 2.752],
+      [3.04, 7.232],
+      [7.488, 10.304]
+     ],
+     "pause": [7.232, 7.488]
+    },
+    {
+     "file": "10449947816395303585.wav",
+     "sentence": 1873,
+     "gender": "MALE",
+     "seconds": 9.24,
+     "speech": [
+      [0.96, 4.928],
+      [5.184, 8.32]
+     ],
+     "pause": [4.928, 5.184]
+    },
+    {
+     "file": "10482193319000602077.wav",
+     "sentence": 1912,
+     "gender": "FEMALE",
+     "seconds": 12.24,
+     "speech": [
+      [0.928, 5.376],
+      [5.536, 6.976],
+      [7.2, 10.72]
+     ],
+     "pause": [6.976, 7.2]
+    },
+    {
+     "file": "10499606678746249193.wav",
+     "sentence": 1730,
+     "gender": "FEMALE",
+     "seconds": 16.68,
+     "speech": [
+      [0.576, 3.424],
+      [3.68, 4.288],
+      [4.864, 10.208],
+      [10.464, 11.744],
+      [12.128, 15.168]
+     ],
+     "pause": [4.288, 4.864]
+    },
+    {
+     "file": "10562213540190411103.wav",
+     "sentence": 2002,
+     "gender": "MALE",
+     "seconds": 10.26,
+     "speech": [
+      [1.888, 7.072],
+      [7.296, 9.6]
+     ],
+     "pause": [7.072, 7.296]
+    },
+    {
+     "file": "1058162800014960731.wav",
+     "sentence": 1825,
+     "gender": "MALE",
+     "seconds": 12.06,
+     "speech": [
+      [2.528, 8.032],
+      [8.384, 11.168]
+     ],
+     "pause": [8.032, 8.384]
+    },
+    {
+     "file": "10586476400664048814.wav",
+     "sentence": 2009,
+     "gender": "MALE",
+     "seconds": 16.26,
+     "speech": [
+      [1.824, 9.248],
+      [9.408, 11.296],
+      [11.52, 12.672],
+      [12.896, 13.76],
+      [14.08, 15.456]
+     ],
+     "pause": [13.76, 14.08]
+    },
+    {
+     "file": "10615442135828084492.wav",
+     "sentence": 1787,
+     "gender": "FEMALE",
+     "seconds": 10.86,
+     "speech": [
+      [1.12, 4.288],
+      [4.512, 9.216]
+     ],
+     "pause": [4.288, 4.512]
+    },
+    {
+     "file": "10619555679176998018.wav",
+     "sentence": 1833,
+     "gender": "FEMALE",
+     "seconds": 13.08,
+     "speech": [
+      [0.864, 8.416],
+      [8.832, 9.376],
+      [9.568, 10.048],
+      [10.4, 11.52]
+     ],
+     "pause": [8.416, 8.832]
+    },
+    {
+     "file": "10645069857859347843.wav",
+     "sentence": 1864,
+     "gender": "MALE",
+     "seconds": 17.76,
+     "speech": [
+      [1.632, 2.784],
+      [3.072, 8.736],
+      [9.504, 13.888],
+      [14.144, 15.296],
+      [15.456, 16.832]
+     ],
+     "pause": [8.736, 9.504]
+    },
+    {
+     "file": "10691134238979765472.wav",
+     "sentence": 1752,
+     "gender": "MALE",
+     "seconds": 9.9,
+     "speech": [
+      [1.248, 2.304],
+      [2.592, 6.912],
+      [7.168, 8.832]
+     ],
+     "pause": [6.912, 7.168]
+    },
+    {
+     "file": "10715740466261255179.wav",
+     "sentence": 1911,
+     "gender": "MALE",
+     "seconds": 13.68,
+     "speech": [
+      [1.152, 2.24],
+      [2.4, 4.96],
+      [5.152, 9.92],
+      [10.432, 12.896]
+     ],
+     "pause": [9.92, 10.432]
+    },
+    {
+     "file": "10730081657308612914.wav",
+     "sentence": 1890,
+     "gender": "FEMALE",
+     "seconds": 11.88,
+     "speech": [
+      [0.608, 3.456],
+      [3.808, 10.048]
+     ],
+     "pause": [3.456, 3.808]
+    },
+    {
+     "file": "10759290748382912235.wav",
+     "sentence": 1952,
+     "gender": "MALE",
+     "seconds": 11.4,
+     "speech": [
+      [1.568, 6.208],
+      [6.56, 10.688]
+     ],
+     "pause": [6.208, 6.56]
+    },
+    {
+     "file": "10764228514996022810.wav",
+     "sentence": 1729,
+     "gender": "MALE",
+     "seconds": 24.96,
+     "speech": [
+      [2.56, 3.36],
+      [3.616, 7.584],
+      [7.936, 12.096],
+      [12.768, 14.976],
+      [15.328, 17.92],
+      [18.336, 18.88],
+      [19.488, 21.408]
+     ],
+     "pause": [12.096, 12.768]
+    },
+    {
+     "file": "10764686625957564201.wav",
+     "sentence": 1988,
+     "gender": "MALE",
+     "seconds": 11.4,
+     "speech": [
+      [0.992, 7.648],
+      [7.968, 10.208]
+     ],
+     "pause": [7.648, 7.968]
+    }
+   ],
+   "others": [
+    {
+     "file": "1001146817223348054.wav",
+     "sentence": 2001,
+     "gender": "MALE",
+     "seconds": 12.84,
+     "speech": [
+      [1.984, 12.0]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10084850086754329587.wav",
+     "sentence": 1770,
+     "gender": "MALE",
+     "seconds": 8.58,
+     "speech": [
+      [1.888, 3.392],
+      [3.584, 6.624]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10107325335956726764.wav",
+     "sentence": 1799,
+     "gender": "MALE",
+     "seconds": 10.62,
+     "speech": [
+      [2.592, 8.192]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1013662909103347734.wav",
+     "sentence": 1820,
+     "gender": "MALE",
+     "seconds": 9.78,
+     "speech": [
+      [1.472, 8.928]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10149016836336603986.wav",
+     "sentence": 1747,
+     "gender": "FEMALE",
+     "seconds": 5.64,
+     "speech": [
+      [0.704, 4.352]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10155332265364188477.wav",
+     "sentence": 1783,
+     "gender": "MALE",
+     "seconds": 10.68,
+     "speech": [
+      [1.248, 9.088]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10236991702517253859.wav",
+     "sentence": 1697,
+     "gender": "FEMALE",
+     "seconds": 7.68,
+     "speech": [
+      [0.896, 5.952]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10259154172012782402.wav",
+     "sentence": 1857,
+     "gender": "MALE",
+     "seconds": 12.54,
+     "speech": [
+      [1.792, 2.336],
+      [2.72, 11.552]
+     ],
+     "leftOut": "pause only outside 20 to 90 percent"
+    },
+    {
+     "file": "10292824205703786391.wav",
+     "sentence": 1844,
+     "gender": "MALE",
+     "seconds": 7.92,
+     "speech": [
+      [1.12, 6.624]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10315904723874737458.wav",
+     "sentence": 1796,
+     "gender": "MALE",
+     "seconds": 11.34,
+     "speech": [
+      [2.08, 7.2],
+      [7.392, 10.752]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10366594263663833763.wav",
+     "sentence": 1801,
+     "gender": "MALE",
+     "seconds": 13.32,
+     "speech": [
+      [1.76, 5.152],
+      [5.312, 8.896],
+      [9.088, 12.608]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10492774437691150637.wav",
+     "sentence": 1816,
+     "gender": "MALE",
+     "seconds": 14.4,
+     "speech": [
+      [2.656, 6.496],
+      [6.784, 8.832],
+      [9.376, 11.264]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "10501369679438238184.wav",
+     "sentence": 1747,
+     "gender": "FEMALE",
+     "seconds": 6.24,
+     "speech": [
+      [0.672, 4.416]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "10525086999452368592.wav",
+     "sentence": 1947,
+     "gender": "MALE",
+     "seconds": 8.88,
+     "speech": [
+      [1.28, 7.744]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1055543750158319893.wav",
+     "sentence": 1998,
+     "gender": "FEMALE",
+     "seconds": 10.32,
+     "speech": [
+      [1.376, 8.512]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10589251314781768344.wav",
+     "sentence": 1879,
+     "gender": "MALE",
+     "seconds": 5.7,
+     "speech": [
+      [0.864, 4.8]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10603497797608861663.wav",
+     "sentence": 2006,
+     "gender": "MALE",
+     "seconds": 10.92,
+     "speech": [
+      [2.272, 5.888],
+      [6.08, 6.72],
+      [6.88, 9.696]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10611154169430954564.wav",
+     "sentence": 1981,
+     "gender": "MALE",
+     "seconds": 9.12,
+     "speech": [
+      [1.824, 8.48]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10704050814599114219.wav",
+     "sentence": 2001,
+     "gender": "FEMALE",
+     "seconds": 12.6,
+     "speech": [
+      [1.472, 7.936],
+      [8.352, 10.848]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "10709805377955401211.wav",
+     "sentence": 1707,
+     "gender": "FEMALE",
+     "seconds": 10.92,
+     "speech": [
+      [1.536, 9.664]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10728631300256730906.wav",
+     "sentence": 1839,
+     "gender": "FEMALE",
+     "seconds": 6.0,
+     "speech": [
+      [1.024, 4.16]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    }
+   ]
+  },
+  "pl_pl": {
+   "bytesRead": 41800000,
+   "archiveEnd": "stopped early",
+   "clipsLookedAt": 89,
+   "kept": 28,
+   "leftOut": 61,
+   "reasons": {
+    "no inner pause of 200 ms or more": 56,
+    "same sentence as an earlier clip": 5
+   },
+   "clips": [
+    {
+     "file": "10003602174340488201.wav",
+     "sentence": 1829,
+     "gender": "MALE",
+     "seconds": 12.12,
+     "speech": [
+      [1.376, 7.744],
+      [8.16, 11.008]
+     ],
+     "pause": [7.744, 8.16]
+    },
+    {
+     "file": "10111380715278909641.wav",
+     "sentence": 1961,
+     "gender": "MALE",
+     "seconds": 15.96,
+     "speech": [
+      [1.12, 7.616],
+      [8.192, 13.248],
+      [13.632, 15.168]
+     ],
+     "pause": [7.616, 8.192]
+    },
+    {
+     "file": "10253277489236542287.wav",
+     "sentence": 1793,
+     "gender": "MALE",
+     "seconds": 11.76,
+     "speech": [
+      [1.312, 5.568],
+      [5.856, 10.4]
+     ],
+     "pause": [5.568, 5.856]
+    },
+    {
+     "file": "10272446192914218891.wav",
+     "sentence": 1986,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [1.632, 7.648],
+      [8.224, 10.528]
+     ],
+     "pause": [7.648, 8.224]
+    },
+    {
+     "file": "10386602351902756285.wav",
+     "sentence": 1951,
+     "gender": "MALE",
+     "seconds": 15.48,
+     "speech": [
+      [1.92, 5.664],
+      [6.048, 11.424],
+      [11.776, 13.28]
+     ],
+     "pause": [5.664, 6.048]
+    },
+    {
+     "file": "10430896770348053746.wav",
+     "sentence": 1931,
+     "gender": "MALE",
+     "seconds": 14.04,
+     "speech": [
+      [2.496, 5.056],
+      [5.408, 12.0]
+     ],
+     "pause": [5.056, 5.408]
+    },
+    {
+     "file": "10458072668248812165.wav",
+     "sentence": 1686,
+     "gender": "MALE",
+     "seconds": 13.8,
+     "speech": [
+      [2.016, 6.56],
+      [6.944, 12.352]
+     ],
+     "pause": [6.56, 6.944]
+    },
+    {
+     "file": "10577070186203717497.wav",
+     "sentence": 1985,
+     "gender": "MALE",
+     "seconds": 10.44,
+     "speech": [
+      [0.832, 4.544],
+      [5.088, 10.112]
+     ],
+     "pause": [4.544, 5.088]
+    },
+    {
+     "file": "10719922029875612127.wav",
+     "sentence": 1960,
+     "gender": "MALE",
+     "seconds": 10.08,
+     "speech": [
+      [0.736, 6.272],
+      [6.816, 9.216]
+     ],
+     "pause": [6.272, 6.816]
+    },
+    {
+     "file": "10762287485636731943.wav",
+     "sentence": 1841,
+     "gender": "MALE",
+     "seconds": 10.08,
+     "speech": [
+      [1.024, 5.056],
+      [5.568, 9.728]
+     ],
+     "pause": [5.056, 5.568]
+    },
+    {
+     "file": "10766236385869073521.wav",
+     "sentence": 1952,
+     "gender": "MALE",
+     "seconds": 9.36,
+     "speech": [
+      [0.416, 4.576],
+      [5.184, 8.96]
+     ],
+     "pause": [4.576, 5.184]
+    },
+    {
+     "file": "10820230583748297060.wav",
+     "sentence": 1976,
+     "gender": "MALE",
+     "seconds": 7.62,
+     "speech": [
+      [0.704, 2.272],
+      [2.528, 4.928],
+      [5.248, 7.392]
+     ],
+     "pause": [4.928, 5.248]
+    },
+    {
+     "file": "10982419208361193173.wav",
+     "sentence": 1919,
+     "gender": "MALE",
+     "seconds": 14.64,
+     "speech": [
+      [1.504, 4.672],
+      [5.088, 8.928],
+      [9.408, 13.088]
+     ],
+     "pause": [8.928, 9.408]
+    },
+    {
+     "file": "11080606856819014379.wav",
+     "sentence": 1671,
+     "gender": "MALE",
+     "seconds": 15.06,
+     "speech": [
+      [1.184, 7.68],
+      [8.096, 13.632]
+     ],
+     "pause": [7.68, 8.096]
+    },
+    {
+     "file": "11106532724661857925.wav",
+     "sentence": 1873,
+     "gender": "MALE",
+     "seconds": 9.48,
+     "speech": [
+      [1.28, 4.928],
+      [5.248, 8.288]
+     ],
+     "pause": [4.928, 5.248]
+    },
+    {
+     "file": "1113745029328390779.wav",
+     "sentence": 1893,
+     "gender": "MALE",
+     "seconds": 10.32,
+     "speech": [
+      [0.64, 7.168],
+      [7.488, 9.184]
+     ],
+     "pause": [7.168, 7.488]
+    },
+    {
+     "file": "11187989906897364148.wav",
+     "sentence": 1806,
+     "gender": "MALE",
+     "seconds": 9.72,
+     "speech": [
+      [0.416, 4.416],
+      [4.704, 9.248]
+     ],
+     "pause": [4.416, 4.704]
+    },
+    {
+     "file": "11283412786459899712.wav",
+     "sentence": 1795,
+     "gender": "MALE",
+     "seconds": 17.04,
+     "speech": [
+      [0.704, 5.216],
+      [5.632, 16.544]
+     ],
+     "pause": [5.216, 5.632]
+    },
+    {
+     "file": "11301049454675657882.wav",
+     "sentence": 1872,
+     "gender": "MALE",
+     "seconds": 13.92,
+     "speech": [
+      [1.088, 4.544],
+      [4.8, 8.96],
+      [9.44, 12.32]
+     ],
+     "pause": [8.96, 9.44]
+    },
+    {
+     "file": "11334990754931801368.wav",
+     "sentence": 1800,
+     "gender": "MALE",
+     "seconds": 13.08,
+     "speech": [
+      [1.28, 6.432],
+      [6.656, 10.848]
+     ],
+     "pause": [6.432, 6.656]
+    },
+    {
+     "file": "11434499629560813544.wav",
+     "sentence": 1738,
+     "gender": "MALE",
+     "seconds": 6.96,
+     "speech": [
+      [0.576, 4.16],
+      [4.416, 6.528]
+     ],
+     "pause": [4.16, 4.416]
+    },
+    {
+     "file": "11481591288215428060.wav",
+     "sentence": 1971,
+     "gender": "MALE",
+     "seconds": 15.72,
+     "speech": [
+      [1.056, 6.272],
+      [6.464, 7.616],
+      [7.872, 9.44],
+      [9.76, 13.536]
+     ],
+     "pause": [9.44, 9.76]
+    },
+    {
+     "file": "11502385563830005735.wav",
+     "sentence": 1751,
+     "gender": "MALE",
+     "seconds": 16.08,
+     "speech": [
+      [0.896, 7.36],
+      [7.968, 14.56]
+     ],
+     "pause": [7.36, 7.968]
+    },
+    {
+     "file": "11596716620411498935.wav",
+     "sentence": 1673,
+     "gender": "MALE",
+     "seconds": 12.36,
+     "speech": [
+      [1.12, 6.016],
+      [6.432, 11.392]
+     ],
+     "pause": [6.016, 6.432]
+    },
+    {
+     "file": "11678209520562704096.wav",
+     "sentence": 2008,
+     "gender": "MALE",
+     "seconds": 15.0,
+     "speech": [
+      [0.864, 12.32],
+      [12.672, 14.304]
+     ],
+     "pause": [12.32, 12.672]
+    },
+    {
+     "file": "11679424977309302156.wav",
+     "sentence": 1746,
+     "gender": "MALE",
+     "seconds": 10.2,
+     "speech": [
+      [1.344, 7.136],
+      [7.424, 8.832]
+     ],
+     "pause": [7.136, 7.424]
+    },
+    {
+     "file": "1186253679047587333.wav",
+     "sentence": 1819,
+     "gender": "MALE",
+     "seconds": 9.12,
+     "speech": [
+      [1.088, 4.512],
+      [4.8, 8.608]
+     ],
+     "pause": [4.512, 4.8]
+    },
+    {
+     "file": "11886958945612102402.wav",
+     "sentence": 1717,
+     "gender": "MALE",
+     "seconds": 9.36,
+     "speech": [
+      [0.64, 5.568],
+      [5.984, 9.024]
+     ],
+     "pause": [5.568, 5.984]
+    }
+   ],
+   "others": [
+    {
+     "file": "10013271501230525766.wav",
+     "sentence": 1912,
+     "gender": "MALE",
+     "seconds": 7.68,
+     "speech": [
+      [0.416, 7.392]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10047713455444904767.wav",
+     "sentence": 1860,
+     "gender": "FEMALE",
+     "seconds": 6.6,
+     "speech": [
+      [0.928, 5.632]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1005842427933298975.wav",
+     "sentence": 1694,
+     "gender": "FEMALE",
+     "seconds": 7.68,
+     "speech": [
+      [1.152, 6.88]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10106656566031527912.wav",
+     "sentence": 1692,
+     "gender": "FEMALE",
+     "seconds": 7.26,
+     "speech": [
+      [0.896, 6.336]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10121623061191828121.wav",
+     "sentence": 1742,
+     "gender": "FEMALE",
+     "seconds": 7.5,
+     "speech": [
+      [0.512, 7.168]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10128140258686156236.wav",
+     "sentence": 1734,
+     "gender": "MALE",
+     "seconds": 7.2,
+     "speech": [
+      [0.672, 5.44],
+      [5.632, 7.008]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10166331184477401711.wav",
+     "sentence": 1981,
+     "gender": "FEMALE",
+     "seconds": 9.24,
+     "speech": [
+      [0.768, 8.384]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10221011798711138812.wav",
+     "sentence": 1881,
+     "gender": "MALE",
+     "seconds": 8.28,
+     "speech": [
+      [0.896, 7.84]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10265739980183288112.wav",
+     "sentence": 1947,
+     "gender": "MALE",
+     "seconds": 7.08,
+     "speech": [
+      [0.736, 6.848]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10290881139322280989.wav",
+     "sentence": 1978,
+     "gender": "MALE",
+     "seconds": 5.94,
+     "speech": [
+      [1.568, 4.736]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10367448033604855133.wav",
+     "sentence": 2003,
+     "gender": "FEMALE",
+     "seconds": 6.12,
+     "speech": [
+      [0.736, 5.152]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10375486148133876372.wav",
+     "sentence": 1926,
+     "gender": "FEMALE",
+     "seconds": 7.14,
+     "speech": [
+      [0.832, 6.432]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10382354866123125555.wav",
+     "sentence": 1880,
+     "gender": "MALE",
+     "seconds": 5.88,
+     "speech": [
+      [1.728, 5.504]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10469666877435921028.wav",
+     "sentence": 1817,
+     "gender": "MALE",
+     "seconds": 5.16,
+     "speech": [
+      [0.672, 4.512]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10489056500256181197.wav",
+     "sentence": 1838,
+     "gender": "MALE",
+     "seconds": 6.66,
+     "speech": [
+      [1.216, 5.44]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10492639571794818767.wav",
+     "sentence": 1825,
+     "gender": "MALE",
+     "seconds": 9.36,
+     "speech": [
+      [0.992, 7.776]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1051082951598981155.wav",
+     "sentence": 1946,
+     "gender": "MALE",
+     "seconds": 9.84,
+     "speech": [
+      [0.864, 7.424],
+      [7.616, 9.664]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10527988966235886370.wav",
+     "sentence": 1857,
+     "gender": "FEMALE",
+     "seconds": 8.94,
+     "speech": [
+      [0.416, 8.384]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10576383990343187177.wav",
+     "sentence": 1760,
+     "gender": "MALE",
+     "seconds": 5.76,
+     "speech": [
+      [0.896, 5.472]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10638759602703488971.wav",
+     "sentence": 1677,
+     "gender": "MALE",
+     "seconds": 9.42,
+     "speech": [
+      [2.304, 7.968]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10664388940400967697.wav",
+     "sentence": 1846,
+     "gender": "MALE",
+     "seconds": 10.86,
+     "speech": [
+      [0.896, 9.664]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10670649420264352039.wav",
+     "sentence": 1769,
+     "gender": "MALE",
+     "seconds": 10.2,
+     "speech": [
+      [1.28, 8.864]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10675572356349146003.wav",
+     "sentence": 1871,
+     "gender": "MALE",
+     "seconds": 4.26,
+     "speech": [
+      [0.608, 3.872]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10700476467781615427.wav",
+     "sentence": 1826,
+     "gender": "MALE",
+     "seconds": 5.94,
+     "speech": [
+      [0.832, 5.056]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "107354460426921830.wav",
+     "sentence": 1878,
+     "gender": "FEMALE",
+     "seconds": 9.66,
+     "speech": [
+      [0.736, 8.96]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10803356955291499826.wav",
+     "sentence": 1768,
+     "gender": "FEMALE",
+     "seconds": 9.0,
+     "speech": [
+      [0.672, 8.32]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10857238094991997625.wav",
+     "sentence": 1714,
+     "gender": "FEMALE",
+     "seconds": 12.18,
+     "speech": [
+      [1.28, 11.392]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10889476031884833269.wav",
+     "sentence": 1748,
+     "gender": "MALE",
+     "seconds": 5.7,
+     "speech": [
+      [0.8, 5.44]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10899644788643205243.wav",
+     "sentence": 1769,
+     "gender": "FEMALE",
+     "seconds": 10.02,
+     "speech": [
+      [0.896, 2.752],
+      [3.168, 9.568]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "1090343977571512554.wav",
+     "sentence": 1688,
+     "gender": "MALE",
+     "seconds": 13.26,
+     "speech": [
+      [0.896, 11.776]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10911015987685714504.wav",
+     "sentence": 1945,
+     "gender": "MALE",
+     "seconds": 5.28,
+     "speech": [
+      [0.8, 4.704]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10960084068669289618.wav",
+     "sentence": 1862,
+     "gender": "MALE",
+     "seconds": 12.66,
+     "speech": [
+      [1.088, 11.552]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1098153826202299813.wav",
+     "sentence": 1715,
+     "gender": "FEMALE",
+     "seconds": 14.16,
+     "speech": [
+      [0.864, 13.696]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10984040213566153792.wav",
+     "sentence": 1883,
+     "gender": "MALE",
+     "seconds": 9.3,
+     "speech": [
+      [0.64, 9.024]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "10985439774420873823.wav",
+     "sentence": 1851,
+     "gender": "FEMALE",
+     "seconds": 6.66,
+     "speech": [
+      [0.992, 6.304]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1101006320102052962.wav",
+     "sentence": 1821,
+     "gender": "MALE",
+     "seconds": 6.54,
+     "speech": [
+      [1.152, 5.824]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11035947018560699337.wav",
+     "sentence": 1924,
+     "gender": "MALE",
+     "seconds": 10.08,
+     "speech": [
+      [0.64, 9.44]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11124005411614052078.wav",
+     "sentence": 1727,
+     "gender": "FEMALE",
+     "seconds": 7.32,
+     "speech": [
+      [1.344, 6.656]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11161418273711912951.wav",
+     "sentence": 2006,
+     "gender": "MALE",
+     "seconds": 6.48,
+     "speech": [
+      [0.448, 5.888]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11206518116248078155.wav",
+     "sentence": 1847,
+     "gender": "FEMALE",
+     "seconds": 12.24,
+     "speech": [
+      [0.992, 11.648]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11220886183574024919.wav",
+     "sentence": 1844,
+     "gender": "MALE",
+     "seconds": 5.94,
+     "speech": [
+      [1.12, 5.728]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11228369275079555185.wav",
+     "sentence": 1938,
+     "gender": "MALE",
+     "seconds": 11.04,
+     "speech": [
+      [1.184, 8.96]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11252802482792918673.wav",
+     "sentence": 1910,
+     "gender": "MALE",
+     "seconds": 6.48,
+     "speech": [
+      [1.216, 5.376]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11257986720799458855.wav",
+     "sentence": 1901,
+     "gender": "FEMALE",
+     "seconds": 12.06,
+     "speech": [
+      [0.832, 11.584]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11263911743559342015.wav",
+     "sentence": 1697,
+     "gender": "MALE",
+     "seconds": 9.24,
+     "speech": [
+      [1.408, 7.488]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1129299804459162937.wav",
+     "sentence": 1986,
+     "gender": "MALE",
+     "seconds": 9.84,
+     "speech": [
+      [1.184, 7.008],
+      [7.456, 9.536]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11335591136999505456.wav",
+     "sentence": 1965,
+     "gender": "MALE",
+     "seconds": 10.5,
+     "speech": [
+      [1.088, 7.488],
+      [7.68, 9.024]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11336093023114376743.wav",
+     "sentence": 1774,
+     "gender": "FEMALE",
+     "seconds": 12.0,
+     "speech": [
+      [0.832, 3.488],
+      [3.68, 11.424]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11419175479434981573.wav",
+     "sentence": 1669,
+     "gender": "MALE",
+     "seconds": 10.26,
+     "speech": [
+      [1.12, 8.704]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11469210239835877670.wav",
+     "sentence": 1748,
+     "gender": "MALE",
+     "seconds": 8.88,
+     "speech": [
+      [1.12, 6.496]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11474363411478191057.wav",
+     "sentence": 1770,
+     "gender": "MALE",
+     "seconds": 4.62,
+     "speech": [
+      [0.736, 4.288]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11544419076149013899.wav",
+     "sentence": 1960,
+     "gender": "MALE",
+     "seconds": 10.2,
+     "speech": [
+      [0.608, 7.264],
+      [7.648, 9.824]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11553622491972254730.wav",
+     "sentence": 1783,
+     "gender": "MALE",
+     "seconds": 7.32,
+     "speech": [
+      [0.736, 6.656]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "1164599728884340466.wav",
+     "sentence": 1975,
+     "gender": "FEMALE",
+     "seconds": 9.6,
+     "speech": [
+      [1.152, 8.832]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11722594064643726584.wav",
+     "sentence": 1913,
+     "gender": "MALE",
+     "seconds": 5.28,
+     "speech": [
+      [0.416, 4.928]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11731183146764994383.wav",
+     "sentence": 1834,
+     "gender": "MALE",
+     "seconds": 9.66,
+     "speech": [
+      [1.184, 8.352]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11731805966698759797.wav",
+     "sentence": 1943,
+     "gender": "FEMALE",
+     "seconds": 9.06,
+     "speech": [
+      [0.896, 4.544],
+      [4.704, 8.448]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11741580148183732665.wav",
+     "sentence": 1993,
+     "gender": "MALE",
+     "seconds": 7.02,
+     "speech": [
+      [0.544, 6.784]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11757696231174247868.wav",
+     "sentence": 1710,
+     "gender": "FEMALE",
+     "seconds": 12.9,
+     "speech": [
+      [0.992, 12.32]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    },
+    {
+     "file": "11804020178728907754.wav",
+     "sentence": 1993,
+     "gender": "MALE",
+     "seconds": 7.08,
+     "speech": [
+      [0.576, 6.656]
+     ],
+     "leftOut": "same sentence as an earlier clip"
+    },
+    {
+     "file": "11920157467827035086.wav",
+     "sentence": 1721,
+     "gender": "MALE",
+     "seconds": 10.32,
+     "speech": [
+      [1.28, 9.312]
+     ],
+     "leftOut": "no inner pause of 200 ms or more"
+    }
+   ]
+  }
+ }
+}
