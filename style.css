@@ -104,7 +104,7 @@ input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 1.5rem; hei
 /* ---------- steps: a heading on the left, the work on the right ---------- */
 .step { border-top: 1px solid var(--ink); padding-top: 1.1rem; margin-top: 3.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 3rem; }
 .step > div { min-width: 0; }
-.step > div > * + *, .part > * + * { margin-top: 1rem; }
+.step > div > * + *, .part > * + *, #rule-text > * + *, #research > * + * { margin-top: 1rem; }
 .step p, .step li { max-width: 44em; }
 .step ul, .step ol { padding-left: 1.3em; }
 .step li + li { margin-top: .4rem; }
@@ -121,6 +121,7 @@ table { border-collapse: collapse; width: 100%; }
 caption { text-align: left; color: var(--soft); font-size: .9375rem; padding-bottom: .4rem; }
 th, td { text-align: left; vertical-align: top; padding: .7rem 1.25rem .6rem 0; border-bottom: 1px solid var(--line); }
 thead th { font-size: .9375rem; border-color: var(--ink); }
+.scroll { position: relative; }      /* so that hidden words for screen readers stay inside it */
 .scroll + * { margin-top: 1rem; }
 .rows td, .rows tbody th { vertical-align: middle; }
 .cell-name { display: none; }
@@ -164,8 +165,40 @@ thead th { font-size: .9375rem; border-color: var(--ink); }
 .nb { white-space: nowrap; }
 .sheet .fine { overflow-wrap: anywhere; }
 
-.part + .part { margin-top: 2.25rem; }
-.tag { display: inline-block; border: 1.5px solid; padding: .2rem .6rem .05rem; margin-right: .4rem; font-weight: 600; font-size: .9375rem; }
+.part + .part { margin-top: 3.5rem; }
+.finding { font-size: clamp(1.375rem, 2.2vw, 1.875rem); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: pretty; }
+.step .finding { max-width: 32em; }
+/* The main result. Bot hatched, caller solid, nobody empty, as in the lanes. */
+.bar, .five i, .key i { flex: none; border: 1.5px solid var(--ink); }
+.bot:is(.bar, i) { border-color: var(--cut); background: repeating-linear-gradient(135deg, var(--cut) 0 2px, transparent 2px 6px); }
+.caller:is(.bar, i) { background: var(--ink); }
+.blame { table-layout: fixed; }
+.blame th:first-child { width: 27%; }
+.blame thead th { font-size: 1.0625rem; }
+.blame td, .blame tbody th { vertical-align: middle; border: 0; padding-block: .55rem; }
+.blame tbody th { font-size: 1.1875rem; line-height: 1.3; }
+.blame tbody th .fine { display: block; font-weight: 400; }
+.blame tbody:first-of-type tr:first-child > * { padding-top: 1rem; }
+.blame tbody:first-of-type tr:last-child > * { padding-bottom: 1rem; }
+.blame .other > tr > * { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 1rem; }
+.amount { display: flex; align-items: center; gap: .6rem; }
+.amount b { font-size: 1.625rem; line-height: 1; padding-top: .15em; }
+.bar { height: 2.25rem; width: max(3px, calc((100% - 4rem) * var(--share))); }
+/* The whole grid: one mark for each call. */
+.whole > * + * { margin-top: 1rem; }
+.part h5 { font-size: 1.0625rem; margin: 2rem 0 .75rem; }
+.grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27.5rem), 1fr)); gap: 1.5rem 3rem; }
+.grids > .scroll { margin-top: 0; max-width: 32rem; }
+.grid th, .grid td { padding: .5rem .5rem .4rem 0; white-space: nowrap; }
+.grid thead th { font-weight: 400; }
+.grid tbody th { width: 3.4rem; }
+.five { display: flex; gap: 2px; min-height: 1.5rem; align-items: center; }
+.five i, .key i { width: var(--mark, .8rem); height: 1.1rem; }
+.five i.bot, .key i.bot { background: repeating-linear-gradient(135deg, var(--cut) 0 1.5px, transparent 1.5px 4px); }
+.key { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.key span { display: inline-flex; align-items: center; gap: .5rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem .6rem; }
+.tag { border: 1.5px solid; padding: .2rem .6rem .05rem; font-weight: 600; font-size: .9375rem; }
 footer { padding-block: 5rem 3rem; }
 
 @container (min-width: 48rem) {
@@ -208,7 +241,24 @@ footer { padding-block: 5rem 3rem; }
   .controls { column-gap: .6rem; }
 }
 /* Our result tables have up to five narrow columns. */
-@container (max-width: 30rem) { #parts th, #parts td { padding-right: .6rem; } }
+@container (max-width: 30rem) {
+  #parts th, #parts td { padding-right: .6rem; }
+  .blame th:first-child { width: 31%; }
+  .blame tbody th { font-size: 1.0625rem; }
+  .amount { flex-direction: column-reverse; align-items: flex-start; gap: .1rem; }
+  .amount b { font-size: 1.5rem; }
+  .bar { height: 1.375rem; width: max(3px, calc(100% * var(--share))); }
+  .five i { --mark: clamp(6px, 1.9vw, .6rem); }
+  #parts .grid th, #parts .grid td { padding-right: .25rem; }
+  /* A table with many columns: the name of the row goes above its numbers. */
+  .stack, .stack thead, .stack tbody, .stack caption { display: block; }
+  .stack tr { display: grid; grid-template-columns: repeat(var(--cols), minmax(4.3rem, 1fr)); border-bottom: 1px solid var(--line); padding-block: .5rem .4rem; }
+  .stack thead tr { border-color: var(--ink); align-items: end; }
+  #parts .stack th, #parts .stack td { border: 0; padding: .1rem .2rem .1rem 0; font-size: .9375rem; }
+  #parts .stack tbody th { grid-column: 1 / -1; font-size: 1.0625rem; }
+  .stack thead th:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .grid tbody th { width: 2.85rem; }
+}
 /* The table of bot starts becomes cards. */
 @container (max-width: 52rem) {
   .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -241,7 +291,7 @@ footer { padding-block: 5rem 3rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (forced-colors: active) {
   :root { --bg: Canvas; --ink: CanvasText; --soft: CanvasText; --cut: LinkText; --sheet: Canvas; }
-  .lanes svg, .track svg, .ruler svg { forced-color-adjust: none; }
+  .lanes svg, .track svg, .ruler svg, .bar, .five i, .key i { forced-color-adjust: none; }
   input[type=range], input[type=checkbox] { forced-color-adjust: none; }
   button[aria-pressed=true], button.main { forced-color-adjust: none; }
   .rest { forced-color-adjust: none; color: CanvasText; }

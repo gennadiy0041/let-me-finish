@@ -86,8 +86,11 @@ CONTRAST = """() => {
   out.sort((x, y) => x[0] - y[0]); return { count: out.length, lowest: out[0] };
 }"""
 SMALL = """() => [...document.querySelectorAll('button, select, input:not(.unseen), .file .button, nav a, .next a, summary, .check label')].filter(e => e.getClientRects().length).map(e => { const b = (e.type === 'checkbox' ? e.closest('label') : e).getBoundingClientRect(); return [e.id || e.textContent.trim().slice(0, 30), Math.round(b.width * 10) / 10, Math.round(b.height * 10) / 10]; })"""
-WIDE = """() => { const W = document.documentElement.clientWidth; return { scroll: document.documentElement.scrollWidth, W, out: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1) && !e.closest('.unseen, .skip, .rows thead, svg') && !(e.closest('.scroll') && getComputedStyle(e.closest('.scroll')).overflowX === 'auto' && !e.matches('.scroll')); }).slice(0, 5).map(e => e.tagName + '#' + e.id + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)) }; }"""
-CUT = """() => [...document.querySelectorAll('button, .button, h1, h2, h3, h4, p, dd, td, th, label, legend, select, li')].filter(e => e.getClientRects().length && !e.closest('.unseen, .rows thead') && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').slice(0, 5).map(e => e.tagName + '#' + e.id + ' ' + e.textContent.trim().slice(0, 30) + ' ' + e.scrollWidth + '>' + e.clientWidth)"""
+WIDE = """() => { const W = document.documentElement.clientWidth; return { scroll: document.documentElement.scrollWidth, W, out: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > W + 1 || r.left < -1) && !e.closest('.unseen, .skip, .rows thead, .stack thead th:first-child, svg') && !(e.closest('.scroll') && getComputedStyle(e.closest('.scroll')).overflowX === 'auto' && !e.matches('.scroll')); }).slice(0, 5).map(e => e.tagName + '#' + e.id + '.' + e.className + ' ' + Math.round(e.getBoundingClientRect().right)) }; }"""
+CUT = """() => [...document.querySelectorAll('button, .button, h1, h2, h3, h4, p, dd, td, th, label, legend, select, li')].filter(e => e.getClientRects().length && !e.closest('.unseen, .rows thead, .stack thead th:first-child') && e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline').slice(0, 5).map(e => e.tagName + '#' + e.id + ' ' + e.textContent.trim().slice(0, 30) + ' ' + e.scrollWidth + '>' + e.clientWidth)"""
+
+OPEN = "() => { document.querySelectorAll('details').forEach(e => { e.open = true; }); }"
+SECTION_11 = 'No person with a speech disability has tested this yet. We did not imitate anyone’s speech. The numbers about people who stutter come from published research, not from us. Before any operator uses this, people who stutter and people with dysarthria should be paid to test it and should be able to change the rules.'
 
 
 def main():
@@ -295,12 +298,43 @@ def main():
         check(pg.log == [], 'details: no errors in the console', pg.log)
         pg.context.close()
 
+        # ---------- evidence: what is shown is what data-results.js says ----------
+        pg = new(urls['file'], 1440, 900)
+        R = pg.evaluate('LMF_RESULTS')
+        ch = R['parts']['partA']['chart']
+        got = pg.evaluate("[...document.querySelectorAll('.blame tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => [+td.textContent, td.querySelector('.bar') ? td.querySelector('.bar').getBoundingClientRect().width : 0]))")
+        check([[c[0] for c in r] for r in got] == [r['n'] for r in ch['rows'] + [ch['other']]], 'chart: the numbers of the results file', got)
+        scale = [c[1] / c[0] for r in got for c in r if c[0]]
+        check(max(scale) - min(scale) < 0.02 * max(scale) and all((c[1] > 0) == (c[0] > 0) for r in got for c in r), 'chart: all bars have the same scale', got)
+        words = lambda d: '%d %s %s' % (int(d[8:]), time.strftime('%B', time.strptime(d, '%Y-%m-%d')), d[:4])
+        order = [p_['title'] for p_ in R['parts'].values()]
+        check(pg.locator('#parts h4').all_text_contents()[:3] == order, 'evidence: the three parts in order')
+        ev = text(pg, '#evidence')
+        for p_ in R['parts'].values():
+            check(all(s in ev for s in [p_['finding'], p_['question']] + p_['summary'] + p_['notes']) and (p_['status'].capitalize() + ', ' + words(p_['date'])) in ev, 'evidence: ' + p_['title'], p_['title'])
+        check('These numbers describe the grid we chose, not how often it happens in real calls.' in ev and 'Mark not reached' in ev and R['protocol']['sha256'] in ev, 'evidence: the grid sentence, the missed mark and the plan')
+        check(SECTION_11 in ev, 'evidence: the exact text about people with speech disabilities')
+        check('Claude, an AI tool by Anthropic, wrote most of the code' in ev and 'Gennadiy Kozlov chose the task, set the rules and is responsible for it.' in ev, 'evidence: how this was made')
+        check(all(s['text'] in ev for s in R['settings'] + R['research'] + R['rule'] + [R['standard']]) and words(R['settingsOpened']) in ev, 'evidence: settings, research, rule and the state of the standard')
+        links = pg.evaluate("[...document.querySelectorAll('#evidence a')].map(a => a.getAttribute('href'))")
+        check(all(s['url'] in links for s in R['settings'] + R['research'] + R['rule'] + [R['standard']]), 'evidence: every outside claim has its link', links)
+        check(all(h.startswith(('https://', '#')) or os.path.exists(os.path.join(ROOT, h)) for h in links) and all(pg.locator(h).count() == 1 for h in links if h[0] == '#'), 'evidence: links inside the page and the folder have a target', links)
+        raw = dict(re.findall(r'data-live="(\w+)">([^<]*)<', open(ROOT + '/index.html', encoding='utf-8').read()))
+        live = pg.evaluate("Object.fromEntries([...document.querySelectorAll('[data-live]')].map(e => [e.dataset.live, e.textContent]))")
+        check(live == raw and len(live) == 6, 'numbers inside sentences are those the page uses', (live, raw))
+        pg.click('.whole summary')
+        cells = pg.evaluate("[...document.querySelectorAll('.grid tbody td')].map(td => ['bot', 'caller', 'nobody'].map(w => td.querySelectorAll('i.' + w).length))")
+        want = [c or [0, 0, 0] for h_ in R['parts']['partA']['grid']['halves'] for t_ in h_['tools'] for row in t_['cells'] for c in row]
+        check(cells == want and pg.locator('.grid').first.is_visible(), 'grid: one mark for each call', cells)
+        check(pg.log == [], 'evidence: no errors in the console', pg.log)
+        pg.context.close()
+
         # ---------- other results: made-up numbers, only in this test ----------
         def fake(route):
             s = open(ROOT + '/data-results.js', encoding='utf-8').read()
-            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'not run',tool:null,blamed:null};['partA','partC'].forEach(k=>{LMF_RESULTS.parts[k].tables=[];});LMF_RESULTS.protocol={file:'measure/protocol.json',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
+            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'not run',tool:null,blamed:null};['partA','partC'].forEach(k=>{LMF_RESULTS.parts[k].tables=[];delete LMF_RESULTS.parts[k].chart;delete LMF_RESULTS.parts[k].grid;});LMF_RESULTS.protocol={file:'measure/protocol.json',all:'measure/RESULTS.md',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
         ctx = br.new_context(viewport=dict(width=390, height=800)); pg = ctx.new_page(); pg.route('**/data-results.js', fake); pg.goto(urls['http']); pg.wait_for_selector('html[data-ready=yes]')
-        check('Done, 2026-12-27' in text(pg, '#parts') and pg.locator('#parts table').count() == 1 and 'TEST weak' in text(pg, '#parts') and 'We have not run the real package yet' in text(pg, '#rule-status'), 'filled results are shown')
+        check('Done, 27 December 2026' in text(pg, '#parts') and pg.locator('#parts table').count() == 1 and 'TEST weak' in text(pg, '#parts') and 'We have not run the real package yet' in text(pg, '#rule-status'), 'filled results are shown')
         check(text(pg, '#file-check').startswith('Experimental'), 'a failed pass mark marks the upload as experimental')
         pg.click('#hear-skip'); pg.click('[data-answer=bot]')
         check('A public rule for testing voice bots, as we read it, says: the caller interrupted.' in text(pg, '#hear-answer'), 'without a run of the real package, the rule is marked as our reading')
@@ -368,13 +402,13 @@ def main():
             facts['axeRuns'] = []
         else:
             facts['axe'] = 'axe was not run'
-        for w, h in ((320, 568), (390, 700), (768, 1024), (1440, 900)):
+        for w, h in ((320, 568), (390, 700), (768, 1024), (1024, 768), (1440, 900)):
             pg = new(urls['file'], w, h)
             fold = pg.evaluate("Math.round(document.querySelector('#hear-lanes').getBoundingClientRect().bottom)")
             facts.setdefault('lanesEndAtPx', {})['%dx%d' % (w, h)] = fold
             check(fold <= h, '%d x %d: heading, line, button and lanes fit on the first screen' % (w, h), fold)
             pg.click('#hear-skip'); pg.click('[data-answer=bot]'); pg.click('#report-open')
-            pg.locator('details').evaluate('e => { e.open = true }')
+            pg.evaluate(OPEN)
             v = pg.evaluate(WIDE)
             check(v['scroll'] <= v['W'] and v['out'] == [], '%d px: no sideways scrolling' % w, v)
             check(pg.evaluate(CUT) == [], '%d px: no text is cut off' % w, pg.evaluate(CUT))
@@ -402,7 +436,7 @@ def main():
             pg.reload()
             pg.wait_for_selector('html[data-ready=yes]')
             check(pg.evaluate("getComputedStyle(document.documentElement).fontSize") == '32px', 'text size is 200 percent')
-            pg.click('#hear-skip'); pg.click('[data-answer=bot]'); pg.click('#report-open')
+            pg.click('#hear-skip'); pg.click('[data-answer=bot]'); pg.click('#report-open'); pg.evaluate(OPEN)
             pg.wait_for_timeout(200)
             v = pg.evaluate(WIDE)
             check(v['scroll'] <= v['W'] and v['out'] == [] and pg.evaluate(CUT) == [], 'text at 200 percent, %d px: nothing lost, no sideways scrolling' % w, (v, pg.evaluate(CUT)))

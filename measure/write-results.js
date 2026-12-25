@@ -34,42 +34,64 @@ const gridTable = (bot, caption) => ({
   note: '5 calls per row, one per language. Column 1: how long the bot waits, and how long the caller pauses. Column 2: calls where our rule gives the cut-in to the bot. Columns 3 to 5: who gets the interruption from DeepEval.'
 });
 const blameRow = (name, f) => [name, f(A.ours), f(A.deepeval)];
+const blameTables = [
+  { caption: 'Who gets the cut-in? Clean sound', columns: ['Given to', 'Our rule', tool],
+    rows: [blameRow('The bot', t => of(t.cutins.bot, t.cutins.n)), blameRow('The caller', t => of(t.cutins.caller, t.cutins.n)), blameRow('Nobody', t => of(t.cutins.nobody, t.cutins.n)), blameRow('False alarms in the other calls', t => of(t.controls.bot + t.controls.caller + t.controls.both, t.controls.n))], note: 'Our rule has no result that blames the caller, so it can never do that.' },
+  gridTable('keeps', 'The whole grid, first half: the bot keeps talking for 3 seconds'),
+  gridTable('stops', 'The whole grid, second half: the bot stops 0.8 seconds after the caller goes on')
+];
+/* The same numbers for the page. The chart: one bar for each answer. The grid: five small marks in each cell, in the order bot, caller, nobody. */
+if (own.both || de.both || own.n !== de.n || A.ours.controls.n !== A.deepeval.controls.n) throw new Error('the chart has no place for this');
+const alarms = t => t.controls.bot + t.controls.caller + t.controls.both;
+const chart = {
+  caption: 'Who gets the cut-in? ' + de.n + ' calls, clean sound', of: de.n, tools: ['Our rule', tool],
+  rows: [{ who: 'bot', label: 'The bot', hint: 'the true answer in all ' + de.n + ' calls', n: [own.bot, de.bot] }, { who: 'caller', label: 'The caller', n: [own.caller, de.caller] }, { who: 'nobody', label: 'Nobody', n: [own.nobody, de.nobody] }],
+  other: { who: 'bot', label: 'False alarms', hint: 'in ' + A.deepeval.controls.n + ' other calls without a cut-in', n: [alarms(A.ours), alarms(A.deepeval)] }
+};
+const axis = i => [...new Set(A.deepeval.grid.map(g => +g.cell.split('/')[i]))].sort((x, y) => x - y), waits = axis(0), pauses = axis(1);
+const cells = (t, bot) => waits.map(w => pauses.map(p => { const g = t.grid.find(x => x.cell === [w, p, bot].join('/')); return g ? [g.bot, g.caller, g.nobody] : null; }));
+const grid = {
+  title: 'See the whole grid: ' + A.deepeval.grid.length + ' kinds of calls', waits: waits.map(w => s1(w) + ' s'), pauses: pauses.map(p => s1(p) + ' s'),
+  halves: [['keeps', 'The bot keeps talking for 3 seconds'], ['stops', 'The bot stops 0.8 seconds after the caller goes on']].map(([bot, title]) => ({ title, tools: [{ name: 'Our rule', cells: cells(A.ours, bot) }, { name: tool, cells: cells(A.deepeval, bot) }] })),
+  note: 'Down: how long the bot waits. Across: how long the caller pauses. Each cell has 5 calls, one per language. An empty cell means that the bot waits as long as the pause or longer, so there is no cut-in to judge.'
+};
 
 const results = {
-  protocol: { file: 'measure/protocol.json', sha256: protocolSha, date: DATE },
+  protocol: { file: 'measure/protocol.json', sha256: protocolSha, date: DATE, all: 'measure/RESULTS.md' },
   deviations: [
     'Part C has 28 recordings per language. Section 8 of our plan asked for 200. We knew this before the run: we had set a limit for the download.',
     'After the run we took two extra looks to understand the results: at the six wrong alarms of our rule, and at Smart Turn in the middle of speech. They changed no result and nothing was tuned.',
     'The rules of the analyser were not changed. There were no spare recordings for a second run.'
   ],
-  ruleCheck: { status: 'done', tool, blamed: hear.blamed },
+  method: [
+    'We looked at ' + P.clips.lookedAt + ' recordings of people who read sentences aloud, in English, German, French, Spanish and Polish. We kept ' + P.clips.kept + ', ' + S.partC.langs[0].phonePause.n + ' for each language. The other ' + P.clips.leftOut + ' were left out: ' + P.clips.reasons['no inner pause of 200 ms or more'] + ' had no pause of ' + s1(200) + ' seconds or more inside the sentence, ' + P.clips.reasons['pause only outside 20 to 90 percent'] + ' had one only near the start or the end, and ' + P.clips.reasons['same sentence as an earlier clip'] + ' repeated a sentence.',
+    'We made the pause in the sentence longer, with quiet sound from the same pause, and let another voice start inside it as the bot. So we know the right answer for every call. For the other ' + A.deepeval.controls.n + ' calls we used the same recordings, but the bot started only after the end.'
+  ],
+  ruleCheck: { status: 'done', tool, blamed: hear.blamed, caller: de.caller, n: de.n },
   parts: {
     partA: {
       status: 'done', date: DATE, title: 'Who gets the blame?',
       question: 'When a bot jumps into a pause, does a test tool give the cut-in to the bot, to the caller, or to nobody?',
+      finding: 'In all ' + de.n + ' calls the bot cut in. DeepEval blamed the caller in ' + de.caller + ' and the bot in ' + de.bot + '. In ' + de.nobody + ' it reported no interruption.',
       plan: '', summary: [
-        'We made ' + de.n + ' calls from real recorded sentences in five languages. In each call a bot starts to talk in the middle of the caller’s sentence. The real DeepEval package (' + tool.replace('DeepEval ', 'version ') + ', default settings) gave the interruption to the caller in ' + of(de.caller, de.n) + ' calls, to the bot in ' + of(de.bot, de.n) + ', and to nobody in ' + of(de.nobody, de.n) + '.',
-        'Our rule gave ' + of(own.bot, own.n) + ' to the bot and missed ' + own.nobody + '. We knew before the run that it must miss these ' + byDesign + '.',
-        'In ' + A.deepeval.controls.n + ' other calls the bot waited until the sentence was finished. Here DeepEval was better: ' + A.deepeval.controls.n + ' calls, no false alarm. Our rule gave ' + of(A.ours.controls.bot, A.ours.controls.n) + ' false alarms.',
+        'We made ' + de.n + ' calls from real recorded sentences in five languages. In each call a bot starts to talk in the middle of the caller’s sentence. Then our rule and the real DeepEval package (' + tool.replace('DeepEval ', 'version ') + ', default settings) judged the same calls.',
+        'Our rule missed ' + own.nobody + ' of ' + own.n + '. We knew before the run that it must miss these ' + byDesign + '. It has no result that blames the caller, so it can never do that.',
+        'DeepEval was better in the other ' + A.deepeval.controls.n + ' calls, where the bot waited until the sentence was finished: no false alarm. Our rule gave ' + alarms(A.ours) + '.',
         'These numbers describe the grid we chose, not how often it happens in real calls.'
       ],
-      tables: [
-        { caption: 'Who gets the cut-in? Clean sound', columns: ['Given to', 'Our rule', tool],
-          rows: [blameRow('The bot', t => of(t.cutins.bot, t.cutins.n)), blameRow('The caller', t => of(t.cutins.caller, t.cutins.n)), blameRow('Nobody', t => of(t.cutins.nobody, t.cutins.n)), blameRow('False alarms in the other calls', t => of(t.controls.bot + t.controls.caller + t.controls.both, t.controls.n))], note: 'Our rule has no result that blames the caller, so it can never do that.' },
-        gridTable('keeps', 'The whole grid, first half: the bot keeps talking for 3 seconds'),
-        gridTable('stops', 'The whole grid, second half: the bot stops 0.8 seconds after the caller goes on')
-      ],
+      chart, grid, tables: [],
       notes: [
         'DeepEval follows its own published rules. It does not promise to find a bot that jumps into a pause.',
-        'DeepEval blamed the caller mostly when both talked at the same time for 1 second or more: ' + of(longCaller, longAll) + ' calls in the ' + long.length + ' rows of the first half where the caller goes on 0.9 to 1.5 seconds after the bot start.',
+        'DeepEval blamed the caller mostly when both talked at the same time for 1 second or more: ' + of(longCaller, longAll) + ' calls in the ' + long.length + ' kinds of calls where the bot keeps talking and the caller goes on 0.9 to 1.5 seconds after the bot start. We chose this group after the run.',
         'Our ' + byDesign + ' misses are all calls with a pause of 4 seconds and a wait of 0.5 or 0.6 seconds. The bot had finished before the caller went on, or the caller went on more than 3 seconds after the bot start. Our rule calls that a normal reply.'
       ]
     },
     partB: {
       status: 'done', date: DATE, title: 'Is our ruler straight?', pass: S.pass,
       question: 'How often is our rule right, and how exact is the measured silence?',
+      finding: 'Not straight enough. Our rule did not reach the mark that we had set before the run.',
       plan: '', summary: [
-        'Our rule did not reach the mark we had set: precision and recall of at least 0.95 on clean sound and on phone sound. The upload is therefore marked “experimental”.',
+        'The mark was: precision and recall of at least 0.95 on clean sound and on phone sound. Because we did not reach it, the upload is marked “experimental”.',
         'Precision, the share of alarms that are real: ' + of(B.clean.tp, B.clean.tp + B.clean.fp) + ' (' + f3(B.clean.precision) + ') on clean sound and ' + of(B.phone.tp, B.phone.tp + B.phone.fp) + ' (' + f3(B.phone.precision) + ') on phone sound.',
         'Recall, the share of cut-ins found: ' + of(B.clean.tp, B.clean.cutins) + ' (' + f3(B.clean.recall) + ') on both. The rule found all ' + B.clean.reachable.n + ' cut-ins that it can find. The other ' + byDesign + ' are outside its reach, so 0.95 was not possible. We knew that before the run and did not change the mark.',
         'The measured silence was wrong by ' + B.clean.silence.medianAbs + ' ms in the middle case on clean sound and ' + B.phone.silence.medianAbs + ' ms on phone sound. In 95 percent of the calls the error was at most ' + B.clean.silence.p95Abs + ' and ' + B.phone.silence.p95Abs + ' ms.'
@@ -91,14 +113,15 @@ const results = {
     partC: {
       status: 'partly run', date: DATE, title: 'Does a smart detector solve it?',
       question: 'How often does a model that listens for the end of a turn take a pause for the end?',
+      finding: 'Not in this small test. Smart Turn v3.2 took ' + of(C.all.phonePause.finished, C.all.phonePause.n) + ' pauses inside a sentence for the end.',
       plan: '', summary: [
-        'On phone sound, Smart Turn v3.2 took ' + of(C.all.phonePause.finished, C.all.phonePause.n) + ' pauses inside a sentence for the end (' + pc(C.all.phonePause.share) + ', 95 percent interval ' + range(C.all.phonePause.interval) + '). It heard the sentence up to 0.2 seconds after the pause began.',
+        of(C.all.phonePause.finished, C.all.phonePause.n) + ' is ' + pc(C.all.phonePause.share) + ', with a 95 percent interval from ' + range(C.all.phonePause.interval) + '. The model heard each sentence, in phone sound, up to 0.2 seconds after the pause began.',
         'It recognised ' + of(C.all.phoneEnd.finished, C.all.phoneEnd.n) + ' real ends (' + pc(C.all.phoneEnd.share) + ').',
         'This is a small version of the plan: 28 recordings per language, not 200.'
       ],
       tables: [{
         caption: '“Finished”, says the model. Phone sound', columns: ['Language', 'At a pause', '95 percent interval', 'At the real end'],
-        rows: C.langs.map(l => [NAME[l.lang], of(l.phonePause.finished, l.phonePause.n), range(l.phonePause.interval) + ' percent', of(l.phoneEnd.finished, l.phoneEnd.n)]),
+        rows: C.langs.map(l => [NAME[l.lang], of(l.phonePause.finished, l.phonePause.n), range(l.phonePause.interval) + ' %', of(l.phoneEnd.finished, l.phoneEnd.n)]),
         note: 'As recorded, without phone sound: ' + of(C.all.recordedPause.finished, C.all.recordedPause.n) + ' pauses and ' + of(C.all.recordedEnd.finished, C.all.recordedEnd.n) + ' real ends.'
       }],
       notes: [
@@ -116,7 +139,7 @@ Object.values(results.parts).forEach(p => { if (p.plan === '') delete p.plan; })
 const file = path.join(root, 'data-results.js'), old = fs.readFileSync(file, 'utf8'), MARK = '  /* Written by measure/write-results.js from measure/raw. Do not edit by hand. */\n';
 const from = old.indexOf(MARK), to = old.indexOf('  /* Documented silence settings.');
 if (from < 0 || to < from) throw new Error('data-results.js has another form');
-const body = JSON.stringify(results, null, 2).slice(2, -2).replace(/^( *)"(\w+)":/gm, '$1$2:').replace(/\[\n\s+("[^"\n]{0,60}",?\s+)+\]/g, m => m.replace(/\s*\n\s*/g, ' ').replace('[ ', '[').replace(' ]', ']'));
+const body = JSON.stringify(results, null, 2).slice(2, -2).replace(/^( *)"(\w+)":/gm, '$1$2:').replace(/\[\n\s+("[^"\n]{0,60}",?\s+)+\]/g, m => m.replace(/\s*\n\s*/g, ' ').replace('[ ', '[').replace(' ]', ']')).replace(/\[\n\s+(\d+),\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2, $3]').replace(/\[\n\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2]').replace(/\[\n\s+((?:(?:null|\[[\d, ]+\]),?\s+)+)\]/g, (m, x) => '[' + x.trim().replace(/\s*\n\s*/g, ' ') + ']');
 fs.writeFileSync(file, old.slice(0, from) + MARK + body + ',\n\n' + old.slice(to));
 
 /* ---------- RESULTS.md ---------- */
@@ -148,17 +171,18 @@ All numbers come from the raw lines in \`raw/\`. \`score.js\` counts them, \`wri
 
 ## Part A: who gets the blame?
 
+- ${Ptab.partA.finding}
 ${Ptab.partA.summary.map(t => '- ' + t).join('\n')}
 
-${fromData(Ptab.partA.tables[0])}
+${fromData(blameTables[0])}
 
-${fromData(Ptab.partA.tables[1])}
+${fromData(blameTables[1])}
 
-${fromData(Ptab.partA.tables[2])}
+${fromData(blameTables[2])}
 
 - What DeepEval reported: ${types(A.deepeval.types)}. Events away from the true place: ${A.deepeval.misplaced}.
 - By the kind of bot: when the bot kept talking, DeepEval blamed the caller in ${of(A.deepeval.byBot[0].caller, A.deepeval.byBot[0].n)} and the bot in ${A.deepeval.byBot[0].bot}. When the bot stopped quickly, the caller in ${of(A.deepeval.byBot[1].caller, A.deepeval.byBot[1].n)} and the bot in ${A.deepeval.byBot[1].bot}.
-- ${Ptab.partA.notes[1]} We counted this group of rows after the run. It follows from DeepEval's published rules: a caller interrupts if the bot has been talking for more than 0.5 s and both then talk for 1 s or more.
+- ${Ptab.partA.notes[1]} It follows from DeepEval's published rules: a caller interrupts if the bot has been talking for more than 0.5 s and both then talk for 1 s or more.
 - By language, DeepEval blamed the caller in: ${A.deepeval.byLang.map(l => NAME[l.lang] + ' ' + of(l.caller, l.n)).join(', ')}.
 - Phone sound (extra): DeepEval gave ${AP.deepeval.cutins.caller} to the caller, ${AP.deepeval.cutins.bot} to the bot, ${AP.deepeval.cutins.nobody} to nobody, of ${AP.deepeval.cutins.n}, and ${of(AP.deepeval.controls.bot + AP.deepeval.controls.caller, AP.deepeval.controls.n)} false alarms. Our rule: ${of(AP.ours.cutins.bot, AP.ours.cutins.n)} to the bot, ${of(AP.ours.controls.bot, AP.ours.controls.n)} false alarms.
 - Our reading of the rules (\`commonrule.js\`, with the speech parts from our analyser) gave the same answer as the real package in ${of(A.reading.sameAsPackage, A.reading.n)} calls on clean sound and ${of(AP.reading.sameAsPackage, AP.reading.n)} on phone sound. On its own it gave ${A.reading.cutins.caller} cut-ins to the caller, ${A.reading.cutins.bot} to the bot, ${A.reading.cutins.both} to both, ${A.reading.cutins.nobody} to nobody, and ${of(A.reading.controls.bot + A.reading.controls.caller + A.reading.controls.both, A.reading.controls.n)} false alarms on clean sound. So it is close to the package, but not the same.

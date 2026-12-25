@@ -5,7 +5,7 @@
   const A = window.LMF, D = window.LMFLanes, R = window.LMF_RESULTS;
   const CALLS = {};
   window.LMF_CALLS.calls.forEach(c => { CALLS[c.id] = c; });
-  const MAX_MINUTES = 10, MAX_MB = 100, RATE = 48000;
+  const MAX_MINUTES = 10, MAX_MB = 100, RATE = 48000, LEAD = 2000;
 
   /* ---------- small helpers ---------- */
   const $ = id => document.getElementById(id);
@@ -299,7 +299,7 @@
       trial.state = 'talking';
       trial.pauses.push(trial.ms);
       b.textContent = 'Pause';
-      const text = trial.ms > LIMIT ? 'You paused for more than 10 seconds. That is longer than every setting here. ' + verdict(trial.ms)
+      const text = trial.ms > LIMIT ? 'You paused for more than ' + LIMIT / 1000 + ' seconds. That is longer than every setting here. ' + verdict(trial.ms)
         : 'You paused for ' + tenths(trial.ms) + ' seconds. ' + verdict(trial.ms);
       $('try-result').textContent = text;
       say(text);
@@ -312,7 +312,7 @@
       if (trial.state === 'pause') { cancelAnimationFrame(trial.frame); trialDraw(null); }
       const longest = Math.max(0, ...trial.pauses);
       text = !trial.pauses.length ? 'You finished without a pause. No setting would have cut in.'
-        : 'You finished. You paused ' + many(trial.pauses.length, 'time') + '. The longest pause was ' + (longest > LIMIT ? 'more than 10' : tenths(longest)) + ' seconds. ' + verdict(longest);
+        : 'You finished. You paused ' + many(trial.pauses.length, 'time') + '. The longest pause was ' + (longest > LIMIT ? 'more than ' + LIMIT / 1000 : tenths(longest)) + ' seconds. ' + verdict(longest);
       if (trial.pauses.length) trialDraw(longest, false);
       trial.state = 'idle';
       $('try-toggle').textContent = 'Start talking';
@@ -520,7 +520,7 @@
       const label = () => go.setAttribute('aria-label', go.textContent + ', ' + at);
       new MutationObserver(label).observe(go, { childList: true });
       label();
-      go.addEventListener('click', () => play({ button: go, buffer: S.buffer, gain: S.gain, from: Math.max(0, r.botStart - 2000), onTick: testTick, onEnd: testEnd }));
+      go.addEventListener('click', () => play({ button: go, buffer: S.buffer, gain: S.gain, from: Math.max(0, r.botStart - LEAD), onTick: testTick, onEnd: testEnd }));
       const pick = el('select', {}, ...Object.entries(CHOICE).map(([k, t]) => el('option', { value: k, selected: k === r.final }, t)));
       pick.setAttribute('aria-label', 'Your decision for the bot start at ' + at);
       const mark = el('span', { className: 'changed' });
@@ -708,29 +708,78 @@
   $('report-json').addEventListener('click', () => { if (needsCall()) return; save(fileName('json'), 'application/json', JSON.stringify(reportData(), null, 1) + '\n'); say('The data were saved as a file.'); });
 
   /* ================= 4. EVIDENCE ================= */
+  /* On a phone a table with many columns shows the name of each row above its numbers. The roles keep it a table for screen readers. */
   function dataTable(t) {
-    return el('div', { className: 'scroll' }, el('table', { className: 'plain' }, el('caption', {}, t.caption),
+    const table = el('table', { className: t.columns.length > 4 ? 'plain stack' : 'plain' }, el('caption', {}, t.caption),
       el('thead', {}, el('tr', {}, ...t.columns.map(c => el('th', { scope: 'col' }, c)))),
-      el('tbody', {}, ...t.rows.map(r => el('tr', {}, ...r.map((c, i) => i ? el('td', {}, c) : el('th', { scope: 'row' }, c)))))));
+      el('tbody', {}, ...t.rows.map(r => el('tr', {}, ...r.map((c, i) => i ? el('td', {}, c) : el('th', { scope: 'row' }, c))))));
+    if (t.columns.length > 4) {
+      table.style.setProperty('--cols', t.columns.length - 1);
+      table.setAttribute('role', 'table');
+      [['thead, tbody', 'rowgroup'], ['tr', 'row'], ['td', 'cell'], ['th[scope=col]', 'columnheader'], ['th[scope=row]', 'rowheader']].forEach(([s, r]) => all(s, table).forEach(n => n.setAttribute('role', r)));
+    }
+    return el('div', { className: 'scroll' }, table);
+  }
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const inWords = d => { const [y, m, n] = d.split('-').map(Number); return n + ' ' + MONTHS[m - 1] + ' ' + y; };       // 2026-12-26: 26 December 2026
+  const cited = r => el('p', {}, r.text + ' Source: ', el('a', { href: r.url }, r.source), '.');
+  const hidden = t => el('span', { className: 'unseen' }, t);
+  const WHO = ['bot', 'caller', 'nobody'];                                                        // the order of the numbers in a cell of the grid
+  /* The main result as a table with one bar for each number. The marks are those of the lanes: bot hatched, caller solid, silence empty. */
+  function blameChart(c) {
+    const cell = (who, n) => {
+      const bar = el('i', { className: 'bar ' + who });
+      bar.style.setProperty('--share', n / c.of);
+      return el('td', {}, el('span', { className: 'amount' }, n ? bar : null, el('b', {}, String(n))));
+    };
+    const row = r => el('tr', {}, el('th', { scope: 'row' }, r.label, r.hint ? el('span', { className: 'fine' }, r.hint) : null), ...r.n.map(n => cell(r.who, n)));
+    return el('div', { className: 'scroll' }, el('table', { className: 'blame' }, el('caption', {}, c.caption),
+      el('thead', {}, el('tr', {}, ...['Given to', ...c.tools].map(t => el('th', { scope: 'col' }, t)))),
+      el('tbody', {}, ...c.rows.map(row)), el('tbody', { className: 'other' }, row(c.other))));
+  }
+  function blameGrid(g) {
+    const marks = c => !c ? hidden('not judged') : el('span', { className: 'five' }, ...c.flatMap((n, i) => Array.from({ length: n }, () => el('i', { className: WHO[i] }))), hidden(c.map((n, i) => n ? WHO[i] + ' ' + n : '').filter(Boolean).join(', ')));
+    const one = t => el('div', { className: 'scroll' }, el('table', { className: 'grid' }, el('caption', {}, t.name),
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, hidden('Bot waits, caller pauses')), ...g.pauses.map(p => el('th', { scope: 'col' }, p)))),
+      el('tbody', {}, ...t.cells.map((r, i) => el('tr', {}, el('th', { scope: 'row' }, g.waits[i]), ...r.map(c => el('td', {}, marks(c))))))));
+    return el('details', { className: 'whole' }, el('summary', {}, g.title), el('p', { className: 'fine' }, g.note),
+      el('p', { className: 'key' }, ...WHO.map(w => el('span', {}, el('i', { className: w }), ' given to ' + (w === 'nobody' ? w : 'the ' + w)))),
+      ...g.halves.map(h => el('div', {}, el('h5', {}, h.title), el('div', { className: 'grids' }, ...h.tools.map(one)))));
   }
   function evidence() {
     const box = $('parts');
-    if (R.protocol) box.append(el('p', {}, 'The plan was fixed before the run: ' + R.protocol.file + ', ' + R.protocol.date + ', SHA-256 ', el('code', {}, R.protocol.sha256), '.'));
     Object.values(R.parts).forEach(p => {
-      const ran = p.status !== 'not run';
-      box.append(el('div', { className: 'part' }, el('h4', {}, p.title), el('p', {}, el('span', { className: 'tag' }, ran ? p.status[0].toUpperCase() + p.status.slice(1) + (p.date ? ', ' + p.date : '') : 'Not run yet'), ' ' + p.question), ...(ran ? p.summary.map(t => el('p', {}, t)) : [el('p', { className: 'fine' }, 'The plan: ' + p.plan)]),
+      const ran = p.status !== 'not run', tag = t => el('span', { className: 'tag' }, t);
+      box.append(el('div', { className: 'part' }, el('h4', {}, p.title),
+        el('p', { className: 'tags' }, tag(ran ? p.status[0].toUpperCase() + p.status.slice(1) + (p.date ? ', ' + inWords(p.date) : '') : 'Not run yet'), ' ', p.pass === false ? tag('Mark not reached') : null),
+        el('p', {}, p.question),
+        ran && p.finding ? el('p', { className: 'finding' }, p.finding) : null,
+        p.chart ? blameChart(p.chart) : null,
         ...p.tables.map(t => { const n = el('div', {}, dataTable(t)); if (t.note) n.append(el('p', { className: 'fine' }, t.note)); return n; }),
-        p.notes.length ? el('ul', {}, ...p.notes.map(t => el('li', {}, t))) : null));
+        ...(ran ? p.summary.map(t => el('p', {}, t)) : [el('p', { className: 'fine' }, 'The plan: ' + p.plan)]),
+        p.notes.length ? el('ul', {}, ...p.notes.map(t => el('li', {}, t))) : null,
+        p.grid ? blameGrid(p.grid) : null));
     });
-    if (R.deviations.length) box.append(el('h4', {}, 'What we did differently from the plan'), el('ul', {}, ...R.deviations.map(t => el('li', {}, t))));
-    $('rule-status').textContent = R.ruleCheck.status === 'done'
-      ? 'We ran the real package (' + R.ruleCheck.tool + ') on the call at the top of this page. It gives the interruption to ' + { caller: 'the caller', bot: 'the bot', nobody: 'nobody' }[R.ruleCheck.blamed] + '.'
+    if (R.protocol) {
+      box.append(el('div', { className: 'part' }, el('h4', {}, 'How we measured'), ...(R.method || []).map(t => el('p', {}, t)),
+        el('p', {}, 'The plan was fixed before the run, on ' + inWords(R.protocol.date) + ': ', el('a', { href: R.protocol.file }, R.protocol.file), '. All results, all misses and all wrong alarms: ', el('a', { href: R.protocol.all }, R.protocol.all), '.'),
+        el('p', { className: 'fine' }, 'SHA-256 of the plan: ', el('code', {}, R.protocol.sha256))));
+    }
+    if (R.deviations.length) box.append(el('div', { className: 'part' }, el('h4', {}, 'What we did differently from the plan'), el('ul', {}, ...R.deviations.map(t => el('li', {}, t)))));
+    $('rule-text').append(...R.rule.map(cited));
+    const c = R.ruleCheck;
+    $('rule-status').textContent = c.status === 'done'
+      ? 'We ran the real package (' + c.tool + ') on the call at the top of this page. It gives the interruption to ' + { caller: 'the caller', bot: 'the bot', nobody: 'nobody' }[c.blamed] + '.' + (c.n ? ' It does not do this in every call: in our measurement it blamed the caller in ' + c.caller + ' of ' + c.n + ' cut-ins.' : '')
       : 'This is our reading of the documentation. We have not run the real package yet. The sentence under the first call comes from our own version of these rules, computed on this page.';
-    $('settings-table').append(el('div', { className: 'scroll' }, el('table', { className: 'plain' }, el('caption', {}, 'Read on ' + R.settingsOpened),
+    $('settings-table').append(el('div', { className: 'scroll' }, el('table', { className: 'plain' }, el('caption', {}, 'Opened on ' + inWords(R.settingsOpened) + (R.settingsOpenedAgain ? ', and again on ' + inWords(R.settingsOpenedAgain) + ' with the same values' : '')),
       el('thead', {}, el('tr', {}, ...['Silence', 'Product', 'What the documentation says'].map(c => el('th', { scope: 'col' }, c)))),
       el('tbody', {}, ...R.settings.map(s => el('tr', {}, el('th', { scope: 'row' }, s.seconds + ' s'), el('td', {}, el('a', { href: s.url }, s.name)), el('td', {}, s.text)))))));
-    $('research').append(...R.research.map(r => el('p', {}, r.text + ' Source: ', el('a', { href: r.url }, r.source), '.')));
+    $('research').append(...R.research.map(cited));
+    $('limit-standard').append(...cited(R.standard).childNodes);
     $('rules-version').textContent = A.RULES;
+    /* Numbers inside sentences come from the constants that the page really uses. */
+    const live = { minutes: MAX_MINUTES, megabytes: MAX_MB, lead: LEAD / 1000, resume: A.P.resumeMs / 1000, step: A.P.hopMs, refuse: A.P.refuseDb };
+    all('[data-live]').forEach(n => { n.textContent = live[n.dataset.live]; });
   }
   function accuracy() {
     const b = R.parts.partB;

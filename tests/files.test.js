@@ -16,7 +16,7 @@ test('no outside code, no network calls, nothing stored', () => {
   assert.ok(!/ on[a-z]+="| style="/.test(html), 'inline code or style');
 });
 test('words we do not use', () => {
-  ['index.html', 'app.js', 'data-results.js', 'README.md', 'LICENCES.txt'].forEach(f => {
+  ['index.html', 'app.js', 'data-results.js', 'README.md', 'LICENCES.txt', 'measure/RESULTS.md'].forEach(f => {
     const t = read(f);
     assert.ok(!/\b(compliant|certified|co-designed|validated)\b/i.test(t), f);
     assert.ok(!/normal (people|speaker|person|user)/i.test(t), f);
@@ -30,4 +30,30 @@ test('results: every part has a state, and nothing has numbers before it was run
   Object.values(R.parts).filter(p => p.status === 'not run').forEach(p => assert.equal(p.summary.length + p.tables.length + p.notes.length, 0, p.title));
   R.settings.concat(R.research).forEach(s => assert.match(s.url, /^https:\/\//));
   assert.deepEqual(R.settings.map(s => s.seconds), [0.5, 0.6, 1.5, 3, 5]);
+});
+/* Every number that a visitor reads is computed on the page, comes from data-results.js, or is on this short list of names and scripts. */
+test('no number is typed into the page, except names and the script for a test call', () => {
+  const shown = html.slice(html.indexOf('<body>'), html.indexOf('<script src')).replace(/<!--.*?-->/gs, '').replace(/<table class="plain">.*?<\/table>/s, '')   // the script card: what to say and how long to be silent
+    .replace(/<span (?:data-live="\w+"|id="hear-length")>[^<]*<\/span>/g, '#').replace(/<span id="try-count">0\.0<\/span>/, '').replace(/<h3>\d\. /g, '<h3>').replace(/&nbsp;|<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const names = ['EN 301 549 V4.1.1', 'clause 6.4', 'Innovate for Inclusion 2', 'Kokoro-82M', 'DeepEval 4.3.7', 'DeepEval  4.3.7', 'Smart Turn v3.2', 'Apache 2.0', 'CC BY 4.0', 'BSD 2-Clause', 'Open Font License 1.1', 'MIT Licence, 2026'];
+  const rest = names.reduce((s, n) => s.split(n).join(''), shown);
+  assert.deepEqual(rest.match(/.{0,30}\d.{0,20}/g), null);
+});
+test('the chart and the grid on the page have the numbers that the counting script gives', () => {
+  const S = require('../measure/score.js').score(path.join(root, 'measure/raw')).partA.clean, A = globalThis.LMF_RESULTS.parts.partA, tools = [S.ours, S.deepeval];
+  A.chart.rows.forEach(r => assert.deepEqual(r.n, tools.map(t => t.cutins[r.who]), r.who));
+  tools.forEach((t, i) => assert.equal(A.chart.rows.reduce((n, r) => n + r.n[i], 0), A.chart.of));
+  assert.deepEqual(A.chart.other.n, tools.map(t => t.controls.bot + t.controls.caller + t.controls.both));
+  const sum = i => A.grid.halves.flatMap(h => h.tools[i].cells.flat()).filter(Boolean).reduce((s, c) => s.map((x, k) => x + c[k]), [0, 0, 0]);
+  tools.forEach((t, i) => assert.deepEqual(sum(i), [t.cutins.bot, t.cutins.caller, t.cutins.nobody]));
+  const cell = (half, tool, w, p) => A.grid.halves[half].tools[tool].cells[A.grid.waits.indexOf(w)][A.grid.pauses.indexOf(p)];
+  assert.deepEqual([cell(0, 1, '3 s', '4 s'), cell(1, 1, '0.6 s', '1 s'), cell(0, 0, '0.5 s', '4 s'), cell(0, 0, '3 s', '1 s')], [[0, 5, 0], [5, 0, 0], [0, 0, 5], null]);
+  const c = globalThis.LMF_RESULTS.ruleCheck;
+  assert.deepEqual([c.blamed, c.caller, c.n], ['caller', S.deepeval.cutins.caller, S.deepeval.cutins.n]);
+});
+test('outside claims have a link, and the licence has a name', () => {
+  const R = globalThis.LMF_RESULTS;
+  R.rule.concat(R.standard).forEach(s => assert.match(s.url, /^https:\/\//));
+  [R.protocol.file, R.protocol.all, 'LICENSE', 'LICENCES.txt'].forEach(f => assert.ok(fs.existsSync(path.join(root, f)), f));
+  assert.ok(read('LICENSE').startsWith('MIT License\n\nCopyright (c) 2026 Gennadiy Kozlov'));
 });

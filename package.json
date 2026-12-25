@@ -4,6 +4,7 @@
   "private": true,
   "description": "A free test for phone bots: it finds the moments when a bot jumps into a caller's pause.",
   "license": "MIT",
+  "author": "Gennadiy Kozlov",
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
     "test:page": "python -X utf8 tests/page.py"

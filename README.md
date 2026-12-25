@@ -15,7 +15,7 @@ The page has four sections:
 1. **Hear it.** A scripted call with one question.
 2. **Try it.** Press a button when you pause, and see which of five documented settings would have cut in.
 3. **Test a bot.** Three sample calls, or your own recording with two channels: the caller on one, the bot on the other. Up to 10 minutes and 100 MB. Then a table of every bot start, a "what would help" calculation, four other ways in to fill by hand, and a report to print or download.
-4. **Evidence.** Our measurements, the public rule we quote, the settings with links, published research, limits.
+4. **Evidence.** Our measurements with their weak points, the public rule we quote, the settings with links, published research, limits, licences.
 
 A recording stays in the browser. The page has a security rule (`connect-src 'none'`) that tells the browser to block connections from the page. Nothing is stored.
 
@@ -28,11 +28,12 @@ A recording stays in the browser. The page has a security rule (`connect-src 'no
 | `commonrule.js` | our reading of the interruption rules in DeepEval's documentation (docs v4.3.7); not DeepEval's code |
 | `lanes.js` | draws a call as two lanes |
 | `data-calls.js` | five scripted calls with synthetic voices, MP3 as base64 |
-| `data-results.js` | every number on the page that is not computed live; the measured part is written by `measure/write-results.js` |
+| `data-results.js` | every measured or quoted number on the page that is not computed live; the measured part is written by `measure/write-results.js` |
 | `fonts/` | Overpass, the typeface, with its licence |
 | `tests/` | tests for Node and for the page; `tests/page-check.json` is the last result of the page test |
 | `tools/` | makes the sample calls and checks them |
 | `measure/` | the measurement on real speech: the plan (`protocol.json`), the scripts, the raw lines, and all results in `RESULTS.md` |
+| `LICENSE`, `LICENCES.txt` | our licence (MIT), and the licences of other people's work |
 
 ## The rules
 
@@ -75,11 +76,35 @@ The page test opens the page from a file and over http on the same computer. It 
 Everything is in `measure/RESULTS.md`. The plan was committed before the run. In short:
 
 - 280 calls made from 140 recorded sentences in five languages: 140 where the bot jumps into a pause, 140 where it waits for the end.
+- In all 140 cut-ins the bot jumped in. DeepEval 4.3.7, the real package with its default settings, gave the interruption to the caller in 34, to the bot in 9, and to nobody in 97. It gave no wrong alarm in the 140 other calls.
 - **Our rule did not reach the mark we had set** (precision and recall of at least 0.95). It found 120 of 140 cut-ins. The other 20 are outside its reach, see limit 4. It gave 7 wrong alarms on clean sound, 6 of them in English recordings. So the upload is marked "experimental".
-- DeepEval 4.3.7, the real package with its default settings, gave the interruption to the caller in 34 of the 140 cut-ins, to the bot in 9, and to nobody in 97. It gave no wrong alarm in 140 calls.
 - Smart Turn v3.2 took 121 of 140 pauses inside a sentence for the end, on phone sound. This part is small: 28 recordings per language, not the planned 200.
 
 These numbers describe the grid we chose, not how often it happens in real calls.
+
+The sentence on the first screen, "A public rule for testing voice bots says: the caller interrupted", is true for that call: the real package gives the interruption to the caller and not to the bot (`measure/raw/deepeval-scripted.jsonl`).
+
+### Count the results again
+
+This needs only Node 22. It reads the raw lines in `measure/raw`.
+
+```
+node measure/score.js             all numbers as JSON
+node measure/write-results.js     writes data-results.js and measure/RESULTS.md again
+```
+
+### Run the measurement again
+
+This needs Python 3.10 with NumPy and ONNX Runtime, Node 22 and ffmpeg. Keep all downloads outside this folder. The steps, one after another:
+
+1. Fetch the speech clips (FLEURS, about 162 MB of sound, no account), one language at a time: `python -I -X utf8 measure/fetch-fleurs.py --out FLEURS --lang en_us --mb 34.4`. The other sizes: `de_de` 26.6, `fr_fr` 28.4, `es_419` 30.4, `pl_pl` 41.8.
+2. Choose the clips: `python -I -X utf8 measure/choose-clips.py --fleurs FLEURS --model silero_vad.onnx --out measure/clips.json`.
+3. Make the calls: `python -I -X utf8 measure/build-calls.py --fleurs FLEURS --sound SOUND --out measure/raw/calls.jsonl`. The random seed is in the plan, so the same calls come out.
+4. Our rule: `node measure/run-ours.js --calls measure/raw/calls.jsonl --sound SOUND --out measure/raw/ours.jsonl`.
+5. DeepEval 4.3.7, in its own virtual environment, and Smart Turn v3.2: the commands are at the end of `measure/RESULTS.md`.
+6. Write the results: `node measure/write-results.js`. The script checks some of its sentences against the numbers and stops if they no longer fit. Read the others yourself.
+
+Checksums of the models and of every script that was fixed before the run are in `measure/protocol.json`. A test fails if one of these files changes.
 
 ## Not checked
 
@@ -97,9 +122,13 @@ These numbers describe the grid we chose, not how often it happens in real calls
 5. A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.
 6. The settings in the table are product values, not operators' settings. We called no operator.
 7. No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.
-8. EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026.
-9. Other tools find interruptions too. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.
+8. EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026. On 26 December the [page of the European Commission](https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation) still named V3.2.1 as the latest cited version.
+9. Other tools find interruptions too, for example DeepEval. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.
 
 ## How it was made
 
-The code, the texts and the tests were written with an AI assistant (Claude, by Anthropic). The voices in the sample calls are synthetic. Licences are in `LICENCES.txt`.
+Claude, an AI tool by Anthropic, wrote most of the code, the texts and the tests, and ran the measurements. Gennadiy Kozlov chose the task, set the rules and is responsible for it. The voices in the sample calls are synthetic. The rule that finds a cut-in has no AI in it.
+
+## Licence
+
+Our own code and texts: MIT, see `LICENSE`. Copyright 2026 Gennadiy Kozlov. The licences of the typeface, the voices, the speech data and the tools are in `LICENCES.txt`. The speech clips and the models are not in this folder.

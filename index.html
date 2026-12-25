@@ -109,7 +109,7 @@
       <div class="own">
         <h4 id="file-name">Open your own recording</h4>
         <p><label class="file"><input type="file" id="file" class="unseen" accept="audio/*,video/mp4,video/webm,.wav,.mp3,.m4a,.ogg,.opus,.flac" aria-labelledby="file-name file-word" aria-describedby="file-help file-check"><span class="button" id="file-word">Choose a file</span></label></p>
-        <p id="file-help">Two channels: the caller on one, the bot on the other. Up to 10 minutes and 100 MB, in any format this browser can decode. The file stays in this browser. The page has no way to send it.</p>
+        <p id="file-help">Two channels: the caller on one, the bot on the other. Up to <span data-live="minutes">10</span> minutes and <span data-live="megabytes">100</span> MB, in any format this browser can decode. The file stays in this browser. The page has no way to send it.</p>
         <p id="file-check" class="fine"></p>
       </div>
       <p class="error" id="file-error" hidden></p>
@@ -141,7 +141,7 @@
   <div class="step" id="step-rows">
     <h3>2. Check each bot start</h3>
     <div>
-      <p>One row for each time the bot starts to speak. The rule fills in the last column. You have the last word: listen, and change it if the rule is wrong. The sound starts 2 seconds before the bot.</p>
+      <p>One row for each time the bot starts to speak. The rule fills in the last column. You have the last word: listen, and change it if the rule is wrong. The sound starts <span data-live="lead">2</span> seconds before the bot.</p>
       <div id="rows"></div>
     </div>
   </div>
@@ -232,11 +232,10 @@
   </div>
 
   <div class="step" id="rule">
-    <h3>The rule that blames the caller</h3>
+    <h3>The public rule we quote</h3>
     <div>
-      <p>DeepEval is an open tool for testing AI systems. It has two rules for interruptions in voice calls: one for the <a href="https://deepeval.com/docs/metrics-agent-interruption">bot</a> and one for the <a href="https://deepeval.com/docs/metrics-user-interruption">caller</a>.</p>
-      <p>Its documentation says that a caller’s line can interrupt only if it “starts while the agent has the floor”. The line then counts as an interruption by the caller if the caller stops within 1.5 seconds, or if both talk for 1 second or more.</p>
-      <p>So when a bot has started inside a pause, the caller who finishes the sentence can be the one who “interrupted”. The rule for the bot counts only two cases: the caller is already talking, or the caller starts again within half a second and the bot then stops quickly.</p>
+      <div id="rule-text"></div>
+      <p>So when a bot has started inside a pause, the caller who finishes the sentence can be the one who “interrupted”.</p>
       <p id="rule-status"></p>
     </div>
   </div>
@@ -268,12 +267,12 @@
         <li>It measures the bot’s timing. It does not measure whether the bot understands the speech.</li>
         <li>Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.</li>
         <li>A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.</li>
-        <li>If the bot finishes its sentence before the caller goes on, or the caller goes on more than 3 seconds after the bot start, the rule calls it a normal reply.</li>
+        <li>If the bot finishes its sentence before the caller goes on, or the caller goes on more than <span data-live="resume">3</span> seconds after the bot start, the rule calls it a normal reply.</li>
         <li>A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.</li>
         <li>The settings in the table are product values, not operators’ settings. We called no operator.</li>
         <li>No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.</li>
-        <li>EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026.</li>
-        <li>Other tools find interruptions too. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.</li>
+        <li id="limit-standard"></li>
+        <li>Other tools find interruptions too, for example <a href="#rule">DeepEval</a>. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.</li>
       </ol>
     </div>
   </div>
@@ -282,12 +281,12 @@
     <h3>How the rule works</h3>
     <div>
       <ol>
-        <li>Each channel is cut into speech and silence by its loudness, in steps of 10 milliseconds.</li>
+        <li>Each channel is cut into speech and silence by its loudness, in steps of <span data-live="step">10</span> milliseconds.</li>
         <li>The page looks at every moment when the bot starts to speak.</li>
         <li>The caller was speaking at that moment: “Spoke over the caller”.</li>
-        <li>The caller was silent and went on within 3 seconds, while the bot was still talking: “Cut in on a pause”.</li>
+        <li>The caller was silent and went on within <span data-live="resume">3</span> seconds, while the bot was still talking: “Cut in on a pause”.</li>
         <li>The caller did not go on: “Normal reply”.</li>
-        <li>If speech is less than 12 dB louder than the background, the page refuses to judge.</li>
+        <li>If speech is less than <span data-live="refuse">12</span> dB louder than the background, the page refuses to judge.</li>
       </ol>
       <p>It is fixed arithmetic with no AI in it. The same file gives the same answer every time. Version of the rules: <span id="rules-version"></span>.</p>
     </div>
@@ -303,22 +302,26 @@
   <div class="step">
     <h3>How this was made</h3>
     <div>
-      <p>This is an entry for Innovate for Inclusion 2, theme “Every voice heard”. The code, the texts and the tests were written with an AI assistant (Claude, by Anthropic). The voices in the sample calls are synthetic.</p>
+      <p>This is an entry for Innovate for Inclusion&nbsp;2, theme “Every voice heard”.</p>
+      <p>Claude, an AI tool by Anthropic, wrote most of the code, the texts and the tests, and ran the measurements. Gennadiy Kozlov chose the task, set the rules and is responsible for it.</p>
+      <p>The voices in the sample calls are synthetic. The rule that finds a cut-in has no AI in it.</p>
+      <h4>Licences</h4>
       <ul>
+        <li>Our own code and texts: MIT Licence. The text is in the file LICENSE.</li>
         <li>Sample voices: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0.</li>
         <li>Real speech for the measurements: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google, CC BY 4.0. The clips are not in this page.</li>
         <li>Speech detector used to choose the clips: <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, MIT.</li>
         <li>Tools in the measurements: <a href="https://github.com/confident-ai/deepeval">DeepEval</a> 4.3.7, Apache 2.0, and Smart Turn v3.2 from <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a>, BSD 2-Clause. They are not in this page.</li>
         <li>Typeface: <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>, SIL Open Font License 1.1.</li>
       </ul>
-      <p>All licences are in the file LICENCES.txt in this folder.</p>
+      <p>All licences of other people’s work are in the file LICENCES.txt in this folder.</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>Let Me Finish. Who interrupted whom? A free test for phone bots.</p>
+  <p>Let Me Finish. Who interrupted whom? A free test for phone bots. MIT Licence, 2026, Gennadiy Kozlov.</p>
 </footer>
 
 <p id="status" class="unseen" role="status" aria-live="polite"></p>

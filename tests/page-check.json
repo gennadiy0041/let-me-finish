@@ -1,6 +1,6 @@
 {
- "checks": 154,
- "passed": 154,
+ "checks": 174,
+ "passed": 174,
  "failed": [],
  "facts": {
   "browser": "Microsoft Edge 159.0.4402.78",
@@ -21,7 +21,7 @@
    "noisy.wav": "Not judged: too noisy. On the caller channel, speech is only 2 dB louder than the background. We need at least 12 dB. This can also happen when there is very little speech."
   },
   "nineMinuteFileSeconds": 0.4,
-  "tabStops": 63,
+  "tabStops": 69,
   "axe": "axe-core 4.14.0",
   "axeRuns": [
    {
@@ -41,7 +41,7 @@
       ]
      ]
     ],
-    "rulesPassed": 56
+    "rulesPassed": 57
    },
    {
     "width": 1440,
@@ -60,31 +60,36 @@
       ]
      ]
     ],
-    "rulesPassed": 56
+    "rulesPassed": 57
    }
   ],
   "lanesEndAtPx": {
    "320x568": 546,
    "390x700": 565,
    "768x1024": 458,
+   "1024x768": 566,
    "1440x900": 590
   },
   "lowestTextContrast": {
    "320": [
     5.33,
-    706
+    636
    ],
    "390": [
     5.33,
-    706
+    636
    ],
    "768": [
     5.33,
-    706
+    636
+   ],
+   "1024": [
+    5.33,
+    620
    ],
    "1440": [
     5.33,
-    690
+    620
    ]
   },
   "colourContrast": {
@@ -215,6 +220,21 @@
   "a percentage from 20 bot starts on",
   "long recording: some lines first, then all",
   "details: no errors in the console",
+  "chart: the numbers of the results file",
+  "chart: all bars have the same scale",
+  "evidence: the three parts in order",
+  "evidence: Who gets the blame?",
+  "evidence: Is our ruler straight?",
+  "evidence: Does a smart detector solve it?",
+  "evidence: the grid sentence, the missed mark and the plan",
+  "evidence: the exact text about people with speech disabilities",
+  "evidence: how this was made",
+  "evidence: settings, research, rule and the state of the standard",
+  "evidence: every outside claim has its link",
+  "evidence: links inside the page and the folder have a target",
+  "numbers inside sentences are those the page uses",
+  "grid: one mark for each call",
+  "evidence: no errors in the console",
   "filled results are shown",
   "a failed pass mark marks the upload as experimental",
   "without a run of the real package, the rule is marked as our reading",
@@ -252,6 +272,11 @@
   "768 px: no text is cut off",
   "768 px: buttons and fields are at least 44 by 44 px",
   "768 px: text contrast at least 4.5",
+  "1024 x 768: heading, line, button and lanes fit on the first screen",
+  "1024 px: no sideways scrolling",
+  "1024 px: no text is cut off",
+  "1024 px: buttons and fields are at least 44 by 44 px",
+  "1024 px: text contrast at least 4.5",
   "1440 x 900: heading, line, button and lanes fit on the first screen",
   "1440 px: no sideways scrolling",
   "1440 px: no text is cut off",

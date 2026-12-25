@@ -22,9 +22,10 @@ All numbers come from the raw lines in `raw/`. `score.js` counts them, `write-re
 
 ## Part A: who gets the blame?
 
-- We made 140 calls from real recorded sentences in five languages. In each call a bot starts to talk in the middle of the caller’s sentence. The real DeepEval package (version 4.3.7, default settings) gave the interruption to the caller in 34 of 140 calls, to the bot in 9 of 140, and to nobody in 97 of 140.
-- Our rule gave 120 of 140 to the bot and missed 20. We knew before the run that it must miss these 20.
-- In 140 other calls the bot waited until the sentence was finished. Here DeepEval was better: 140 calls, no false alarm. Our rule gave 6 of 140 false alarms.
+- In all 140 calls the bot cut in. DeepEval blamed the caller in 34 and the bot in 9. In 97 it reported no interruption.
+- We made 140 calls from real recorded sentences in five languages. In each call a bot starts to talk in the middle of the caller’s sentence. Then our rule and the real DeepEval package (version 4.3.7, default settings) judged the same calls.
+- Our rule missed 20 of 140. We knew before the run that it must miss these 20. It has no result that blames the caller, so it can never do that.
+- DeepEval was better in the other 140 calls, where the bot waited until the sentence was finished: no false alarm. Our rule gave 6.
 - These numbers describe the grid we chose, not how often it happens in real calls.
 
 **Who gets the cut-in? Clean sound**
@@ -82,7 +83,7 @@ Our rule has no result that blames the caller, so it can never do that.
 
 - What DeepEval reported: 30 × User Interruption, talk over; 9 × Agent Interruption, false start; 4 × User Interruption, false start. Events away from the true place: 0.
 - By the kind of bot: when the bot kept talking, DeepEval blamed the caller in 32 of 70 and the bot in 0. When the bot stopped quickly, the caller in 2 of 70 and the bot in 9.
-- DeepEval blamed the caller mostly when both talked at the same time for 1 second or more: 28 of 30 calls in the 6 rows of the first half where the caller goes on 0.9 to 1.5 seconds after the bot start. We counted this group of rows after the run. It follows from DeepEval's published rules: a caller interrupts if the bot has been talking for more than 0.5 s and both then talk for 1 s or more.
+- DeepEval blamed the caller mostly when both talked at the same time for 1 second or more: 28 of 30 calls in the 6 kinds of calls where the bot keeps talking and the caller goes on 0.9 to 1.5 seconds after the bot start. We chose this group after the run. It follows from DeepEval's published rules: a caller interrupts if the bot has been talking for more than 0.5 s and both then talk for 1 s or more.
 - By language, DeepEval blamed the caller in: English 6 of 28, German 6 of 28, French 6 of 28, Spanish 8 of 28, Polish 8 of 28.
 - Phone sound (extra): DeepEval gave 33 to the caller, 9 to the bot, 98 to nobody, of 140, and 0 of 140 false alarms. Our rule: 120 of 140 to the bot, 4 of 140 false alarms.
 - Our reading of the rules (`commonrule.js`, with the speech parts from our analyser) gave the same answer as the real package in 264 of 280 calls on clean sound and 267 of 280 on phone sound. On its own it gave 35 cut-ins to the caller, 15 to the bot, 1 to both, 89 to nobody, and 3 of 140 false alarms on clean sound. So it is close to the package, but not the same.
