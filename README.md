@@ -1,0 +1,95 @@
+# Let Me Finish
+
+"Who interrupted whom?" A free test for phone bots.
+
+Phone bots decide that you have finished when you go silent for a moment. Then they start to talk, even if you only looked for a number. This page finds those moments in a recorded call. It shows how long the caller had been silent, and what a longer wait would change.
+
+Made for the contest Innovate for Inclusion 2, theme "Every voice heard".
+
+## Open it
+
+Open `index.html` with a double-click. There is nothing to install and no server. After loading, the page works without a network. It needs a current browser.
+
+The page has four sections:
+
+1. **Hear it.** A scripted call with one question.
+2. **Try it.** Press a button when you pause, and see which of five documented settings would have cut in.
+3. **Test a bot.** Three sample calls, or your own recording with two channels: the caller on one, the bot on the other. Up to 10 minutes and 100 MB. Then a table of every bot start, a "what would help" calculation, four other ways in to fill by hand, and a report to print or download.
+4. **Evidence.** Our measurements, the public rule we quote, the settings with links, published research, limits.
+
+A recording stays in the browser. The page has a security rule (`connect-src 'none'`) that tells the browser to block connections from the page. Nothing is stored.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `index.html`, `style.css`, `app.js` | the page |
+| `analyser.js` | the rules that find a cut-in; the same file runs in the page and in Node |
+| `commonrule.js` | our reading of the interruption rules in DeepEval's documentation (docs v4.3.7); not DeepEval's code |
+| `lanes.js` | draws a call as two lanes |
+| `data-calls.js` | five scripted calls with synthetic voices, MP3 as base64 |
+| `data-results.js` | every number on the page that is not computed live; the top of the file says how to fill in a result |
+| `fonts/` | Overpass, the typeface, with its licence |
+| `tests/` | tests for Node and for the page; `tests/page-check.json` is the last result of the page test |
+| `tools/` | makes the sample calls and checks them |
+| `measure/` | chooses the real speech clips for the measurement |
+
+## The rules
+
+Version 1.0. Fixed arithmetic, no AI. Each channel is judged at the sample rate of the decoded sound: a WAV file keeps its own rate, other files are decoded at 48 kHz.
+
+1. Level: a 20 ms window every 10 ms, mean removed, power in dB.
+2. Background: the 10th percentile of the levels, not below -75 dB.
+3. Speech threshold: the highest of background + 8 dB, -50 dB, and the 98th percentile - 35 dB. The "off" threshold is 3 dB lower.
+4. Speech starts after 3 steps above the threshold. It ends after 180 ms below the "off" threshold, dated back to the first quiet step. Parts under 80 ms are dropped.
+5. Echo: a step is ignored if the other channel is more than 20 dB louder at that moment.
+6. Quality: the 98th minus the 10th percentile. Under 12 dB the page refuses to judge. From 12 to 20 dB it judges with a warning.
+7. Bot turns: bot speech less than 1 s apart is one turn, unless the caller finished saying something in between.
+8. Each bot start gets one result:
+   - "Spoke over the caller": the caller had been speaking for at least 100 ms and still was.
+   - "Cut in on a pause": the caller was silent, and went on within 3 s while the bot was still talking.
+   - "Opening line": the caller had not spoken yet.
+   - "Asked again before the caller spoke": the bot had spoken last.
+   - "Normal reply": everything else.
+9. Pauses inside a turn: gaps of 200 ms or more in the caller's speech. A gap is not counted when a bot turn ends inside it, or when the caller only made a sound during a bot turn that was not a cut-in.
+10. "Bot waits T": a pause of T or longer is a cut-in. Starts over the caller stay in the count at every T, because a longer wait is not known to help there. Extra silence is T minus the wait the bot has now (the median of its normal replies).
+11. "Wait longer only after the first cut-in": the current wait until the first cut-in, then T.
+
+The tester can change every result. Changed rows are marked in the table and in the report.
+
+If you change a rule, change `RULES` in `analyser.js` too.
+
+## Tests
+
+```
+npm test
+python -X utf8 tests/page.py --work DIR --axe PATH/axe.min.js --shots DIR
+```
+
+The first needs only Node 22. The second needs Python with Playwright and NumPy, Microsoft Edge, and ffmpeg. `--axe` and `--shots` can be left out. axe-core is not part of this folder. `DIR` should be outside this folder.
+
+The page test opens the page from a file and over http on the same computer. It clicks through all sections, checks the texts, uses the keyboard only, tries files that must be refused, checks sizes, contrast, large text, reduced motion, high contrast mode and printing, and makes sure that nothing is requested after loading.
+
+## Not checked
+
+- No person with a speech disability has tested this yet. We did not imitate anyone's speech.
+- No screen reader was used. NVDA was not on the computer. The page test checks names, roles, headings and live messages by script only.
+- Only Microsoft Edge was used. Firefox, Safari and real phones were not tried. Phone sizes were tested as window sizes.
+- An automatic check is not proof of conformity.
+- The measurements on real speech have their own state on the Evidence page. "Not run yet" means not run.
+
+## Limits
+
+1. It measures the bot's timing. It does not measure whether the bot understands the speech.
+2. Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.
+3. A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.
+4. If the bot finishes its sentence before the caller goes on, the rule calls it a normal reply.
+5. A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.
+6. The settings in the table are product values, not operators' settings. We called no operator.
+7. No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.
+8. EN 301 549 V4.1.1 was not yet cited in the Official Journal on 23 December 2026.
+9. Other tools find interruptions too. Our difference is the rule for pauses, use without code or upload, and the check of the other ways in.
+
+## How it was made
+
+The code, the texts and the tests were written with an AI assistant (Claude, by Anthropic). The voices in the sample calls are synthetic. Licences are in `LICENCES.txt`.

@@ -1,0 +1,45 @@
+LICENCES OF "LET ME FINISH"
+
+1. OUR OWN CODE AND TEXTS: MIT Licence
+
+Copyright (c) 2026 the author of Let Me Finish
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+2. IN THIS FOLDER, MADE BY OTHERS
+
+Overpass typeface (fonts/overpass.woff2, and the same file as text inside fonts/overpass.css)
+  Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
+  SIL Open Font License 1.1. Full text: fonts/OFL.txt
+
+
+3. USED TO MAKE THE SAMPLE CALLS, NOT IN THIS FOLDER
+
+Kokoro-82M voice model, voices af_heart and am_michael
+  https://huggingface.co/hexgrad/Kokoro-82M
+  Apache License 2.0 (weights)
+  The sound in data-calls.js was made with this model from our own script. The voices are synthetic.
+The programs that ran the model (kokoro-onnx, ONNX Runtime, phonemizer, ffmpeg) have their own licences. They are not in this folder.
+
+
+4. USED FOR THE MEASUREMENTS, NOT IN THIS FOLDER
+
+FLEURS, test split, by Google
+  https://huggingface.co/datasets/google/fleurs
+  Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  A. Conneau and others: "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech", 2022, https://arxiv.org/abs/2205.12446
+  measure/clips.json lists the file names and the speech times we measured. The recordings are not in this folder.
+Silero VAD
+  https://github.com/snakers4/silero-vad
+  MIT Licence. Used to choose the clips.
+
+
+5. QUOTED, NOT COPIED
+
+DeepEval, by Confident AI (https://github.com/confident-ai/deepeval), Apache License 2.0
+  commonrule.js follows the rules in its public documentation (docs v4.3.7). It has none of DeepEval's code.
