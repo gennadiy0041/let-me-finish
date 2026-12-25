@@ -1,0 +1,134 @@
+{
+ "title": "Let Me Finish: plan of the measurement, fixed before the first full run",
+ "date": "2026-12-26",
+ "from": "Section 8 of the product spec of 25 December 2026. Section 8 is written out here in full. Nothing in this file is changed after the run. Every difference goes into RESULTS.md.",
+ "seed": 20261225,
+ "clips": {
+  "source": "google/fleurs, test split, CC BY 4.0, languages en_us, de_de, fr_fr, es_419, pl_pl. People read sentences aloud. No known speech disabilities.",
+  "rule": "Archive order, one clip per sentence. A clip is kept if Silero VAD finds at least 1 s of speech, then an inner pause of at least 200 ms between 20 and 90 percent of the speech, then at least 1 s of speech.",
+  "lookedAt": 305,
+  "kept": 140,
+  "leftOut": 165,
+  "reasons": {
+   "no inner pause of 200 ms or more": 141,
+   "pause only outside 20 to 90 percent": 7,
+   "same sentence as an earlier clip": 17
+  },
+  "perLanguage": {
+   "en_us": "28 of 80",
+   "de_de": "28 of 35",
+   "fr_fr": "28 of 52",
+   "es_419": "28 of 49",
+   "pl_pl": "28 of 89"
+  },
+  "changedBefore": "The first try of the clip rule kept Silero's 30 ms of padding on each side of a speech part. That made the 200 ms rule a 260 ms rule and kept 69 of 184 clips. The padding was switched off after we saw this number and before any measurement."
+ },
+ "calls": {
+  "cells": "28 cells times 5 languages, one new clip per call. Wait 0.5 or 0.6 s with a pause of 1, 1.5, 2, 3 or 4 s; wait 1.5 s with a pause of 2, 3 or 4 s; wait 3 s with a pause of 4 s. Each with a bot that keeps talking for 3 s, and with a bot that stops 0.8 s after the caller goes on.",
+  "order": "The seed decides which clip goes into which cell.",
+  "caller": "Left channel. The clip from 0.3 s before the first to 0.3 s after the last speech part. The chosen pause is made exactly as long as the cell says. The new quiet sound comes from the same pause: its quietest stretch (120 ms shorter than the pause, 100 to 300 ms long), in pieces of two thirds of that length, joined with 10 ms fades. If the recorded pause is longer than the cell asks, the middle is shortened. Before and after the clip comes the same quiet sound.",
+  "bot": "Right channel. A piece of a clip from another speaker, cut to length, and digital silence around it. FLEURS has no speaker names, so the other speaker is always of the other gender, and speaks the same language if there is such a clip. For German there is none, so the bot is a woman speaking another language. Clips are used more than once for the bot, the least used first. The piece starts where a speech part starts, has no gap over 0.4 s, and ends inside speech.",
+  "level": "The speech of both voices is set to -26 dBFS, a usual level for tests of telephone speech.",
+  "truth": "Known from construction. Speech parts come from Silero VAD in steps of 32 ms. Wait = from the end of the caller's speech part to the start of the bot. Every one of the 140 bot starts is a cut-in.",
+  "controls": "140 more calls with the same caller sound and the same bot sound. The bot starts only after the whole sentence, with the wait of the cell. Truth: no cut-in.",
+  "oneBotStartPerCall": true,
+  "versions": {
+   "clean": "16 kHz, 16 bit",
+   "phone": "8 kHz (low-pass at 3.6 kHz), G.711 A-law, both channels",
+   "phone-20db": "as phone, with steady white noise on the caller channel, 20 dB below the caller's speech, added before G.711",
+   "phone-10db": "the same with 10 dB"
+  }
+ },
+ "partA": {
+  "question": "Who gets the blame?",
+  "tools": [
+   "our rule: analyser.js",
+   "DeepEval, Agent Interruption and User Interruption, default settings, deterministic mode, the real package",
+   "extra: commonrule.js, our reading of DeepEval's documentation, on the speech parts that our analyser finds"
+  ],
+  "input": "The whole call as one stereo WAV file, caller left, bot right.",
+  "main": "The clean version.",
+  "extra": "The phone version in the same way.",
+  "count": "A cut-in is given to the bot, to the caller, to both or to nobody. DeepEval: to the bot if Agent Interruption reports an event in this call, to the caller if User Interruption reports one. Events that are more than 0.5 s away from the true place are counted separately. Ours: to the bot if the bot start within 250 ms of the true one is 'cut in on a pause' or 'spoke over the caller'. Our rule has no result that blames the caller, so it can never do that.",
+  "controls": "Any interruption reported in a control call is a false alarm.",
+  "report": "The whole grid, and this sentence: These numbers describe the grid we chose, not how often it happens in real calls.",
+  "scripted": "The five calls of the page (data-calls.js), decoded with ffmpeg, also go through the real package. The result for 'hear-hurried' decides the sentence on screen 1: if only the caller gets an interruption, 'the caller interrupted'; if nobody does, 'does not count this against the bot'; in any other case the sentence is removed.",
+  "package": {
+   "name": "deepeval",
+   "version": "4.3.7",
+   "wheelSha256": "7d06af2c3ca832ed81409c95c5276c14f8b0d98781662863479cc655684152fa",
+   "python": "3.10.9, own virtual environment",
+   "keys": "none",
+   "statistics": "off (DEEPEVAL_TELEMETRY_OPT_OUT=YES); the script also blocks every network connection of its own process"
+  }
+ },
+ "partB": {
+  "question": "Is our ruler straight?",
+  "input": "The same 280 calls in the four versions.",
+  "measures": {
+   "precision": "Cut-ins found that are real, of all bot starts called a cut-in.",
+   "recall": "Cut-ins found, of all 140. A refused call counts as not found.",
+   "recallWithinReach": "Cut-ins found, of the 120 that the rule can find (see knownBeforeTheRun). With a 95 percent Wilson interval.",
+   "silence": "Measured silence before the bot start minus the true wait: median and 95th percentile of the size of the error, over all judged calls where the bot start was found. 'Spoke over the caller' counts as a measured silence of 0.",
+   "pause": "Extra: length of the measured pause minus the true pause, in the cut-in calls.",
+   "refused": "How often the analyser refuses to judge, and how often it warns."
+  },
+  "passMark": "Precision and recall of at least 0.95 on clean and on phone. Recall means all 140 cut-ins. If it is not reached, the page says so next to the result and the upload is marked 'experimental'."
+ },
+ "partC": {
+  "question": "Does a smart detector solve it?",
+  "condition": "Only when parts A and B are finished.",
+  "clips": "The plan asks for 200 clips per language. The download the owner allowed (about 170 MB, 164.0 MB used) gives only 28 per language, the same 140 clips. So this part is a small version, and the page must say 'partly run'.",
+  "model": "Smart Turn v3.2 CPU with Pipecat's own feature file, both from the Pipecat repository, commit 7d96b511273d93a84ba1a1c762a89ea3a70477e1, BSD 2-Clause.",
+  "input": "The recording from its start to the chosen pause plus 200 ms, and to the end of speech plus 200 ms (or to the end of the file if that comes first; counted). As recorded, and in phone sound at -26 dBFS. Nothing is cut out or glued.",
+  "main": "Share of inner pauses judged finished (result over 0.5), phone sound, per language, with a 95 percent Wilson interval.",
+  "second": "Share of real ends judged finished.",
+  "say": "This repeats in four more languages what the asr-age-gap study did in English (75.6 to 81.6 percent). Some pauses are natural ends of a clause, where a listener might also think that the speaker had finished."
+ },
+ "knownBeforeTheRun": [
+  "In 20 of the 140 cut-in calls our rule must fail. In 10 the bot has finished before the caller goes on (wait 0.5 or 0.6 s, pause 4 s, bot talks 3 s). In 10 the caller goes on more than 3 s after the bot start (the same waits and pause, bot stops 0.8 s after the caller goes on). Our rule calls all of these a normal reply. They stay in the grid and count as our misses.",
+  "So recall can be at most 120 of 140 = 0.857, and the pass mark of 0.95 cannot be reached. We saw this before the run and did not change the mark. We also report recall within reach (120 calls), because it shows how well the rule does its own job. It does not replace the pass mark.",
+  "The spec does not say how long the second bot may talk. We read it as written: it always stops 0.8 s after the caller goes on, so it can talk for up to 4.3 s.",
+  "Silero VAD marks the true times, and DeepEval also uses Silero VAD for the caller channel. Our analyser uses loudness only. This can favour DeepEval in timing.",
+  "The put-in quiet sound varies a little less in loudness than the recorded quiet sound, so the calls are a little easier than real rooms. The noise in the noisy versions is steady. Real background sound changes and will be harder.",
+  "In 6 of 28 English clips the speech is less than 15 dB louder than its own pause.",
+  "All 28 German and all 28 Polish callers are men."
+ ],
+ "dryRun": {
+  "clips": "Five clips that are not in the measurement (left out because the pause lies too near the start or the end): 2 English, 1 German, 1 French, 1 Spanish. For Smart Turn 3 English, 1 German, 1 French.",
+  "why": "To find crashes in the scripts.",
+  "changed": "The way quiet sound is put into the pause. The first version used pieces of 40 ms. It varied less in loudness than the recorded sound (English, clips outside the measurement: 3.4 dB against 10.2 dB between the 10th and the 95th percentile), so the calls would have been too easy. The analyser was not changed. DeepEval was not changed.",
+  "scriptedCalls": "The five calls of the page were not run through DeepEval before this file was committed."
+ },
+ "rulesOfTheRun": [
+  "One heavy process at a time.",
+  "If the analyser has a bug, it is not tuned on these clips. The bug is written down. If a fix is really needed, fresh clips are used.",
+  "No headline is written before the results. A part that is not run is called 'not run'.",
+  "score.js counts everything from the raw lines and is fixed here. The script that writes the texts for the page and RESULTS.md is written after the run and takes its numbers only from score.js."
+ ],
+ "models": {
+  "silero_vad.onnx (v6.2.1, MIT)": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3",
+  "smart-turn-v3.2-cpu.onnx": "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f",
+  "_whisper_features.py": "139b047d10dee42ad5b4894489012e515a882d8f5e2bffe8ad27b30728fc9968"
+ },
+ "programs": {
+  "python": "3.10.9",
+  "numpy": "2.2.6",
+  "onnxruntime": "1.23.2",
+  "node": "22.17.1",
+  "ffmpeg": "7.1.1"
+ },
+ "sha256": {
+  "analyser.js": "809bc7ab296d7e50d911e479888f6abcf0d8371fd4ac6c53ff266359606b77eb",
+  "commonrule.js": "6b40f758724af9778276d6cac49bd85f7f441790677b89884644e89e5574c951",
+  "data-calls.js": "327c387e5b7a9640d8e0f00d6e01ace4ac9ba6dcf00b8a4dee7581f9b6419522",
+  "measure/clips.json": "be9d6a1931d8a3199bd447aee183a97842afdc7e8b8c24ecd77f7e75c90dccca",
+  "measure/fetch-fleurs.py": "4275a612d0b1555d5b790a36ef58bc9b2d05d3cc16fa87bdc5d0a9efb4bed613",
+  "measure/choose-clips.py": "897c1c9b4b4523bd573741f66d67806ccb82ec84823dffdd18ef5d3530656cad",
+  "measure/build-calls.py": "fb3948a21ae3ad80997094c339a8728da7aff074e8fbde6a587c31c0bab1fbb9",
+  "measure/run-ours.js": "a611b6ed93b55d832bf554a32a10fbe29b83ed7b97067891089af5e6f635b577",
+  "measure/run-deepeval.py": "620eadaaa834cb84051509b42500ff217f9d245be07df2de4eccaeba2968ef29",
+  "measure/run-smartturn.py": "d313e8f415ac117248405ace07a445bd246a25f7667adc288a48b6a368e11263",
+  "measure/score.js": "0bc1899356545e7c6e96aa9de8a72944ec94d922b3d51b63d96b7ae27ee2529b"
+ }
+}
