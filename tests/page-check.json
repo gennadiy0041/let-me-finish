@@ -21,7 +21,7 @@
    "noisy.wav": "Not judged: too noisy. On the caller channel, speech is only 2 dB louder than the background. We need at least 12 dB. This can also happen when there is very little speech."
   },
   "nineMinuteFileSeconds": 0.4,
-  "tabStops": 61,
+  "tabStops": 63,
   "axe": "axe-core 4.14.0",
   "axeRuns": [
    {
@@ -72,19 +72,19 @@
   "lowestTextContrast": {
    "320": [
     5.33,
-    440
+    706
    ],
    "390": [
     5.33,
-    440
+    706
    ],
    "768": [
     5.33,
-    440
+    706
    ],
    "1440": [
     5.33,
-    424
+    690
    ]
   },
   "colourContrast": {
@@ -125,7 +125,7 @@
   "file: status message says the question is ready",
   "file: focus stays on Play",
   "file: answer with the measured silence",
-  "file: the public rule is marked as our reading",
+  "file: the public rule, from the run of the real package",
   "file: one cut-in mark",
   "file: price of the patient bot",
   "file: no cut-in mark for the patient bot",
@@ -147,7 +147,7 @@
   "http: status message says the question is ready",
   "http: focus stays on Play",
   "http: answer with the measured silence",
-  "http: the public rule is marked as our reading",
+  "http: the public rule, from the run of the real package",
   "http: one cut-in mark",
   "http: price of the patient bot",
   "http: no cut-in mark for the patient bot",
@@ -217,7 +217,7 @@
   "details: no errors in the console",
   "filled results are shown",
   "a failed pass mark marks the upload as experimental",
-  "the sentence changes when the real package has been run",
+  "without a run of the real package, the rule is marked as our reading",
   "filled results at 390 px: no sideways scrolling",
   "the skip link is first",
   "Tab reaches every control once",

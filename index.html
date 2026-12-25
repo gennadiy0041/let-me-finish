@@ -268,7 +268,7 @@
         <li>It measures the bot’s timing. It does not measure whether the bot understands the speech.</li>
         <li>Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.</li>
         <li>A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.</li>
-        <li>If the bot finishes its sentence before the caller goes on, the rule calls it a normal reply.</li>
+        <li>If the bot finishes its sentence before the caller goes on, or the caller goes on more than 3 seconds after the bot start, the rule calls it a normal reply.</li>
         <li>A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.</li>
         <li>The settings in the table are product values, not operators’ settings. We called no operator.</li>
         <li>No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.</li>
@@ -308,6 +308,7 @@
         <li>Sample voices: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0.</li>
         <li>Real speech for the measurements: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google, CC BY 4.0. The clips are not in this page.</li>
         <li>Speech detector used to choose the clips: <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, MIT.</li>
+        <li>Tools in the measurements: <a href="https://github.com/confident-ai/deepeval">DeepEval</a> 4.3.7, Apache 2.0, and Smart Turn v3.2 from <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a>, BSD 2-Clause. They are not in this page.</li>
         <li>Typeface: <a href="https://github.com/RedHatOfficial/Overpass">Overpass</a>, SIL Open Font License 1.1.</li>
       </ul>
       <p>All licences are in the file LICENCES.txt in this folder.</p>

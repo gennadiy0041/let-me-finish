@@ -28,11 +28,11 @@ A recording stays in the browser. The page has a security rule (`connect-src 'no
 | `commonrule.js` | our reading of the interruption rules in DeepEval's documentation (docs v4.3.7); not DeepEval's code |
 | `lanes.js` | draws a call as two lanes |
 | `data-calls.js` | five scripted calls with synthetic voices, MP3 as base64 |
-| `data-results.js` | every number on the page that is not computed live; the top of the file says how to fill in a result |
+| `data-results.js` | every number on the page that is not computed live; the measured part is written by `measure/write-results.js` |
 | `fonts/` | Overpass, the typeface, with its licence |
 | `tests/` | tests for Node and for the page; `tests/page-check.json` is the last result of the page test |
 | `tools/` | makes the sample calls and checks them |
-| `measure/` | chooses the real speech clips for the measurement |
+| `measure/` | the measurement on real speech: the plan (`protocol.json`), the scripts, the raw lines, and all results in `RESULTS.md` |
 
 ## The rules
 
@@ -70,20 +70,30 @@ The first needs only Node 22. The second needs Python with Playwright and NumPy,
 
 The page test opens the page from a file and over http on the same computer. It clicks through all sections, checks the texts, uses the keyboard only, tries files that must be refused, checks sizes, contrast, large text, reduced motion, high contrast mode and printing, and makes sure that nothing is requested after loading.
 
+## Measured on real speech
+
+Everything is in `measure/RESULTS.md`. The plan was committed before the run. In short:
+
+- 280 calls made from 140 recorded sentences in five languages: 140 where the bot jumps into a pause, 140 where it waits for the end.
+- **Our rule did not reach the mark we had set** (precision and recall of at least 0.95). It found 120 of 140 cut-ins. The other 20 are outside its reach, see limit 4. It gave 7 wrong alarms on clean sound, 6 of them in English recordings. So the upload is marked "experimental".
+- DeepEval 4.3.7, the real package with its default settings, gave the interruption to the caller in 34 of the 140 cut-ins, to the bot in 9, and to nobody in 97. It gave no wrong alarm in 140 calls.
+- Smart Turn v3.2 took 121 of 140 pauses inside a sentence for the end, on phone sound. This part is small: 28 recordings per language, not the planned 200.
+
+These numbers describe the grid we chose, not how often it happens in real calls.
+
 ## Not checked
 
 - No person with a speech disability has tested this yet. We did not imitate anyone's speech.
 - No screen reader was used. NVDA was not on the computer. The page test checks names, roles, headings and live messages by script only.
 - Only Microsoft Edge was used. Firefox, Safari and real phones were not tried. Phone sizes were tested as window sizes.
 - An automatic check is not proof of conformity.
-- The measurements on real speech have their own state on the Evidence page. "Not run yet" means not run.
 
 ## Limits
 
 1. It measures the bot's timing. It does not measure whether the bot understands the speech.
 2. Our test speech is from people reading sentences, without known speech disabilities. It does not represent stuttering, dysarthria or speech after a stroke.
 3. A caller who gives up after a cut-in is not detected in a free recording. Use the script with known pauses.
-4. If the bot finishes its sentence before the caller goes on, the rule calls it a normal reply.
+4. If the bot finishes its sentence before the caller goes on, or the caller goes on more than 3 seconds after the bot start, the rule calls it a normal reply.
 5. A caller who interrupts the bot on purpose soon after it starts can look like a cut-in. The tester decides.
 6. The settings in the table are product values, not operators' settings. We called no operator.
 7. No law we found sets a number of seconds. A cut-in is a quality problem, not proof of a breach.

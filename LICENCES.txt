@@ -36,7 +36,13 @@ FLEURS, test split, by Google
   measure/clips.json lists the file names and the speech times we measured. The recordings are not in this folder.
 Silero VAD
   https://github.com/snakers4/silero-vad
-  MIT Licence. Used to choose the clips.
+  MIT Licence. Used to choose the clips and to mark the true speech times. DeepEval uses the same model file.
+DeepEval 4.3.7, by Confident AI
+  https://github.com/confident-ai/deepeval
+  Apache License 2.0. The real package judged our calls (part A).
+Smart Turn v3.2 CPU model and Pipecat's feature file (_whisper_features.py), by Daily
+  https://github.com/pipecat-ai/pipecat
+  BSD 2-Clause Licence. Parts of the feature file come from Hugging Face Transformers, Apache License 2.0. Used in part C.
 
 
 5. QUOTED, NOT COPIED

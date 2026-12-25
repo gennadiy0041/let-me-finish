@@ -147,7 +147,7 @@ def main():
             pg.click('[data-answer=caller]')
             ans = text(pg, '#hear-answer')
             check(ans.startswith('The bot spoke after 0.6 seconds of silence, while the caller was in the middle of a sentence. We call that a cut-in.'), mode + ': answer with the measured silence', ans)
-            check('as we read it, says: the caller interrupted. See the rule' in ans, mode + ': the public rule is marked as our reading', ans)
+            check('A public rule for testing voice bots says: the caller interrupted. See the rule' in ans and 'DeepEval 4.3.7' in text(pg, '#rule-status'), mode + ': the public rule, from the run of the real package', ans)
             check(pg.locator('#hear-lanes .mark').count() == 1, mode + ': one cut-in mark')
             pg.click('#hear-patient')
             pg.wait_for_selector('#hear-price:not([hidden])', timeout=30000)
@@ -295,15 +295,15 @@ def main():
         check(pg.log == [], 'details: no errors in the console', pg.log)
         pg.context.close()
 
-        # ---------- results filled in later: made-up numbers, only in this test ----------
+        # ---------- other results: made-up numbers, only in this test ----------
         def fake(route):
             s = open(ROOT + '/data-results.js', encoding='utf-8').read()
-            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'done',tool:'TEST 0.0',blamed:'caller'};LMF_RESULTS.protocol={file:'measure/protocol.json',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
+            route.fulfill(content_type='text/javascript', body=s + "\nLMF_RESULTS.ruleCheck={status:'not run',tool:null,blamed:null};['partA','partC'].forEach(k=>{LMF_RESULTS.parts[k].tables=[];});LMF_RESULTS.protocol={file:'measure/protocol.json',sha256:'ab'.repeat(32),date:'2026-12-27'};LMF_RESULTS.deviations=['TEST'];Object.assign(LMF_RESULTS.parts.partB,{status:'done',date:'2026-12-27',pass:false,summary:['TEST 1 of 2.'],tables:[{caption:'TEST',columns:['A','B'],rows:[['x','1']],note:'TEST note'}],notes:['TEST weak']});")
         ctx = br.new_context(viewport=dict(width=390, height=800)); pg = ctx.new_page(); pg.route('**/data-results.js', fake); pg.goto(urls['http']); pg.wait_for_selector('html[data-ready=yes]')
-        check('Done, 2026-12-27' in text(pg, '#parts') and pg.locator('#parts table').count() == 1 and 'TEST weak' in text(pg, '#parts') and 'TEST 0.0' in text(pg, '#rule-status'), 'filled results are shown')
+        check('Done, 2026-12-27' in text(pg, '#parts') and pg.locator('#parts table').count() == 1 and 'TEST weak' in text(pg, '#parts') and 'We have not run the real package yet' in text(pg, '#rule-status'), 'filled results are shown')
         check(text(pg, '#file-check').startswith('Experimental'), 'a failed pass mark marks the upload as experimental')
         pg.click('#hear-skip'); pg.click('[data-answer=bot]')
-        check('A public rule for testing voice bots says: the caller interrupted.' in text(pg, '#hear-answer'), 'the sentence changes when the real package has been run')
+        check('A public rule for testing voice bots, as we read it, says: the caller interrupted.' in text(pg, '#hear-answer'), 'without a run of the real package, the rule is marked as our reading')
         check(pg.evaluate(WIDE)['out'] == [], 'filled results at 390 px: no sideways scrolling', pg.evaluate(WIDE))
         ctx.close()
 

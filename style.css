@@ -207,6 +207,8 @@ footer { padding-block: 5rem 3rem; }
   button.main { min-width: 8.6rem; padding-inline: .6rem; }
   .controls { column-gap: .6rem; }
 }
+/* Our result tables have up to five narrow columns. */
+@container (max-width: 30rem) { #parts th, #parts td { padding-right: .6rem; } }
 /* The table of bot starts becomes cards. */
 @container (max-width: 52rem) {
   .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
