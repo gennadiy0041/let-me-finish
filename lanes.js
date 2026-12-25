@@ -180,7 +180,8 @@
       /* the cut-in: one line through both lanes, and a flag on the axis */
       flags.forEach(function (f) {
         var c = f.cut ? '--cut' : '--ink';
-        s.push('<g class="mark">' + vline(f.x, top - 3 * u, y2 + bar, 2.5, c) +
+        /* a light edge, because the line can cross a solid caller block */
+        s.push('<g class="mark">' + vline(f.x, top - 3 * u, y1, 6, '--bg') + vline(f.x, top - 3 * u, y2 + bar, 2.5, c) +
           '<rect x="' + n1(f.from) + '" y="' + n1(y1 + 0.5) + '" width="' + n1(f.w) + '" height="' + n1(axis - 1) + '" fill="var(' + c + ')"/>' +
           '<text x="' + n1(f.from + 1.2 + 6 * u) + '" y="' + n1((y1 + y2) / 2 + small * 0.35) + '" font-size="' + n1(small) + '" font-weight="700" fill="var(--bg)">' + esc(f.txt) + '</text></g>');
       });
