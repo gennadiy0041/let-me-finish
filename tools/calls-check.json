@@ -1,8 +1,8 @@
 {
  "checkedWith": "Microsoft Edge 159.0.4402.78",
  "analyser": [
-  "ref/analyser.js",
-  "ref/commonrule.js"
+  "analyser.js",
+  "commonrule.js"
  ],
  "notTested": "Firefox and Safari are not on this computer.",
  "transcripts": "models--Systran--faster-whisper-small.en",
@@ -63,10 +63,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 52,
+       "loudDb": -17,
        "verdict": "ok"
       }
      },
@@ -88,8 +90,7 @@
       2010,
       460
      ],
-     "commonRuleBlames": [
-      "caller",
+     "commonRuleRecords": [
       "caller"
      ]
     },
@@ -98,10 +99,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 52,
+       "loudDb": -17,
        "verdict": "ok"
       }
      },
@@ -123,8 +126,7 @@
       2010,
       460
      ],
-     "commonRuleBlames": [
-      "caller",
+     "commonRuleRecords": [
       "caller"
      ]
     },
@@ -133,10 +135,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 52,
+       "loudDb": -17,
        "verdict": "ok"
       }
      },
@@ -158,8 +162,7 @@
       2010,
       460
      ],
-     "commonRuleBlames": [
-      "caller",
+     "commonRuleRecords": [
       "caller"
      ]
     }
@@ -219,10 +222,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -244,17 +249,19 @@
       2010,
       450
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "44100": {
      "cutIns": 0,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -276,17 +283,19 @@
       2010,
       450
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "24000": {
      "cutIns": 0,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -308,7 +317,7 @@
       2010,
       450
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     }
    }
   },
@@ -366,10 +375,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -403,7 +414,7 @@
       2000,
       500
      ],
-     "commonRuleBlames": [
+     "commonRuleRecords": [
       "caller"
      ]
     },
@@ -412,10 +423,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -449,7 +462,7 @@
       2000,
       500
      ],
-     "commonRuleBlames": [
+     "commonRuleRecords": [
       "caller"
      ]
     },
@@ -458,10 +471,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -495,7 +510,7 @@
       2000,
       500
      ],
-     "commonRuleBlames": [
+     "commonRuleRecords": [
       "caller"
      ]
     }
@@ -555,10 +570,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -592,17 +609,19 @@
       2000,
       520
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "44100": {
      "cutIns": 1,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -636,17 +655,19 @@
       2000,
       520
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "24000": {
      "cutIns": 1,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -18,
        "verdict": "ok"
       }
      },
@@ -680,7 +701,7 @@
       2000,
       520
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     }
    }
   },
@@ -738,10 +759,12 @@
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -769,17 +792,19 @@
       2000,
       500
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "44100": {
      "cutIns": 0,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -807,17 +832,19 @@
       2000,
       500
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     },
     "24000": {
      "cutIns": 0,
      "quality": {
       "caller": {
        "rangeDb": 42,
+       "loudDb": -20,
        "verdict": "ok"
       },
       "bot": {
        "rangeDb": 51,
+       "loudDb": -19,
        "verdict": "ok"
       }
      },
@@ -845,7 +872,7 @@
       2000,
       500
      ],
-     "commonRuleBlames": []
+     "commonRuleRecords": []
     }
    }
   }

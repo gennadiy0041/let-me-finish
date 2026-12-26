@@ -240,7 +240,7 @@
       url: 'https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live-how-to' },
     { seconds: 0.6, name: 'Amazon Lex V2', text: 'Silence timeout of 600 ms by default.',
       url: 'https://docs.aws.amazon.com/lexv2/latest/dg/session-attribs-speech.html' },
-    { seconds: 1.5, name: 'Copilot Studio voice', text: 'Utterance end timeout of 1,500 ms by default, 3,000 ms at most.',
+    { seconds: 1.5, name: 'Copilot Studio, basic voice', text: 'Utterance end timeout of 1,500 ms by default, 3,000 ms at most.',
       url: 'https://learn.microsoft.com/en-us/microsoft-copilot-studio/voice-configuration' },
     { seconds: 3, name: 'Pipecat with Smart Turn', text: 'Asks a model after 200 ms of silence. Ends the turn after 3 s, whatever the model says.',
       url: 'https://docs.pipecat.ai/api-reference/server/utilities/turn-detection/smart-turn-overview' },

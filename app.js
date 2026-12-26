@@ -21,6 +21,9 @@
     return n;
   }
   function show(node, on) { node.hidden = !on; }
+  /* On the web GitHub shows these files in a readable way. In a downloaded folder they are next to the page. */
+  const fileLink = f => location.protocol === 'file:' ? f : 'https://github.com/gennadiy0041/let-me-finish/blob/main/' + f;
+  document.querySelectorAll('a[data-file]').forEach(a => { a.href = fileLink(a.dataset.file); });
   /* The one live region. It is emptied first, so that the same sentence is read again. */
   let sayTimer = 0;
   function say(text, wait) {
@@ -952,7 +955,7 @@
     });
     if (R.protocol) {
       box.append(el('div', { className: 'part' }, el('h4', {}, 'How we measured'), ...(R.method || []).map(t => el('p', {}, t)),
-        el('p', {}, 'The plan was fixed before the run, on ' + inWords(R.protocol.date) + ': ', el('a', { href: R.protocol.file }, R.protocol.file), '. All results, all misses and all wrong alarms: ', el('a', { href: R.protocol.all }, R.protocol.all), '.'),
+        el('p', {}, 'The plan was fixed before the run, on ' + inWords(R.protocol.date) + ': ', el('a', { href: fileLink(R.protocol.file) }, R.protocol.file), '. All results, all misses and all wrong alarms: ', el('a', { href: fileLink(R.protocol.all) }, R.protocol.all), '.'),
         el('p', { className: 'fine' }, 'SHA-256 of the plan: ', el('code', {}, R.protocol.sha256))));
     }
     if (R.deviations.length) box.append(el('div', { className: 'part' }, el('h4', {}, 'What we did differently from the plan'), el('ul', {}, ...R.deviations.map(t => el('li', {}, t)))));

@@ -283,6 +283,7 @@ ${table(['Language', 'Pause judged finished, phone sound', '95 percent interval'
 
 ${results.deviations.map(t => '- ' + t).join('\n')}
 - The spec does not say how long the second kind of bot may talk. We read it as written: it always stops 0.8 s after the caller goes on, so it talks for up to 4.3 s. This was in the plan before the run.
+- The plan, and earlier versions of this page, speak of whose fault a cut-in is. DeepEval records who interrupted, not whose fault it is, so we changed the word in the page and in this file. No number changed.
 - The counting script was fixed before the run. The script that writes these sentences was written after it.
 
 ## What these numbers do not show

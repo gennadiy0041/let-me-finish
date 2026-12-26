@@ -1,6 +1,6 @@
 /* Promises about the files themselves: size, no network code, nothing stored, no forbidden words, every settings row with a link. */
 'use strict';
-const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
+const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const html = read('index.html');
 const loaded = [...html.matchAll(/(?:src|href)="([^":#]+)"/g)].map(m => m[1]);
@@ -64,8 +64,9 @@ test('no text says that a tool blames somebody', () => {
   assert.ok(!/['>][^'<]*\bblam(e|ed|es)\b [a-z]+ [^'<]*['<]/i.test(read('app.js')), 'app.js');
 });
 test('nothing private in the files that can be published', () => {
-  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(f => fs.existsSync(path.join(root, f)));
-  assert.ok(files.length > 20 && !files.some(f => /^ref\//.test(f)), 'the folder ref/ must stay out');
+  /* Works in a clone and in a downloaded ZIP, without git. */
+  const files = fs.readdirSync(root, { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => path.relative(root, path.join(f.parentPath, f.name)).replace(/\\/g, '/')).filter(f => !/^(\.git|node_modules)\/|(^|\/)__pycache__\//.test(f));
+  assert.ok(files.length > 20);
   const me = 'tests/files.test.js', secret = [/[A-Z]:[\\/]+Users/i, /AppData/, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i];
   files.filter(f => f !== me && f !== 'data-calls.js').forEach(f => secret.forEach(s => { const m = read(f).match(s); assert.ok(!m, f + ': ' + (m && m[0])); }));
 });

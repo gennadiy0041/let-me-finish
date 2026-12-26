@@ -8,6 +8,7 @@ MIT Licence. Copyright (c) 2026 Gennadiy Kozlov. Full text: the file LICENSE in 
 2. IN THIS FOLDER, MADE BY OTHERS
 
 Nothing. The page has no typeface, picture, sound or program made by others. It uses a typeface that is already on your computer. The voices in data-calls.js come from the model named in section 3.
+Earlier versions in the history of this repository contain the Overpass typeface, SIL Open Font License 1.1, with its licence next to it in fonts/OFL.txt.
 
 
 3. USED TO MAKE THE SAMPLE CALLS, NOT IN THIS FOLDER
@@ -20,9 +21,12 @@ Programs that ran the model on our computer. None of them is in this folder:
   kokoro-onnx 0.6.1, MIT Licence, https://github.com/thewh1teagle/kokoro-onnx
   ONNX Runtime 1.23.2, MIT Licence, https://github.com/microsoft/onnxruntime
   phonemizer 3.6.0, GNU General Public License v3 or later, https://github.com/bootphon/phonemizer
-  espeakng-loader 0.2.4, https://github.com/thewh1teagle/espeakng-loader. The package names no licence. It loads eSpeak NG, GNU General Public License v3 or later, https://github.com/espeak-ng/espeak-ng
+  espeakng-loader 0.2.4, https://github.com/thewh1teagle/espeakng-loader. MIT Licence in its repository (the 0.2.4 package itself names no licence). It loads eSpeak NG, GNU General Public License v3 or later, https://github.com/espeak-ng/espeak-ng
   NumPy 2.2.6, BSD 3-Clause Licence, https://numpy.org
   ffmpeg 7.1.1, GNU General Public License v3 or later in the build we used, https://ffmpeg.org
+
+faster-whisper with its small.en model, by SYSTRAN, MIT Licence, https://github.com/SYSTRAN/faster-whisper
+  It wrote down the sample calls, so that we could check the words (tools/calls-check.json).
 
 
 4. USED FOR THE MEASUREMENTS, NOT IN THIS FOLDER
@@ -31,7 +35,7 @@ FLEURS, test split, by Google
   https://huggingface.co/datasets/google/fleurs
   Creative Commons Attribution 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
   A. Conneau and others: "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech", 2022, https://arxiv.org/abs/2205.12446
-  measure/clips.json lists the file names and the speech times we measured. The recordings are not in this folder.
+  measure/clips.json lists the file names, the sentence numbers and the speaker's gender from FLEURS, and the speech times we measured. The recordings are not in this folder.
 Silero VAD
   https://github.com/snakers4/silero-vad
   MIT Licence. Used to choose the clips and to mark the true speech times. DeepEval uses the same model file.

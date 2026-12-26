@@ -22,8 +22,8 @@
    "twelve-minutes.mp3": "This recording is 12.0 minutes long. The limit is 10 minutes. “Hurried bot (0.6 s)” is still open below.",
    "noisy.wav": "Not judged: too noisy. On the caller channel, speech is only 2 dB louder than the background. We need at least 12 dB. This can also happen when there is very little speech."
   },
-  "nineMinuteFileSeconds": 0.7,
-  "tabStops": 69,
+  "nineMinuteFileSeconds": 0.5,
+  "tabStops": 73,
   "axe": "axe-core 4.14.0",
   "axeRuns": [
    {
@@ -75,23 +75,23 @@
   "lowestTextContrast": {
    "320": [
     5.33,
-    674
+    682
    ],
    "390": [
     5.33,
-    674
+    682
    ],
    "768": [
     5.33,
-    674
+    682
    ],
    "1024": [
     5.33,
-    658
+    666
    ],
    "1440": [
     5.33,
-    658
+    666
    ]
   },
   "colourContrast": {

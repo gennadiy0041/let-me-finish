@@ -39,7 +39,10 @@
     </div>
     <div class="lanes" id="hear-lanes" role="img" aria-label="Time line of the call. It is being measured."></div>
     <div class="slot" id="hear-slot">
-      <p class="fine" id="hear-idle">Captions appear here while the call plays. Scripted call, synthetic voices.</p>
+      <div id="hear-idle">
+        <p class="also">For teams that release phone bots. People who stutter, or who need a moment to find a number, get cut off. This test is experimental: people with speech disabilities have not tried it yet.</p>
+        <p class="fine">Captions appear here while the call plays. Scripted call, synthetic voices.</p>
+      </div>
       <div class="captions" id="hear-captions" hidden>
         <p><b>Caller</b> <span id="cap-caller"></span></p>
         <p><b>Bot</b> <span id="cap-bot"></span></p>
@@ -339,21 +342,22 @@
       <p>The voices in the sample calls are synthetic. The rule that finds a cut-in has no AI in it.</p>
       <h4>Licences</h4>
       <ul>
-        <li>Our own code and texts: MIT Licence. The text is in the file LICENSE.</li>
+        <li>Our own code and texts: MIT Licence, in the file <a data-file="LICENSE" href="LICENSE">LICENSE</a>.</li>
         <li>Sample voices: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0.</li>
         <li>Real speech for the measurements: <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google, CC BY 4.0. The clips are not in this page.</li>
         <li>Speech detector used to choose the clips: <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>, MIT.</li>
         <li>Tools in the measurements: <a href="https://github.com/confident-ai/deepeval">DeepEval</a> 4.3.7, Apache 2.0, and Smart Turn v3.2 from <a href="https://github.com/pipecat-ai/pipecat">Pipecat</a>, BSD 2-Clause. They are not in this page.</li>
-        <li>The page uses a typeface that is already on your computer. No typeface, picture or program by others is in this folder.</li>
+        <li>The page uses a typeface that is already on your computer. It has no typeface, picture or program by others.</li>
       </ul>
-      <p>All licences of other people’s work are in the file LICENCES.txt in this folder.</p>
+      <p>All licences of other people’s work are in the file <a data-file="LICENCES.txt" href="LICENCES.txt">LICENCES.txt</a>.</p>
+      <p>The code, the plan and the raw numbers are <a href="https://github.com/gennadiy0041/let-me-finish">in the repository on GitHub</a>.</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>Let Me Finish. Who interrupted whom? A free test for phone bots. MIT Licence, 2026, Gennadiy Kozlov.</p>
+  <p>Let Me Finish. Who interrupted whom? A free test for phone bots. MIT Licence, 2026, Gennadiy Kozlov. <a href="https://github.com/gennadiy0041/let-me-finish">Code and measurements</a></p>
 </footer>
 
 <p id="status" class="unseen" role="status" aria-live="polite"></p>

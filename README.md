@@ -10,6 +10,8 @@ It is for the teams that release phone bots, and for the organisations that want
 
 **Open the page: https://gennadiy0041.github.io/let-me-finish/**
 
+Film, 4 minutes: https://youtu.be/8ab_8c7XRfE
+
 ## Open it
 
 Use the address above, or download this folder and open `index.html` with a double-click. There is nothing to install and no server. After loading, the page works without a network. It needs a current browser.
@@ -154,5 +156,3 @@ Claude, an AI tool by Anthropic, wrote most of the code, the texts and the tests
 ## Licence
 
 Our own code and texts: MIT, see `LICENSE`. Copyright 2026 Gennadiy Kozlov. The licences of the voices, the speech data and the tools are in `LICENCES.txt`. The speech clips and the models are not in this folder.
-
-To pass the project on, use `git archive --format zip --output OUT.zip HEAD`. It takes only the files of the project. A copy of the whole folder can contain private notes.

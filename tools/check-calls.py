@@ -101,7 +101,7 @@ def main():
     a = p.parse_args()
     src = open(os.path.join(ROOT, 'data-calls.js'), encoding='utf-8').read()
     doc = json.loads(src[src.index('LMF_CALLS = ') + 12:].rstrip().rstrip(';'))
-    scripts = [next(f for f in (os.path.join(ROOT, n), os.path.join(ROOT, 'ref', n)) if os.path.exists(f)) for n in ('analyser.js', 'commonrule.js')]
+    scripts = [os.path.join(ROOT, n) for n in ('analyser.js', 'commonrule.js')]
     edge, ver = in_edge(doc, a.work, scripts)
     model = None
     if a.whisper:
@@ -156,7 +156,7 @@ def main():
                 err.append(dict(kind=ev['kind'], startErrMs=round(ev['botStart'] - tr['at'], 1), silenceMs=ev['silenceMs'],
                                 silenceErrMs=None if tr['silenceMs'] is None else round(ev['silenceMs'] - tr['silenceMs'], 1)))
             row['analyser'][str(r)] = dict(cutIns=sum(x['kind'] in ('cutin', 'over') for x in res['events']), quality=res['quality'], events=err,
-                                           pausesMs=[round(x['ms']) for x in res['pauses']], commonRuleBlames=[x['blamed'] for x in edge[cid, r]['common']])
+                                           pausesMs=[round(x['ms']) for x in res['pauses']], commonRuleRecords=[x['blamed'] for x in edge[cid, r]['common']])
         rep.append(row)
         print(json.dumps(row, ensure_ascii=False))
     out = dict(checkedWith='Microsoft Edge ' + ver, analyser=[os.path.relpath(s, ROOT).replace('\\', '/') for s in scripts],

@@ -235,6 +235,7 @@ So from -20 dB on, no wrong result came without a refusal or a warning. A leak a
 - After the run we added checks around the rule (checks.js) for quiet channels, leaking channels and short sounds. They do not change what the rule says, and the calls of the test pass them without a refusal. Their limits were chosen on these same calls, so they are not an independent test.
 - The rules of the analyser were not changed. There were no spare recordings for a second run.
 - The spec does not say how long the second kind of bot may talk. We read it as written: it always stops 0.8 s after the caller goes on, so it talks for up to 4.3 s. This was in the plan before the run.
+- The plan, and earlier versions of this page, speak of whose fault a cut-in is. DeepEval records who interrupted, not whose fault it is, so we changed the word in the page and in this file. No number changed.
 - The counting script was fixed before the run. The script that writes these sentences was written after it.
 
 ## What these numbers do not show
