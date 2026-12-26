@@ -22,7 +22,7 @@
    "twelve-minutes.mp3": "This recording is 12.0 minutes long. The limit is 10 minutes. “Hurried bot (0.6 s)” is still open below.",
    "noisy.wav": "Not judged: too noisy. On the caller channel, speech is only 2 dB louder than the background. We need at least 12 dB. This can also happen when there is very little speech."
   },
-  "nineMinuteFileSeconds": 0.6,
+  "nineMinuteFileSeconds": 0.7,
   "tabStops": 69,
   "axe": "axe-core 4.14.0",
   "axeRuns": [
@@ -333,13 +333,13 @@
     "the whole answer and the next button": [
      [
       "#hear-answer",
-      402,
-      482,
+      377,
+      457,
       true
      ],
      [
       "#hear-rule",
-      490,
+      465,
       592,
       true
      ],
@@ -353,8 +353,8 @@
     "the price": [
      [
       "#hear-price",
-      289,
-      342,
+      271,
+      324,
       true
      ]
     ]
@@ -420,10 +420,10 @@
   },
   "secondCallInView": {
    "390x700": [
-    62,
-    309,
-    460,
-    504
+    37,
+    284,
+    435,
+    479
    ],
    "320x568": [
     -11,

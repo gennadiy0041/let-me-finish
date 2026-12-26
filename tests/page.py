@@ -161,7 +161,7 @@ def main():
             pg.click('[data-answer=caller]')
             ans = text(pg, '#hear-answer')
             check(ans.startswith('The bot spoke after 0.6 seconds of silence, while the caller was in the middle of a sentence. We call that a cut-in.'), mode + ': answer with the measured silence', ans)
-            check(text(pg, '#hear-rule') == 'A public rule for testing voice bots records it the other way round: the caller interrupted. In our 140 test calls it did this in 34. In 97 it reported nothing. See the rule' and 'DeepEval 4.3.7' in text(pg, '#rule-status'), mode + ': the public rule, from the run of the real package', text(pg, '#hear-rule'))
+            check(text(pg, '#hear-rule') == 'A public rule for testing voice bots records it the other way round: the caller interrupted. In our 140 calls with a cut-in it recorded the caller in 34, nobody in 97 and the bot in 9. See the rule' and 'DeepEval 4.3.7' in text(pg, '#rule-status'), mode + ': the public rule, from the run of the real package', text(pg, '#hear-rule'))
             check('A free test that shows when a phone bot jumps into a caller’s pause.' in text(pg, '#hear .lead'), mode + ': the first screen says what this is')
             check(pg.locator('#hear-lanes .mark').count() == 1, mode + ': one cut-in mark')
             pg.click('#hear-patient')

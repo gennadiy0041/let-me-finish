@@ -224,7 +224,7 @@
   function publicRule() {
     const c = R.ruleCheck, link = ' <a href="#rule">See the rule</a>';
     if (c.status === 'done') {
-      return c.recorded === 'caller' ? 'A public rule for testing voice bots records it the other way round: the caller interrupted.' + (c.n ? ' In our ' + c.n + ' test calls it did this in ' + c.caller + '. In ' + c.nobody + ' it reported nothing.' : '') + link
+      return c.recorded === 'caller' ? 'A public rule for testing voice bots records it the other way round: the caller interrupted.' + (c.n ? ' In our ' + c.n + ' calls with a cut-in it recorded the caller in ' + c.caller + ', nobody in ' + c.nobody + ' and the bot in ' + (c.n - c.caller - c.nobody) + '.' : '') + link
         : c.recorded === 'nobody' ? 'A public rule for testing voice bots does not count this against the bot.' + link : '';
     }
     const v = window.LMFCommon.judge(hear.a.res.caller, hear.a.res.botSpeech);
