@@ -8,9 +8,11 @@ Made for the contest Innovate for Inclusion 2, theme "Every voice heard".
 
 It is for the teams that release phone bots, and for the organisations that want proof before they talk to an operator.
 
+**Open the page: https://gennadiy0041.github.io/let-me-finish/**
+
 ## Open it
 
-Open `index.html` with a double-click. There is nothing to install and no server. After loading, the page works without a network. It needs a current browser.
+Use the address above, or download this folder and open `index.html` with a double-click. There is nothing to install and no server. After loading, the page works without a network. It needs a current browser.
 
 The page has four sections:
 
